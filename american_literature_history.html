@@ -1,0 +1,2197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>美国文学史：时间线、思潮与作家作品 | A Literary History of the United States</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   Design Tokens: Archival Laid-Paper & University Press Editorial Palette
+   ========================================================================== */
+:root{
+  --paper:#F6F2E9;
+  --surface:#FCFBF7;
+  --elevated:#FFFFFF;
+  --ink:#1C1B18;
+  --muted:#5D584F;
+  --subtle:#847E73;
+  --rule:#D9D2C5;
+  --rule-light:#E8E3D8;
+  --accent:#822626;
+  --nav:rgba(246,242,233,0.94);
+  --shadow:0 3px 16px rgba(28,27,24,0.04);
+  --shadow-hover:0 10px 28px rgba(28,27,24,0.08);
+  /* Seven heraldic / clothbound era pigments */
+  --e1:#7A4E2D; /* Raw Umber */
+  --e2:#456232; /* Revolutionary Olive */
+  --e3:#235D53; /* Deep Verdigris */
+  --e4:#96681A; /* Burnished Ochre */
+  --e5:#8E2B2E; /* Oxblood Crimson */
+  --e6:#2C4982; /* Oxford Navy */
+  --e7:#633F78; /* Mulberry Plum */
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+
+/* Leather-Bound Study Dark Mode */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#141311;
+    --surface:#1C1A17;
+    --elevated:#23201C;
+    --ink:#E7E2D6;
+    --muted:#A39D91;
+    --subtle:#787267;
+    --rule:#332F29;
+    --rule-light:#28241F;
+    --accent:#C86464;
+    --nav:rgba(20,19,17,0.94);
+    --shadow:0 4px 20px rgba(0,0,0,0.32);
+    --shadow-hover:0 12px 32px rgba(0,0,0,0.48);
+    --e1:#CFA37D;
+    --e2:#A4C284;
+    --e3:#78C2B3;
+    --e4:#E0B663;
+    --e5:#E28284;
+    --e6:#8FA9E0;
+    --e7:#BC9AD1;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#141311;
+  --surface:#1C1A17;
+  --elevated:#23201C;
+  --ink:#E7E2D6;
+  --muted:#A39D91;
+  --subtle:#787267;
+  --rule:#332F29;
+  --rule-light:#28241F;
+  --accent:#C86464;
+  --nav:rgba(20,19,17,0.94);
+  --shadow:0 4px 20px rgba(0,0,0,0.32);
+  --shadow-hover:0 12px 32px rgba(0,0,0,0.48);
+  --e1:#CFA37D;
+  --e2:#A4C284;
+  --e3:#78C2B3;
+  --e4:#E0B663;
+  --e5:#E28284;
+  --e6:#8FA9E0;
+  --e7:#BC9AD1;
+  color-scheme:dark;
+}
+
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 68px);scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"EB Garamond","Libre Caslon Text","Noto Serif SC","Songti SC",Georgia,serif;
+  font-size:17px;
+  line-height:1.85;
+  -webkit-font-smoothing:antialiased;
+  transition:background-color .25s ease, color .25s ease;
+}
+html[lang="en"] body{
+  font-size:18px;
+  line-height:1.72;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0 0 auto;
+  height:env(safe-area-inset-top,0px);
+  z-index:30;
+  background:var(--nav);
+}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+i,.en{font-style:italic}
+
+/* ==========================================================================
+   Masthead & Editorial Utility Bar
+   ========================================================================== */
+.masthead{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+  padding:18px 0 14px;
+  border-bottom:3px double var(--rule);
+  font-size:13px;
+  color:var(--muted);
+}
+.masthead-kicker{
+  font-variant:small-caps;
+  letter-spacing:.14em;
+  font-size:13.5px;
+  font-weight:600;
+  color:var(--muted);
+}
+.masthead-nav{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px 14px;
+}
+.portal-back-link{
+  text-decoration:none;
+  font-weight:600;
+  color:var(--accent);
+  transition:opacity .15s ease;
+}
+.portal-back-link:hover{opacity:.78;text-decoration:underline;text-underline-offset:3px}
+.masthead-controls{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+/* Segmented Bilingual Toggle [ 中文 | EN ] */
+.lang-switch{
+  display:inline-flex;
+  align-items:center;
+  border:1px solid var(--rule);
+  background:var(--surface);
+  border-radius:4px;
+  padding:2px;
+  gap:2px;
+}
+.lang-btn{
+  font-family:"EB Garamond","Noto Serif SC",serif;
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:.04em;
+  padding:3px 10px;
+  border:none;
+  background:transparent;
+  color:var(--muted);
+  border-radius:3px;
+  cursor:pointer;
+  transition:all .18s ease;
+  line-height:1.35;
+}
+.lang-btn:hover{color:var(--ink)}
+.lang-btn[aria-pressed="true"]{
+  background:var(--accent);
+  color:#FCFBF7;
+}
+
+.pill-btn{
+  font-family:"EB Garamond","Noto Serif SC",serif;
+  font-size:13.5px;
+  padding:4px 12px;
+  border:1px solid var(--rule);
+  background:var(--surface);
+  color:var(--ink);
+  border-radius:4px;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  transition:all .18s ease;
+}
+.pill-btn:hover{border-color:var(--ink);background:var(--elevated)}
+
+/* ==========================================================================
+   Title Page Hero
+   ========================================================================== */
+header.hero{padding:42px 0 34px}
+.hero-ornament{
+  color:var(--accent);
+  font-size:20px;
+  line-height:1;
+  margin-bottom:10px;
+  letter-spacing:.2em;
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.18fr 0.82fr;
+  gap:40px;
+  align-items:end;
+}
+.hero h1{
+  font-family:"Cormorant Garamond","Noto Serif SC","Songti SC",serif;
+  font-weight:700;
+  font-size:clamp(42px,6.6vw,78px);
+  line-height:1.05;
+  margin:0;
+  letter-spacing:.01em;
+}
+html[lang="zh-CN"] .hero h1{
+  font-family:"Noto Serif SC","Songti SC",serif;
+  font-weight:900;
+  letter-spacing:.03em;
+}
+.hero .sub{
+  font-family:"Cormorant Garamond","EB Garamond",serif;
+  font-style:italic;
+  font-size:clamp(20px,2.4vw,26px);
+  color:var(--muted);
+  margin:12px 0 0;
+  line-height:1.35;
+}
+.hero .lede{
+  margin:0;
+  color:var(--ink);
+  font-size:16px;
+  line-height:1.8;
+  border-left:2px solid var(--accent);
+  padding-left:22px;
+}
+@media (max-width:860px){
+  .hero-grid{grid-template-columns:1fr;gap:20px}
+  .hero .lede{border-left:none;padding-left:0;border-top:1px solid var(--rule);padding-top:16px}
+}
+
+/* ==========================================================================
+   400-Year Literary Constellation Strip (SVG)
+   ========================================================================== */
+.strip{
+  margin:38px 0 8px;
+  padding:22px 26px 20px;
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-top:3px double var(--rule);
+  border-radius:4px;
+  box-shadow:var(--shadow);
+}
+.strip-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:14px;
+}
+.strip-cap{font-size:14.5px;color:var(--muted);margin:0}
+.strip-hover-info{
+  font-size:14.5px;
+  font-weight:600;
+  color:var(--accent);
+  min-height:22px;
+  font-family:"EB Garamond","Noto Serif SC",serif;
+}
+.strip svg{display:block;width:100%;height:112px;overflow:visible}
+.strip .work-line{transition:opacity .15s ease, stroke-width .15s ease;cursor:pointer}
+.strip .work-line:hover{opacity:1 !important;stroke-width:3 !important}
+.strip .seg{cursor:pointer;transition:opacity .15s ease}
+.strip .seg:hover,.strip .seg:focus{opacity:.82}
+.axis{
+  position:relative;
+  height:24px;
+  font-size:13px;
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+  margin-top:4px;
+}
+.axis span{position:absolute;transform:translateX(-50%);top:2px}
+.axis span:first-child{transform:none}
+.axis span:last-child{transform:translateX(-100%)}
+.eralegend{
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:8px 12px;
+  margin-top:14px;
+  padding-top:14px;
+  border-top:1px solid var(--rule-light);
+}
+.eralegend a{
+  text-decoration:none;
+  font-size:13.5px;
+  line-height:1.38;
+  padding:7px 8px 6px;
+  border-top:3px solid var(--c);
+  border-radius:0 0 3px 3px;
+  transition:background-color .15s ease, transform .15s ease;
+}
+.eralegend a:hover{background:var(--elevated);transform:translateY(-1px)}
+.eralegend a .leg-roman{
+  display:block;
+  font-family:"Cormorant Garamond",serif;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.1em;
+  color:var(--c);
+}
+.eralegend a b{
+  display:block;
+  font-weight:700;
+  font-family:"EB Garamond","Noto Serif SC",serif;
+  margin-top:1px;
+}
+.eralegend a small{color:var(--muted);font-variant-numeric:tabular-nums;font-size:12px}
+@media (max-width:960px){.eralegend{grid-template-columns:repeat(2,1fr)}}
+
+/* ==========================================================================
+   Sticky Navigation Bar
+   ========================================================================== */
+nav.top{
+  position:sticky;
+  top:env(safe-area-inset-top,0px);
+  z-index:20;
+  background:var(--nav);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-top:1px solid var(--rule);
+  border-bottom:1px solid var(--rule);
+}
+nav.top .wrap{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+.nav-links{
+  display:flex;
+  gap:4px;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+.nav-links::-webkit-scrollbar{display:none}
+nav.top a{
+  flex:0 0 auto;
+  text-decoration:none;
+  font-size:14.5px;
+  padding:12px 11px 10px;
+  color:var(--muted);
+  border-bottom:3px solid transparent;
+  font-family:"EB Garamond","Noto Serif SC",serif;
+  white-space:nowrap;
+  transition:color .15s ease, border-color .15s ease;
+}
+nav.top a .nav-roman{
+  font-family:"Cormorant Garamond",serif;
+  font-weight:700;
+  color:var(--c);
+  margin-right:5px;
+  font-size:13px;
+}
+nav.top a:hover{color:var(--ink)}
+nav.top a.on{color:var(--ink);font-weight:700;border-bottom-color:var(--c)}
+.nav-actions{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-shrink:0;
+}
+.nav-mini-btn{
+  font-family:"EB Garamond","Noto Serif SC",serif;
+  font-size:13px;
+  padding:4px 10px;
+  border:1px solid var(--rule);
+  background:var(--surface);
+  color:var(--muted);
+  border-radius:4px;
+  cursor:pointer;
+  white-space:nowrap;
+}
+.nav-mini-btn:hover{color:var(--ink);border-color:var(--ink)}
+@media (max-width:780px){
+  .nav-mini-btn{display:none}
+}
+
+/* ==========================================================================
+   Scholarly Index & Movement Filter Card
+   ========================================================================== */
+.tools{
+  margin:36px 0 12px;
+  padding:24px 26px;
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:4px;
+  box-shadow:var(--shadow);
+}
+.tools-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  flex-wrap:wrap;
+  gap:14px;
+  margin-bottom:16px;
+}
+.tools h2{
+  font-family:"Cormorant Garamond","Noto Serif SC",serif;
+  font-size:24px;
+  font-weight:700;
+  margin:0 0 3px;
+}
+.tools p.hint{color:var(--muted);margin:0;font-size:15px}
+.searchrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.search-box{position:relative;display:flex;align-items:center}
+.search-box svg{position:absolute;left:11px;width:15px;height:15px;color:var(--muted);pointer-events:none}
+.searchrow input{
+  font:inherit;
+  font-size:15.5px;
+  padding:7px 12px 7px 34px;
+  border:1px solid var(--rule);
+  background:var(--elevated);
+  color:var(--ink);
+  border-radius:4px;
+  min-width:min(300px,100%);
+  transition:border-color .15s ease;
+}
+.searchrow input:focus{outline:none;border-color:var(--accent)}
+.searchrow button{
+  font:inherit;
+  font-size:14.5px;
+  padding:7px 14px;
+  border:1px solid var(--rule);
+  background:var(--elevated);
+  color:var(--ink);
+  border-radius:4px;
+  cursor:pointer;
+}
+.searchrow button:hover{border-color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{
+  font-family:"EB Garamond","Noto Serif SC",serif;
+  font-size:14px;
+  line-height:1.3;
+  padding:5px 11px 5px 9px;
+  border:1px solid var(--rule);
+  border-left:3.5px solid var(--c);
+  background:var(--elevated);
+  color:var(--ink);
+  border-radius:3px;
+  cursor:pointer;
+  transition:all .15s ease;
+}
+.chip:hover{transform:translateY(-1px);box-shadow:0 2px 6px rgba(0,0,0,0.06)}
+.chip[aria-pressed="true"]{
+  background:var(--ink);
+  color:var(--paper);
+  border-color:var(--ink);
+  border-left-color:var(--c);
+  font-weight:600;
+}
+.movepanel{
+  margin:16px 0 0;
+  padding:16px 20px;
+  border-left:4px solid var(--c);
+  background:var(--elevated);
+  border-top:1px solid var(--rule-light);
+  border-right:1px solid var(--rule-light);
+  border-bottom:1px solid var(--rule-light);
+  border-radius:0 4px 4px 0;
+}
+.movepanel[hidden]{display:none}
+.movepanel h3{
+  margin:0;
+  font-family:"Cormorant Garamond","Noto Serif SC",serif;
+  font-size:20px;
+  color:var(--c);
+}
+.movepanel .sub-name{color:var(--muted);font-size:15px;font-weight:400;font-style:italic;margin-left:8px}
+.movepanel p{margin:6px 0 0;font-size:16px}
+.count-bar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:14px;
+  padding-top:12px;
+  border-top:1px solid var(--rule-light);
+  font-size:14.5px;
+  color:var(--muted);
+}
+.text-link-btn{
+  background:none;
+  border:none;
+  padding:0;
+  font:inherit;
+  font-size:14px;
+  color:var(--accent);
+  text-decoration:underline;
+  text-underline-offset:3px;
+  cursor:pointer;
+}
+.text-link-btn:hover{color:var(--ink)}
+
+/* ==========================================================================
+   Seven Period Chapters
+   ========================================================================== */
+section.era{
+  display:grid;
+  grid-template-columns:265px 1fr;
+  gap:46px;
+  padding:64px 0;
+  border-top:3px double var(--rule);
+}
+section.era:first-child{border-top:none;padding-top:40px}
+.era-head{position:relative}
+.era-head .stick{position:sticky;top:calc(env(safe-area-inset-top,0px) + 74px)}
+.era-roman{
+  font-family:"Cormorant Garamond",serif;
+  font-size:15px;
+  font-weight:700;
+  font-variant:small-caps;
+  letter-spacing:.14em;
+  color:var(--c);
+}
+.era-years{
+  font-family:"Cormorant Garamond","EB Garamond",serif;
+  font-size:clamp(44px,4.8vw,60px);
+  font-weight:600;
+  line-height:1;
+  color:var(--c);
+  font-variant-numeric:lining-nums;
+  margin:8px 0 12px;
+  letter-spacing:-.01em;
+}
+.era-years small{
+  display:block;
+  font-family:"EB Garamond","Noto Serif SC",serif;
+  font-size:.34em;
+  font-weight:400;
+  color:var(--muted);
+  margin-top:6px;
+  letter-spacing:.03em;
+}
+.era-head h2{
+  font-family:"Cormorant Garamond","Noto Serif SC",serif;
+  font-weight:700;
+  font-size:29px;
+  line-height:1.22;
+  margin:0;
+}
+html[lang="zh-CN"] .era-head h2{
+  font-family:"Noto Serif SC",serif;
+  font-weight:900;
+  font-size:26px;
+}
+.era-head .alt-title{
+  display:block;
+  color:var(--muted);
+  font-size:15.5px;
+  font-style:italic;
+  line-height:1.45;
+  margin-top:6px;
+}
+.era-stat{
+  margin-top:18px;
+  padding-top:14px;
+  border-top:1px solid var(--rule-light);
+  font-size:13.5px;
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+}
+
+.era-body{min-width:0}
+.era-block{margin-bottom:34px}
+.era-body h3{
+  font-family:"Cormorant Garamond","Noto Serif SC",serif;
+  font-size:17px;
+  font-variant:small-caps;
+  letter-spacing:.08em;
+  color:var(--c);
+  margin:0 0 13px;
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.era-body h3::after{content:"";flex:1;height:1px;background:var(--rule-light)}
+.era-body p{margin:0 0 10px}
+
+/* Editorial Drop-Cap in English Mode */
+html[lang="en"] .era-bg::first-letter{
+  float:left;
+  font-family:"Cormorant Garamond",serif;
+  font-size:3.5em;
+  line-height:0.82;
+  padding:4px 9px 0 0;
+  color:var(--c);
+  font-weight:600;
+}
+
+/* Chronology & Transatlantic Parallels side-by-side */
+.context-grid{
+  display:grid;
+  grid-template-columns:1.1fr 0.9fr;
+  gap:26px;
+  margin-bottom:34px;
+  align-items:start;
+}
+@media (max-width:960px){.context-grid{grid-template-columns:1fr;gap:24px}}
+
+.events{list-style:none;margin:0;padding:0;border-left:2px solid var(--c)}
+.events li{
+  display:grid;
+  grid-template-columns:92px 1fr;
+  gap:10px;
+  padding:4px 0 4px 14px;
+  line-height:1.58;
+  font-size:15.5px;
+}
+.events .y{font-variant-numeric:tabular-nums;color:var(--c);font-weight:700;font-size:14.5px}
+
+.europe{
+  background:var(--surface);
+  padding:17px 20px;
+  border:1px solid var(--rule);
+  border-top:3px solid var(--c);
+  border-radius:4px;
+  font-size:15.5px;
+  line-height:1.75;
+}
+.europe-label{
+  display:block;
+  font-family:"Cormorant Garamond","Noto Serif SC",serif;
+  font-variant:small-caps;
+  letter-spacing:.08em;
+  font-weight:700;
+  font-size:14.5px;
+  color:var(--c);
+  margin-bottom:6px;
+}
+
+.moves{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.move{
+  background:var(--surface);
+  padding:15px 17px;
+  border:1px solid var(--rule);
+  border-left:3px solid var(--c);
+  border-radius:4px;
+}
+.move b{font-family:"Cormorant Garamond","Noto Serif SC",serif;font-size:17px}
+.move .alt-move{color:var(--muted);font-size:14px;font-style:italic;margin-left:6px}
+.move p{margin:6px 0 0;font-size:15px;line-height:1.68;color:var(--ink)}
+
+/* Author Folio Cards */
+.authors{display:grid;gap:14px}
+.author{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:4px;
+  padding:18px 22px;
+  transition:box-shadow .2s ease, border-color .2s ease;
+}
+.author:hover{box-shadow:var(--shadow-hover);border-color:var(--c)}
+.author[hidden]{display:none}
+.author-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.author-id{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 8px}
+.author .nm{
+  font-family:"Cormorant Garamond","Noto Serif SC",serif;
+  font-weight:700;
+  font-size:21px;
+}
+html[lang="zh-CN"] .author .nm{font-size:19.5px}
+.author .nm-sub{font-size:15.5px;color:var(--muted);font-style:italic}
+.author .life{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.author .tags{display:inline-flex;flex-wrap:wrap;gap:5px}
+.author .tag{
+  font-size:12.5px;
+  line-height:1.25;
+  padding:3px 8px;
+  border:1px solid var(--rule);
+  border-radius:3px;
+  color:var(--muted);
+  font-family:"EB Garamond","Noto Serif SC",serif;
+  background:var(--elevated);
+  cursor:pointer;
+  transition:all .15s ease;
+}
+.author .tag:hover{color:var(--ink);border-color:var(--c)}
+.author .note{margin:8px 0 12px;color:var(--ink);font-size:16px;line-height:1.75}
+.works{
+  list-style:none;
+  margin:0;
+  padding:10px 0 0;
+  border-top:1px dashed var(--rule);
+  display:grid;
+  gap:4px;
+}
+.works li{
+  display:grid;
+  grid-template-columns:90px 1fr;
+  gap:8px;
+  line-height:1.58;
+  padding:2px 0;
+  font-size:15.8px;
+}
+.works .y{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14.5px}
+.works .wt{font-style:italic}
+.works .zh-title{font-family:"Noto Serif SC",serif;color:var(--muted);margin-left:6px;font-size:15px}
+.empty{
+  color:var(--muted);
+  font-size:15.5px;
+  padding:18px;
+  text-align:center;
+  background:var(--surface);
+  border:1px dashed var(--rule);
+  border-radius:4px;
+}
+.empty[hidden]{display:none}
+mark{
+  background:rgba(150,104,26,0.22);
+  background:color-mix(in srgb,var(--c,#96681A) 26%,transparent);
+  color:inherit;
+  padding:0 2px;
+  border-radius:2px;
+}
+
+/* Compact Directory Mode */
+body.compact .author .note,
+body.compact .works{display:none}
+body.compact .author{padding:12px 18px}
+body.compact .authors{grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:10px}
+
+@media (max-width:820px){
+  section.era{grid-template-columns:1fr;gap:18px;padding:42px 0}
+  .era-head .stick{position:static}
+  .events li{grid-template-columns:78px 1fr}
+  .works li{grid-template-columns:74px 1fr}
+  .author{padding:15px 16px}
+}
+
+/* ==========================================================================
+   Back-to-Top Button & Further Reading Footer
+   ========================================================================== */
+.btt{
+  position:fixed;
+  right:22px;
+  bottom:calc(env(safe-area-inset-bottom,0px) + 22px);
+  z-index:25;
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  border:1px solid var(--rule);
+  background:var(--elevated);
+  color:var(--ink);
+  box-shadow:var(--shadow-hover);
+  cursor:pointer;
+  display:grid;
+  place-items:center;
+  font-size:18px;
+  opacity:0;
+  pointer-events:none;
+  transform:translateY(8px);
+  transition:all .2s ease;
+}
+.btt.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+.btt:hover{border-color:var(--accent);color:var(--accent)}
+
+footer.reading{
+  border-top:3px double var(--rule);
+  padding:56px 0 80px;
+  margin-top:24px;
+}
+footer.reading h2{
+  font-family:"Cormorant Garamond","Noto Serif SC",serif;
+  font-size:27px;
+  margin:0 0 20px;
+}
+.books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px}
+.books div{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:4px;
+  padding:16px 20px;
+}
+.books b{font-style:italic;font-weight:700;font-size:17.5px;display:block;margin-bottom:4px}
+.books p{margin:0;font-size:15px;color:var(--muted);line-height:1.7}
+.fine{margin-top:32px;color:var(--muted);font-size:14.2px;max-width:54em;line-height:1.7}
+@media (max-width:820px){.books{grid-template-columns:1fr}}
+
+/* Print Stylesheet */
+@media print{
+  nav.top,.tools,.masthead,.btt{display:none !important}
+  body{background:#fff;color:#000;font-size:11.5pt}
+  .author,.strip,.europe,.move,.books div{box-shadow:none;break-inside:avoid}
+  section.era{grid-template-columns:180px 1fr;padding:24px 0}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <!-- Editorial Masthead -->
+  <div class="masthead">
+    <div class="masthead-nav">
+      <a href="index.html" class="portal-back-link" id="portalBackLink"></a>
+      <span class="masthead-kicker" id="mastheadKicker"></span>
+    </div>
+    <div class="masthead-controls">
+      <div class="lang-switch" role="group" aria-label="Language Switch">
+        <button type="button" class="lang-btn" data-lang="zh" aria-pressed="true">中文</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button id="themeBtn" class="pill-btn" type="button" aria-label="Toggle color theme">
+        <span id="themeIcon">☾</span><span id="themeLabel"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Monograph Title Page Hero -->
+  <header class="hero">
+    <div class="hero-ornament" aria-hidden="true">❧</div>
+    <div class="hero-grid">
+      <div>
+        <h1 id="heroTitle"></h1>
+        <p class="sub" id="heroSub"></p>
+      </div>
+      <p class="lede" id="heroLede"></p>
+    </div>
+
+    <!-- 400-Year Literary Constellation Strip -->
+    <div class="strip" aria-label="Chronological distribution of canonical works">
+      <div class="strip-head">
+        <p class="strip-cap" id="stripCap"></p>
+        <div class="strip-hover-info" id="stripInfo"></div>
+      </div>
+      <svg id="stripSvg" viewBox="0 0 1000 112" preserveAspectRatio="none" role="img" aria-label="Canonical works plotted across 1607 to 2026"></svg>
+      <div class="axis" id="axis"></div>
+      <div class="eralegend" id="legend"></div>
+    </div>
+  </header>
+</div>
+
+<!-- Sticky Period Navigation Bar -->
+<nav class="top" aria-label="Period navigation">
+  <div class="wrap">
+    <div class="nav-links" id="topnav"></div>
+    <div class="nav-actions">
+      <button id="compactBtn" class="nav-mini-btn" type="button" aria-pressed="false"></button>
+      <div class="lang-switch" role="group" aria-label="Language Switch">
+        <button type="button" class="lang-btn" data-lang="zh" aria-pressed="true">中文</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+  <!-- Scholarly Index & Filter Panel -->
+  <div class="tools">
+    <div class="tools-top">
+      <div>
+        <h2 id="toolsTitle"></h2>
+        <p class="hint" id="toolsHint"></p>
+      </div>
+      <div class="searchrow">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="q" type="search" aria-label="Search authors, works, or years">
+        </div>
+        <button id="clear" type="button"></button>
+      </div>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="movepanel" id="movepanel" hidden></div>
+    <div class="count-bar">
+      <span id="count" aria-live="polite"></span>
+      <div class="view-toggles">
+        <button id="compactLink" class="text-link-btn" type="button"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Seven Historical Period Chapters -->
+  <main id="eras"></main>
+
+  <!-- Further Reading & Colophon -->
+  <footer class="reading">
+    <h2 id="readingTitle"></h2>
+    <div class="books" id="booksGrid"></div>
+    <p class="fine" id="colophon"></p>
+  </footer>
+</div>
+
+<button id="btt" class="btt" type="button" aria-label="Back to top" title="Back to top">↑</button>
+
+<script>
+/* ==========================================================================
+   Bilingual UI Dictionary
+   ========================================================================== */
+const UI_STRINGS = {
+  zh: {
+    docTitle: "美国文学史：时间线、思潮与作家作品 | A Literary History of the United States",
+    portalBack: "← 返回总览 / Index",
+    kicker: "西方文学史体系编年 · 1607–2026",
+    heroTitle: "美国文学史",
+    heroSub: "A Literary History of the United States, 1607 to the Present",
+    heroLede: "按西方文学史的通行分期编排：每一时期依次给出时代背景、大事年表、文学思潮、同期欧洲对照与主要作家作品。分期大体参照《诺顿美国文学选集》与《剑桥美国文学史》的划分，边界年份只是约数。",
+    stripCap: "每一道竖线代表本页收录的一部作品，疏密即四百年间美国文学产出的分布；悬停查看作品，点击色带跳转时期。",
+    stripDefault: "1607 — 2026 四百年文学星图",
+    toolsTitle: "思潮与作家索引",
+    toolsHint: "按文学思潮筛选作家，或输入中英文作家名、作品名、出版年份检索（支持跨语言实时高亮）。",
+    searchPlaceholder: "如：Faulkner、白鲸、1922…",
+    clearBtn: "清除筛选",
+    compactOn: "展开作品详情",
+    compactOff: "仅看作家名录",
+    compactLinkOn: "展开作品详情",
+    compactLinkOff: "切换紧凑视图",
+    themeLight: "浅色模式",
+    themeDark: "深色模式",
+    secContext: "时代背景",
+    secEvents: "大事年表",
+    secEurope: "同期欧洲 / 世界文学对照",
+    secMoves: "文学思潮与特征",
+    secAuthors: "主要作家与作品",
+    emptyPeriod: "当前筛选条件下，本时期没有匹配的作家或作品。",
+    readingTitle: "延伸阅读与学术书目",
+    colophon: "体例说明：作品年份一般取首次出版（单篇取首次发表）；生前未出版的作品注明写作期或结集出版年。中文书名采用通行译名，同一作品常有多个译本。",
+    present: "今",
+    toSpan: y => `至 ${y === 2026 ? "今" : y}`,
+    eraStat: (a, w) => `收录 ${a} 位作家 · ${w} 部代表作`,
+    stripEraTip: (e) => `${e.zh}（${e.start}–${e.end === 2026 ? "今" : e.end}）· 收录 ${e.authors.length} 位作家`,
+    stripWorkTip: (w, a) => `${w.y} · ${a.zh}《${w.zh}》(${w.en})`,
+    countFiltered: (shown, total) => `筛选结果：显示 ${shown} 位作家（共 ${total} 位）`,
+    countAll: (authors, works) => `全览统计：共收录 ${authors} 位代表作家、${works} 部经典作品`
+  },
+  en: {
+    docTitle: "A Literary History of the United States (1607–Present) | Timeline, Movements & Authors",
+    portalBack: "← Back to Index",
+    kicker: "A Literary Historiography · 1607–2026",
+    heroTitle: "A Literary History of the United States",
+    heroSub: "Chronology, Movements, Transatlantic Parallels & Canonical Authors, 1607 to the Present",
+    heroLede: "Organized according to mainstream Anglo-American literary historiography—chiefly The Norton Anthology of American Literature and The Cambridge History of American Literature. Each period presents historical context, chronology, transatlantic parallels, literary movements, and canonical authors.",
+    stripCap: "Each vertical rule marks a canonical work plotted from 1607 to 2026. Hover any rule for details; click an era band to jump to that chapter.",
+    stripDefault: "1607 — 2026 · Four Centuries of American Letters",
+    toolsTitle: "Index of Movements & Authors",
+    toolsHint: "Filter authors by literary movement, or search across both English and Chinese names, titles, and publication years.",
+    searchPlaceholder: "e.g., Faulkner, Moby-Dick, 1922…",
+    clearBtn: "Reset",
+    compactOn: "Full View",
+    compactOff: "Directory View",
+    compactLinkOn: "Expand Full Entries",
+    compactLinkOff: "Compact Directory View",
+    themeLight: "Light Paper",
+    themeDark: "Study Dark",
+    secContext: "Historical Context",
+    secEvents: "Chronology",
+    secEurope: "Transatlantic & World Literary Parallels",
+    secMoves: "Literary Movements & Poetics",
+    secAuthors: "Major Authors & Canonical Works",
+    emptyPeriod: "No authors in this period match the current filter criteria.",
+    readingTitle: "Further Reading & Reference Works",
+    colophon: "Editorial Note: Dates generally indicate first book or periodical publication; posthumous works note composition or first collected edition. Period boundaries are approximate conventions of literary historiography.",
+    present: "Present",
+    toSpan: y => `to ${y === 2026 ? "Present" : y}`,
+    eraStat: (a, w) => `${a} Authors · ${w} Canonical Works`,
+    stripEraTip: (e) => `${e.en} (${e.start}–${e.end === 2026 ? "Present" : e.end}) · ${e.authors.length} Authors`,
+    stripWorkTip: (w, a) => `${w.yEn || w.y} · ${a.en} — ${w.en}`,
+    countFiltered: (shown, total) => `Showing ${shown} of ${total} authors`,
+    countAll: (authors, works) => `Catalogued: ${authors} major authors · ${works} canonical works`
+  }
+};
+
+/* ==========================================================================
+   Further Reading Bibliography (Bilingual)
+   ========================================================================== */
+const BIBLIOGRAPHY = [
+  {
+    title: "The Norton Anthology of American Literature",
+    zh: "美国大学最通用的“史 + 选”合一教材，每卷前有长篇时期导论，适合与本页的分期对照阅读原文。",
+    en: "The standard university anthology combining canonical texts with substantial period introductions; the primary structural model for modern American literary periodization."
+  },
+  {
+    title: "The Cambridge History of American Literature",
+    zh: "Sacvan Bercovitch 主编，八卷本（1994–2005）。学术通史，清教与殖民时期部分尤其深入。",
+    en: "Edited by Sacvan Bercovitch in eight volumes (1994–2005). A landmark scholarly history, particularly authoritative on Puritan rhetoric and colonial culture."
+  },
+  {
+    title: "Columbia Literary History of the United States",
+    zh: "Emory Elliott 主编（1988）。单卷本，有意不给出统一结论，用多位作者的不同视角拼出整体。",
+    en: "Edited by Emory Elliott (1988). A single-volume pluralistic history deliberately eschewing a single master narrative in favor of multiple critical voices."
+  },
+  {
+    title: "A New Literary History of America",
+    zh: "Greil Marcus 与 Werner Sollors 主编（哈佛，2009）。以具体年份和事件为条目，是王德威《哈佛新编中国现代文学史》体例的直接先例。",
+    en: "Edited by Greil Marcus and Werner Sollors (Harvard, 2009). Structured around pivotal dates and cultural events across literature, music, law, and visual art."
+  },
+  {
+    title: "《美国文学简史》 / A Survey of American Literature",
+    zh: "常耀信著。国内英语专业最常用的美国文学史教材，体例即“背景、思潮、作家、作品”。",
+    en: "By Chang Yaoxin. The most widely adopted Chinese university textbook for English majors, organized by historical background, movements, authors, and texts."
+  },
+  {
+    title: "《新编美国文学史》 / A New History of American Literature",
+    zh: "刘海平、王守仁主编，四卷本。国内规模最大的美国文学通史，可与剑桥本互参。",
+    en: "Edited by Liu Haiping and Wang Shouren (4 vols.). The most comprehensive Chinese scholarly history of American literature, a valuable companion to the Cambridge History."
+  }
+];
+
+/* ==========================================================================
+   26 Literary Movements (Bilingual)
+   ========================================================================== */
+const MOVES = {
+  puritan: {
+    zh: "清教文学", en: "Puritan Writing",
+    descZh: "以加尔文主义神学为底色：上帝主权、拣选、圣约与预表论。体裁多为布道、日记、历史与灵修诗，崇尚“朴素文风”（plain style），把新大陆理解为“山上之城”。",
+    descEn: "Rooted in Calvinist theology—divine sovereignty, election, covenant, and typology. Spanning sermons, journals, histories, and devotional verse, it prized the 'plain style' and cast New England as a 'City upon a Hill.'"
+  },
+  faith: {
+    zh: "信仰书写", en: "Religious Imagination",
+    descZh: "贯穿美国文学始终的一条线：从清教徒的灵修诗与布道，到奥康纳的天主教怪诞、鲍德温的五旬节背景，再到罗宾逊笔下的加尔文主义牧师。",
+    descEn: "An enduring thread across American letters: from Puritan devotional poetry and sermons to Flannery O'Connor's Catholic grotesque, James Baldwin's Pentecostal cadences, and Marilynne Robinson's Calvinist grace."
+  },
+  enlight: {
+    zh: "启蒙与革命文学", en: "Enlightenment & Revolution",
+    descZh: "理性、自然权利与共和政体是核心关键词。政论、小册子、书信和自传占主导，文学服务于建国的公共辩论。",
+    descEn: "Centered on reason, natural rights, and republicanism. Political pamphlets, declarations, letters, and autobiography dominated as writing served the public debate of nation-building."
+  },
+  african: {
+    zh: "非裔文学传统", en: "African American Literature",
+    descZh: "从惠特利的诗与奴隶叙事起步，经哈莱姆文艺复兴、抗议小说，到莫里森以后成为美国文学的中心之一。核心问题是自由、身份与“双重意识”。",
+    descEn: "Beginning with Wheatley's verse and slave narratives, running through the Harlem Renaissance and protest fiction to Toni Morrison, interrogating freedom, identity, and 'double consciousness.'"
+  },
+  women: {
+    zh: "女性写作", en: "Women’s Writing",
+    descZh: "女性主义批评兴起后被重新发掘的传统：布拉德斯特里特、狄金森、肖邦、吉尔曼、沃顿等，关注婚姻、家庭空间与女性自我。",
+    descEn: "A vital tradition recovered and re-centered by feminist criticism—Bradstreet, Dickinson, Chopin, Gilman, Wharton—examining marriage, domestic space, and female subjectivity."
+  },
+  romant: {
+    zh: "浪漫主义", en: "American Romanticism",
+    descZh: "强调想象、情感、自然与个人，同时努力摆脱英国影响、寻找“美国题材”：边疆、荒野、印第安人与民族历史。",
+    descEn: "Elevating imagination, emotion, nature, and the individual while forging a distinctly American subject matter out of the frontier, wilderness, Indigenous history, and national myth."
+  },
+  transc: {
+    zh: "超验主义", en: "Transcendentalism",
+    descZh: "以爱默生为核心的康科德思想运动，吸收德国唯心主义、柏拉图主义与东方思想，主张直觉胜于教条、个人可直接与“超灵”相通、自助与非顺从。",
+    descEn: "The Concord philosophical movement led by Emerson, blending German idealism, Platonism, and Eastern thought to champion intuition over dogma, the Over-Soul, self-reliance, and nonconformity."
+  },
+  darkrom: {
+    zh: "黑色浪漫主义", en: "Dark Romanticism",
+    descZh: "与超验主义的乐观相对：坡、霍桑、梅尔维尔关注罪、恶、疯狂与人的有限，常借哥特、寓言与象征写作。",
+    descEn: "A skeptical counterweight to Transcendentalist optimism: Poe, Hawthorne, and Melville probed sin, evil, madness, and human fallibility through gothic, allegory, and symbol."
+  },
+  abolit: {
+    zh: "废奴文学", en: "Abolitionist Literature",
+    descZh: "内战前围绕奴隶制的写作，包括奴隶亲历叙事与废奴小说，直接介入政治并深刻影响舆论。",
+    descEn: "Antebellum writing confronting slavery—most powerfully slave narratives and antislavery novels—directly intervening in national politics and moral conscience."
+  },
+  realism: {
+    zh: "现实主义", en: "Realism",
+    descZh: "内战后转向对日常生活、中产阶级与社会风俗的忠实描写。豪威尔斯是理论旗手，马克·吐温与亨利·詹姆斯代表两种方向：口语化的民间现实与心理现实。",
+    descEn: "Post-Civil War commitment to faithful depiction of ordinary life, middle-class manners, and social truth—championed by Howells and spanning Twain's vernacular realism and James's psychological realism."
+  },
+  local: {
+    zh: "地方色彩", en: "Local Color & Regionalism",
+    descZh: "描写特定地区的方言、风俗与人物，如新英格兰、南方、西部，是现实主义的一个分支。",
+    descEn: "A branch of realism capturing the distinct dialects, customs, landscapes, and characters of specific American regions—New England, the South, and the West."
+  },
+  natural: {
+    zh: "自然主义", en: "Naturalism",
+    descZh: "受左拉与达尔文主义影响，认为人受遗传、环境与经济力量支配，题材多为城市贫民、本能与生存斗争。",
+    descEn: "Influenced by Zola and Darwinian determinism, portraying human beings shaped by heredity, environment, and economic forces amid urban poverty and survival struggles."
+  },
+  modern: {
+    zh: "现代主义", en: "Modernism",
+    descZh: "一战前后的形式革命：意识流、碎片化、神话结构、自由诗。许多作家侨居欧洲，与乔伊斯、伍尔夫同属一个跨大西洋运动。",
+    descEn: "The formal revolution around WWI—stream of consciousness, fragmentation, mythic method, and free verse—linking American expatriates with Joyce and Woolf in a transatlantic avant-garde."
+  },
+  imagism: {
+    zh: "意象派", en: "Imagism",
+    descZh: "庞德等人倡导：直接处理“物”，删去一切多余的字，按音乐短语而非节拍器写诗。深受中国古典诗与日本俳句启发。",
+    descEn: "Championed by Ezra Pound: direct treatment of the 'thing,' absolute economy of language, and musical phrasing over metronomic meter—deeply inspired by classical Chinese poetry and Japanese haiku."
+  },
+  lost: {
+    zh: "迷惘的一代", en: "The Lost Generation",
+    descZh: "经历一战、对传统价值幻灭的一代作家，以海明威、菲茨杰拉德为代表，许多人在 1920 年代旅居巴黎。",
+    descEn: "The post-WWI generation disillusioned with traditional pieties, epitomized by Hemingway and Fitzgerald, many of whom lived as expatriates in 1920s Paris."
+  },
+  harlem: {
+    zh: "哈莱姆文艺复兴", en: "Harlem Renaissance",
+    descZh: "1920–30 年代纽约哈莱姆区的非裔文艺运动，把布鲁斯、爵士与黑人口语带入诗歌和小说，倡导“新黑人”的自我表达。",
+    descEn: "The 1920s–30s African American cultural flowering in Harlem, infusing poetry and fiction with blues, jazz rhythms, and vernacular vitality under the banner of the 'New Negro.'"
+  },
+  southern: {
+    zh: "南方文学", en: "Southern Renaissance & Gothic",
+    descZh: "以福克纳为中心的南方文学复兴，处理历史、家族、种族与罪责；南方哥特则以怪诞人物和暴力揭示道德与宗教困境。",
+    descEn: "Centered on Faulkner, confronting Southern history, family decay, race, and guilt; Southern Gothic employs grotesque figures and violence to expose moral and spiritual crises."
+  },
+  social: {
+    zh: "社会抗议文学", en: "Social Protest",
+    descZh: "从揭发黑幕运动到大萧条时期的左翼写作，聚焦劳工、贫困与种族压迫。",
+    descEn: "From Progressive Era muckraking to 1930s Depression-era proletarian writing, confronting industrial labor, poverty, and systemic racial injustice."
+  },
+  drama: {
+    zh: "现代戏剧", en: "Modern American Drama",
+    descZh: "奥尼尔奠定了严肃的美国戏剧，二战后米勒与田纳西·威廉斯达到高峰，此后有阿尔比、奥古斯特·威尔逊、库什纳等。",
+    descEn: "Established as a serious art by Eugene O'Neill, reaching midcentury heights with Arthur Miller and Tennessee Williams, and renewed by Albee, August Wilson, and Tony Kushner."
+  },
+  beat: {
+    zh: "垮掉的一代", en: "The Beat Generation",
+    descZh: "1950 年代反抗消费主义与冷战顺从的作家群体，推崇即兴、爵士节奏、公路、禅宗与反文化。",
+    descEn: "1950s countercultural rebels against consumerism and Cold War conformity, celebrating spontaneous prose, jazz cadence, the open road, and Zen Buddhism."
+  },
+  confess: {
+    zh: "自白派", en: "Confessional Poetry",
+    descZh: "把个人的精神疾病、家庭与创伤直接写入诗中，以洛厄尔《生活研究》为开端，普拉斯为代表。",
+    descEn: "Poetry bringing intimate psychological illness, family crisis, and trauma directly onto the page, inaugurated by Robert Lowell's Life Studies and epitomized by Sylvia Plath."
+  },
+  jewish: {
+    zh: "犹太裔文学", en: "Jewish American Fiction",
+    descZh: "战后犹太裔作家进入主流，书写移民经验、知识分子的困惑与道德追问。",
+    descEn: "Postwar Jewish American writers who moved to the center of the canon, exploring immigrant memory, urban intellectual angst, and moral inquiry."
+  },
+  blackhum: {
+    zh: "黑色幽默", en: "Black Humor",
+    descZh: "1960 年代以荒诞、反讽和怪诞喜剧处理战争、官僚体制与死亡，笑声底下是绝望。",
+    descEn: "1960s satiric fiction confronting war, bureaucracy, and mortality through absurdity, irony, and gallows comedy."
+  },
+  postmod: {
+    zh: "后现代主义", en: "Postmodernism",
+    descZh: "质疑宏大叙事与真实性，大量运用戏仿、元小说、拼贴与百科全书式结构。",
+    descEn: "Skeptical of grand narratives and stable truth, deploying parody, metafiction, pastiche, paranoia, and encyclopedic form."
+  },
+  multi: {
+    zh: "多元族裔文学", en: "Multiethnic Literatures",
+    descZh: "1960 年代民权运动之后，亚裔、原住民、拉丁裔等族裔作家大量涌现，重写“谁是美国人”的叙事。",
+    descEn: "Following the Civil Rights era, Asian American, Native American, and Latinx writers reshaped the canon and redefined who speaks for America."
+  },
+  minimal: {
+    zh: "极简主义", en: "Minimalism",
+    descZh: "以卡佛为代表的“肮脏现实主义”：短句、省略、蓝领日常，冰山之下藏着情感。",
+    descEn: "Associated with Raymond Carver and 'dirty realism': spare sentences, elliptical dialogue, and working-class domesticity where emotion lies beneath the surface."
+  }
+};
+
+const MOVE_ORDER = [
+  "puritan","faith","enlight","african","women","romant","transc","darkrom","abolit",
+  "realism","local","natural","modern","imagism","lost","harlem","southern","social",
+  "drama","beat","confess","jewish","blackhum","postmod","multi","minimal"
+];
+
+const MOVE_HOME = {
+  puritan:1,faith:1,enlight:2,african:2,women:1,romant:3,transc:3,darkrom:3,abolit:3,
+  realism:4,local:4,natural:4,modern:5,imagism:5,lost:5,harlem:5,southern:5,social:5,
+  drama:5,beat:6,confess:6,jewish:6,blackhum:6,postmod:6,multi:7,minimal:7
+};
+
+/* ==========================================================================
+   Seven Historical Periods & All 104 Canonical Authors (Bilingual)
+   ========================================================================== */
+const ERAS = [
+{
+  id: "colonial", roman: "I", nZh: "第一期 · PERIOD I", nEn: "Period I",
+  zh: "殖民地与清教时期", en: "Colonial and Puritan Literature",
+  shortZh: "殖民地与清教", shortEn: "Colonial",
+  start: 1607, end: 1765, c: "--e1",
+  bgZh: "英国移民在北美建立殖民地，新英格兰的清教徒希望建立一个按圣经治理的“圣约共同体”。这一时期没有职业作家，写作者是牧师、总督和普通信徒；文字的目的是记录神意、教导会众、省察灵魂。美国文学中的“使命感”、“例外论”与内省传统都可以追溯到这里。",
+  bgEn: "English settlers established the first North American colonies, with New England Puritans striving to build a scriptural 'covenant community.' Without professional authors, writing was practiced by ministers, governors, and lay believers to record providence, instruct congregations, and examine the soul—forging enduring American traditions of mission, exceptionalism, and inwardness.",
+  events: [
+    ["1607", "1607", "詹姆斯敦建立，第一个永久英国殖民地", "Jamestown founded, the first permanent English settlement"],
+    ["1620", "1620", "五月花号抵达普利茅斯，签订《五月花号公约》", "Mayflower arrives at Plymouth; Mayflower Compact signed"],
+    ["1630", "1630", "马萨诸塞湾殖民地建立，温斯罗普率众抵达", "Massachusetts Bay Colony founded under John Winthrop"],
+    ["1636", "1636", "哈佛学院创立", "Harvard College founded"],
+    ["1640", "1640", "《海湾圣诗》出版，北美印刷的第一本书", "The Bay Psalm Book published, first book printed in British North America"],
+    ["1692", "1692", "塞勒姆审巫案", "Salem Witch Trials"],
+    ["1730–40 年代", "1730s–40s", "第一次大觉醒", "First Great Awakening"]
+  ],
+  moves: ["puritan", "faith"],
+  europeZh: "同期欧洲为巴洛克与玄学派诗歌时代（多恩、赫伯特），弥尔顿《失乐园》（1667）与班扬《天路历程》（1678）出版。英格兰清教与新英格兰清教同出一源，泰勒的灵修诗明显继承了赫伯特。",
+  europeEn: "Contemporaneous with European Baroque and English Metaphysical poetry (Donne, Herbert), Milton's Paradise Lost (1667), and Bunyan's The Pilgrim's Progress (1678). New England Puritanism shared its roots with English Puritanism; Edward Taylor's devotional verse directly echoes George Herbert.",
+  authors: [
+    {zh:"威廉·布拉德福德",en:"William Bradford",lifeZh:"1590–1657",lifeEn:"1590–1657",tags:["puritan"],
+     noteZh:"普利茅斯殖民地总督，以编年史记录“朝圣先辈”的出走与定居，把殖民史写成神意史。",
+     noteEn:"Governor of Plymouth Colony whose chronicle of the Pilgrims' voyage and settlement frames colonial history as divine providence.",
+     works:[{y:"1630–51",en:"Of Plymouth Plantation",zh:"普利茅斯开拓史"}]},
+    {zh:"约翰·温斯罗普",en:"John Winthrop",lifeZh:"1588–1649",lifeEn:"1588–1649",tags:["puritan","faith"],
+     noteZh:"马萨诸塞湾总督，航行途中的布道提出“山上之城”，成为美国政治修辞的原型。",
+     noteEn:"Governor of Massachusetts Bay whose shipboard sermon coined the 'City upon a Hill' ideal, foundational to American political rhetoric.",
+     works:[{y:"1630",en:"A Model of Christian Charity",zh:"基督徒仁爱的典范"}]},
+    {zh:"安妮·布拉德斯特里特",en:"Anne Bradstreet",lifeZh:"约 1612–1672",lifeEn:"c. 1612–1672",tags:["puritan","women","faith"],
+     noteZh:"北美第一位出版诗集的诗人，后期写家庭、疾病与失去的短诗，在敬虔与人情之间保持张力。",
+     noteEn:"First published poet in British North America; her later domestic lyrics balance Puritan piety with tender earthly devotion.",
+     works:[{y:"1650",en:"The Tenth Muse Lately Sprung Up in America",zh:"第十位缪斯"},{y:"1678",en:"To My Dear and Loving Husband",zh:"致我亲爱的丈夫"}]},
+    {zh:"爱德华·泰勒",en:"Edward Taylor",lifeZh:"约 1642–1729",lifeEn:"c. 1642–1729",tags:["puritan","faith"],
+     noteZh:"边疆牧师，每次主持圣餐前写一首默想诗，奇喻繁复，手稿直到 1939 年才出版。",
+     noteEn:"Frontier minister who composed intricate metaphysical meditations before each communion; his manuscripts remained unpublished until 1939.",
+     works:[{y:"1682–1725",en:"Preparatory Meditations",zh:"预备默想集"},{y:"写作期约 1680",yEn:"c. 1680",en:"Huswifery",zh:"纺织"}]},
+    {zh:"玛丽·罗兰森",en:"Mary Rowlandson",lifeZh:"约 1637–1711",lifeEn:"c. 1637–1711",tags:["puritan","women"],
+     noteZh:"菲利普王战争中被俘，其“被俘叙事”把苦难解读为上帝的试炼与管教，开创了一种美国文类。",
+     noteEn:"Captured during King Philip's War, she interpreted her ordeal as divine chastisement, inaugurating the American captivity narrative.",
+     works:[{y:"1682",en:"The Sovereignty and Goodness of God",zh:"上帝的主权与良善"}]},
+    {zh:"科顿·马瑟",en:"Cotton Mather",lifeZh:"1663–1728",lifeEn:"1663–1728",tags:["puritan"],
+     noteZh:"清教第三代领袖，著述极丰，用圣徒传与预表论书写新英格兰教会史。",
+     noteEn:"Prolific third-generation Puritan minister who chronicled New England ecclesiastical history through hagiography and typology.",
+     works:[{y:"1693",en:"The Wonders of the Invisible World",zh:"无形世界的奇迹"},{y:"1702",en:"Magnalia Christi Americana",zh:"基督在美洲的伟绩"}]},
+    {zh:"乔纳森·爱德华兹",en:"Jonathan Edwards",lifeZh:"1703–1758",lifeEn:"1703–1758",tags:["puritan","faith"],
+     noteZh:"大觉醒的核心人物，也是美国最重要的哲学神学家之一，把洛克的经验论用于论证加尔文主义。",
+     noteEn:"Central figure of the First Great Awakening and America's preeminent philosophical theologian, synthesizing Lockean empiricism with Calvinism.",
+     works:[{y:"1741",en:"Sinners in the Hands of an Angry God",zh:"落在愤怒上帝手中的罪人"},{y:"1746",en:"A Treatise Concerning Religious Affections",zh:"宗教情感论"},{y:"1754",en:"Freedom of the Will",zh:"意志的自由"}]}
+  ]
+},
+{
+  id: "revolution", roman: "II", nZh: "第二期 · PERIOD II", nEn: "Period II",
+  zh: "理性与革命时期", en: "The Age of Reason and Revolution",
+  shortZh: "理性与革命", shortEn: "Revolution",
+  start: 1765, end: 1820, c: "--e2",
+  bgZh: "启蒙思想取代清教神学成为公共话语的主调。从印花税法危机到独立战争、制宪与新共和国建立，最重要的“文学”是政论、宣言和宪法辩论。同时，北美出现了第一批小说家和第一位出版诗集的非裔诗人，民族文学的问题第一次被提出。",
+  bgEn: "Enlightenment rationalism displaced Puritan theology in public discourse. From the Stamp Act crisis through independence and the Constitution, the era's defining texts were political essays, declarations, and tracts—while the first American novelists and the first published African American poet raised the question of a national literature.",
+  events: [
+    ["1765", "1765", "印花税法引发殖民地抗议", "Stamp Act sparks colonial protests"],
+    ["1775", "1775", "列克星敦枪声，独立战争开始", "Battles of Lexington and Concord; Revolutionary War begins"],
+    ["1776", "1776", "《独立宣言》发表", "Declaration of Independence adopted"],
+    ["1787", "1787", "费城制宪会议", "Constitutional Convention in Philadelphia"],
+    ["1789", "1789", "宪法生效，华盛顿就任总统", "Constitution takes effect; Washington inaugurated"],
+    ["1803", "1803", "路易斯安那购地", "Louisiana Purchase"],
+    ["1812–15", "1812–15", "第二次英美战争", "War of 1812"]
+  ],
+  moves: ["enlight", "african"],
+  europeZh: "同期欧洲为启蒙运动（洛克、伏尔泰、卢梭）与英国新古典主义（蒲柏、约翰逊）。美国革命与法国大革命相互激荡，潘恩两边都参与了。",
+  europeEn: "Paralleled by the European Enlightenment (Locke, Voltaire, Rousseau) and British Neoclassicism (Pope, Johnson). The American and French Revolutions reverberated across the Atlantic, with Thomas Paine active in both.",
+  authors: [
+    {zh:"本杰明·富兰克林",en:"Benjamin Franklin",lifeZh:"1706–1790",lifeEn:"1706–1790",tags:["enlight"],
+     noteZh:"印刷商、科学家、外交家。《自传》塑造了“白手起家”的美国神话，把清教的自省改写成世俗的自我完善。",
+     noteEn:"Printer, scientist, and diplomat whose Autobiography forged the myth of the self-made American, secularizing Puritan self-examination.",
+     works:[{y:"1732–58",en:"Poor Richard’s Almanack",zh:"穷理查年鉴"},{y:"1791",en:"The Autobiography",zh:"富兰克林自传"}]},
+    {zh:"托马斯·潘恩",en:"Thomas Paine",lifeZh:"1737–1809",lifeEn:"1737–1809",tags:["enlight"],
+     noteZh:"英国移民，以平易有力的散文把独立从精英议题变成大众信念。",
+     noteEn:"English-born pamphleteer whose lucid, urgent prose turned American independence from an elite debate into a popular conviction.",
+     works:[{y:"1776",en:"Common Sense",zh:"常识"},{y:"1776–83",en:"The American Crisis",zh:"美国危机"}]},
+    {zh:"托马斯·杰斐逊",en:"Thomas Jefferson",lifeZh:"1743–1826",lifeEn:"1743–1826",tags:["enlight"],
+     noteZh:"《独立宣言》的主要起草人，以自然权利学说为新国家立论。",
+     noteEn:"Principal author of the Declaration of Independence, grounding the new republic in Enlightenment natural rights philosophy.",
+     works:[{y:"1776",en:"The Declaration of Independence",zh:"独立宣言"},{y:"1785",en:"Notes on the State of Virginia",zh:"弗吉尼亚纪事"}]},
+    {zh:"汉密尔顿、麦迪逊、杰伊",en:"Hamilton, Madison & Jay",lifeZh:"",lifeEn:"",tags:["enlight"],
+     noteZh:"为宪法批准而写的八十五篇报刊文章，是美国政治思想的经典文本。",
+     noteEn:"Eighty-five newspaper essays advocating ratification of the Constitution, standing as the foundational work of American political theory.",
+     works:[{y:"1787–88",en:"The Federalist Papers",zh:"联邦党人文集"}]},
+    {zh:"克雷夫科尔",en:"J. Hector St. John de Crèvecœur",lifeZh:"1735–1813",lifeEn:"1735–1813",tags:["enlight"],
+     noteZh:"法裔移民，书信体作品第一次追问“美国人是什么样的新人”，提出熔炉意象的雏形。",
+     noteEn:"French-born agrarian whose epistolary essays famously asked 'What then is the American, this new man?' and introduced the melting-pot image.",
+     works:[{y:"1782",en:"Letters from an American Farmer",zh:"一个美国农夫的来信"}]},
+    {zh:"菲莉斯·惠特利",en:"Phillis Wheatley",lifeZh:"约 1753–1784",lifeEn:"c. 1753–1784",tags:["african","women","faith"],
+     noteZh:"幼年被贩卖为奴，北美第一位出版诗集的非裔作者，以新古典诗体写信仰与自由。",
+     noteEn:"Enslaved as a child, she became the first published African American poet, mastering neoclassical heroic couplets to address faith and liberty.",
+     works:[{y:"1773",en:"Poems on Various Subjects, Religious and Moral",zh:"各类主题诗集：宗教与道德"}]},
+    {zh:"奥拉达·艾奎亚诺",en:"Olaudah Equiano",lifeZh:"约 1745–1797",lifeEn:"c. 1745–1797",tags:["african","abolit","faith"],
+     noteZh:"自述从非洲被掳、为奴到赎身与皈依的经历，奠定了奴隶叙事的基本结构。",
+     noteEn:"Chronicled his capture in Africa, enslavement, self-emancipation, and conversion, establishing the template of the transatlantic slave narrative.",
+     works:[{y:"1789",en:"The Interesting Narrative of the Life of Olaudah Equiano",zh:"奥拉达·艾奎亚诺生平趣事"}]},
+    {zh:"菲利普·弗瑞诺",en:"Philip Freneau",lifeZh:"1752–1832",lifeEn:"1752–1832",tags:["enlight","romant"],
+     noteZh:"“革命诗人”，后期的自然短诗已带有浪漫主义气息。",
+     noteEn:"Known as the 'Poet of the American Revolution,' whose later nature lyrics anticipate Romantic sensibility.",
+     works:[{y:"1786",en:"The Wild Honey Suckle",zh:"野忍冬"}]},
+    {zh:"查尔斯·布罗克登·布朗",en:"Charles Brockden Brown",lifeZh:"1771–1810",lifeEn:"1771–1810",tags:["darkrom"],
+     noteZh:"美国最早的职业小说家之一，把欧洲哥特小说移植到美国乡野，影响了坡与霍桑。",
+     noteEn:"One of America's earliest professional novelists, transplanting European gothic psychology to the American frontier and influencing Poe and Hawthorne.",
+     works:[{y:"1798",en:"Wieland",zh:"维兰德"}]}
+  ]
+},
+{
+  id: "romantic", roman: "III", nZh: "第三期 · PERIOD III", nEn: "Period III",
+  zh: "浪漫主义时期", en: "American Romanticism & the American Renaissance",
+  shortZh: "浪漫主义", shortEn: "Romanticism",
+  start: 1820, end: 1865, c: "--e3",
+  bgZh: "领土西扩、市场革命与民主扩张带来强烈的民族自信，作家开始自觉寻找“美国的”题材与声音。1850–1855 年间《红字》《白鲸》《瓦尔登湖》《草叶集》密集出版，后来被批评家马西森称为“美国文艺复兴”。与此同时，奴隶制问题撕裂国家，最终导向内战。",
+  bgEn: "Westward expansion, the market revolution, and democratic fervor spurred writers to seek distinctly American themes and voices. The extraordinary burst of 1850–1855—The Scarlet Letter, Moby-Dick, Walden, Leaves of Grass—was famously dubbed the 'American Renaissance' by F. O. Matthiessen, even as the crisis of slavery drove the nation toward civil war.",
+  events: [
+    ["1825", "1825", "伊利运河通航", "Erie Canal opens"],
+    ["1830", "1830", "《印第安人迁移法》通过", "Indian Removal Act passed"],
+    ["1836", "1836", "超验主义俱乐部在康科德成立", "Transcendental Club founded in Concord"],
+    ["1846–48", "1846–48", "美墨战争", "Mexican-American War"],
+    ["1848", "1848", "塞尼卡福尔斯女权大会", "Seneca Falls Women's Rights Convention"],
+    ["1850", "1850", "《逃亡奴隶法》通过", "Fugitive Slave Act passed"],
+    ["1861–65", "1861–65", "南北战争", "American Civil War"]
+  ],
+  moves: ["romant", "transc", "darkrom", "abolit"],
+  europeZh: "同期欧洲为浪漫主义高峰：华兹华斯、柯勒律治、拜伦、雪莱、歌德、雨果。爱默生深受卡莱尔与德国唯心主义影响，而坡在法国被波德莱尔奉为先驱，反过来影响了象征主义。",
+  europeEn: "Coincided with high European Romanticism (Wordsworth, Coleridge, Byron, Shelley, Goethe, Hugo). Emerson drew deeply on Carlyle and German idealism, while Poe was championed in France by Baudelaire, shaping European Symbolism.",
+  authors: [
+    {zh:"华盛顿·欧文",en:"Washington Irving",lifeZh:"1783–1859",lifeEn:"1783–1859",tags:["romant"],
+     noteZh:"第一位赢得欧洲声誉的美国作家，把荷兰移民传说写成美国的民间故事。",
+     noteEn:"First American author to achieve international acclaim, recasting Dutch colonial legends into enduring American folklore.",
+     works:[{y:"1819–20",en:"The Sketch Book",zh:"见闻札记"},{y:"1819",en:"Rip Van Winkle",zh:"瑞普·凡·温克尔"}]},
+    {zh:"詹姆斯·费尼莫尔·库柏",en:"James Fenimore Cooper",lifeZh:"1789–1851",lifeEn:"1789–1851",tags:["romant"],
+     noteZh:"“皮袜子故事集”塑造了边疆英雄纳蒂·班波，开创了美国西部与荒野叙事。",
+     noteEn:"Creator of frontier scout Natty Bumppo in the Leatherstocking Tales, founding the American wilderness and Western romance.",
+     works:[{y:"1823",en:"The Pioneers",zh:"拓荒者"},{y:"1826",en:"The Last of the Mohicans",zh:"最后的莫希干人"}]},
+    {zh:"拉尔夫·沃尔多·爱默生",en:"Ralph Waldo Emerson",lifeZh:"1803–1882",lifeEn:"1803–1882",tags:["transc","faith"],
+     noteZh:"辞去牧职的一神论牧师，超验主义的领袖。《美国学者》被称为美国的“思想独立宣言”。",
+     noteEn:"Former Unitarian minister and leader of Transcendentalism; 'The American Scholar' was hailed as America's intellectual Declaration of Independence.",
+     works:[{y:"1836",en:"Nature",zh:"论自然"},{y:"1837",en:"The American Scholar",zh:"美国学者"},{y:"1841",en:"Self-Reliance",zh:"论自助"}]},
+    {zh:"亨利·戴维·梭罗",en:"Henry David Thoreau",lifeZh:"1817–1862",lifeEn:"1817–1862",tags:["transc"],
+     noteZh:"在瓦尔登湖畔独居两年，实践简朴生活；“公民不服从”的思想影响了甘地与马丁·路德·金。",
+     noteEn:"Practiced deliberate simplicity beside Walden Pond; his essay on civil disobedience profoundly influenced Gandhi and Martin Luther King Jr.",
+     works:[{y:"1849",en:"Civil Disobedience",zh:"论公民的不服从"},{y:"1854",en:"Walden",zh:"瓦尔登湖"}]},
+    {zh:"纳撒尼尔·霍桑",en:"Nathaniel Hawthorne",lifeZh:"1804–1864",lifeEn:"1804–1864",tags:["darkrom","faith"],
+     noteZh:"清教法官的后裔，以象征与寓言审视清教遗产中的罪、隐秘与骄傲。",
+     noteEn:"Descendant of a Salem witch-trial judge who probed Puritan guilt, secrecy, and pride through psychological allegory and symbol.",
+     works:[{y:"1835",en:"Young Goodman Brown",zh:"小伙子布朗"},{y:"1850",en:"The Scarlet Letter",zh:"红字"},{y:"1851",en:"The House of the Seven Gables",zh:"七个尖角顶的宅第"}]},
+    {zh:"赫尔曼·梅尔维尔",en:"Herman Melville",lifeZh:"1819–1891",lifeEn:"1819–1891",tags:["darkrom","faith"],
+     noteZh:"水手出身，把捕鲸航行写成关于恶、神意与认识极限的形而上史诗；生前几乎被遗忘，1920 年代才被重新发现。",
+     noteEn:"Former sailor who transformed whaling into a metaphysical epic of evil and epistemology; largely neglected in life until the 1920s Melville Revival.",
+     works:[{y:"1851",en:"Moby-Dick",zh:"白鲸"},{y:"1853",en:"Bartleby, the Scrivener",zh:"抄写员巴特比"},{y:"1924",en:"Billy Budd",zh:"比利·巴德"}]},
+    {zh:"埃德加·爱伦·坡",en:"Edgar Allan Poe",lifeZh:"1809–1849",lifeEn:"1809–1849",tags:["darkrom"],
+     noteZh:"哥特短篇、侦探小说与“效果统一”诗论的开创者，在法国比在美国更早被奉为大师。",
+     noteEn:"Pioneer of psychological gothic fiction, the detective story, and the 'unity of effect' poetic theory, celebrated in France before America.",
+     works:[{y:"1839",en:"The Fall of the House of Usher",zh:"厄舍府的崩塌"},{y:"1841",en:"The Murders in the Rue Morgue",zh:"莫格街凶杀案"},{y:"1845",en:"The Raven",zh:"乌鸦"},{y:"1846",en:"The Philosophy of Composition",zh:"创作的哲学"}]},
+    {zh:"沃尔特·惠特曼",en:"Walt Whitman",lifeZh:"1819–1892",lifeEn:"1819–1892",tags:["romant","transc"],
+     noteZh:"以自由诗歌唱民主、身体与普通人，一生不断增订同一部诗集，开创了美国诗歌的现代声音。",
+     noteEn:"Celebrated democracy, the body, and the common self in expansive free verse, revising Leaves of Grass across his lifetime.",
+     works:[{y:"1855",en:"Leaves of Grass",zh:"草叶集"},{y:"1855",en:"Song of Myself",zh:"自我之歌"},{y:"1865",en:"O Captain! My Captain!",zh:"啊，船长！我的船长！"}]},
+    {zh:"艾米莉·狄金森",en:"Emily Dickinson",lifeZh:"1830–1886",lifeEn:"1830–1886",tags:["women","faith"],
+     noteZh:"隐居阿默斯特，写下近一千八百首短诗，以破折号、斜韵与赞美诗格律探问死亡、信仰与永恒；生前几乎未发表。",
+     noteEn:"Reclusive Amherst poet of nearly 1,800 compressed lyrics using dashes, slant rhyme, and hymn meter to interrogate death, faith, and eternity.",
+     works:[{y:"1890",en:"Poems",zh:"诗集（身后首次结集）"},{y:"写作期约 1863",yEn:"c. 1863",en:"Because I could not stop for Death",zh:"因为我不能停下等候死神"}]},
+    {zh:"亨利·沃兹沃斯·朗费罗",en:"Henry Wadsworth Longfellow",lifeZh:"1807–1882",lifeEn:"1807–1882",tags:["romant"],
+     noteZh:"“炉边诗人”之首，当时最受欢迎的美国诗人，用欧洲诗体讲述美国历史与传说。",
+     noteEn:"Foremost of the 'Fireside Poets' and the most popular American poet of his century, casting American legends in European verse forms.",
+     works:[{y:"1847",en:"Evangeline",zh:"伊凡吉琳"},{y:"1855",en:"The Song of Hiawatha",zh:"海华沙之歌"}]},
+    {zh:"哈丽叶特·比彻·斯托",en:"Harriet Beecher Stowe",lifeZh:"1811–1896",lifeEn:"1811–1896",tags:["abolit","women","faith"],
+     noteZh:"出身牧师世家，小说以福音派情感力量控诉奴隶制，是十九世纪最畅销的美国小说。",
+     noteEn:"Born into a prominent clerical family, she mobilized evangelical sentiment against slavery in the nineteenth century's bestselling American novel.",
+     works:[{y:"1852",en:"Uncle Tom’s Cabin",zh:"汤姆叔叔的小屋"}]},
+    {zh:"弗雷德里克·道格拉斯",en:"Frederick Douglass",lifeZh:"约 1818–1895",lifeEn:"c. 1818–1895",tags:["african","abolit"],
+     noteZh:"逃亡奴隶、演说家，自述识字如何成为通向自由的道路，是奴隶叙事的巅峰。",
+     noteEn:"Self-emancipated orator and statesman whose Narrative—linking literacy to liberation—stands as the summit of the slave narrative tradition.",
+     works:[{y:"1845",en:"Narrative of the Life of Frederick Douglass",zh:"弗雷德里克·道格拉斯自述"},{y:"1852",en:"What to the Slave Is the Fourth of July?",zh:"七月四日对奴隶意味着什么？"}]},
+    {zh:"哈丽雅特·雅各布斯",en:"Harriet Jacobs",lifeZh:"约 1813–1897",lifeEn:"c. 1813–1897",tags:["african","abolit","women"],
+     noteZh:"以化名出版的女奴自传，揭示奴隶制下女性所受的性剥削。",
+     noteEn:"Published pseudonymously, her autobiography exposed the specific sexual exploitation and maternal struggles of enslaved women.",
+     works:[{y:"1861",en:"Incidents in the Life of a Slave Girl",zh:"一个女奴的生平"}]}
+  ]
+},
+{
+  id: "realism", roman: "IV", nZh: "第四期 · PERIOD IV", nEn: "Period IV",
+  zh: "现实主义与自然主义时期", en: "Realism and Naturalism",
+  shortZh: "现实与自然主义", shortEn: "Realism",
+  start: 1865, end: 1914, c: "--e4",
+  bgZh: "内战之后，美国迅速工业化、城市化，移民大量涌入，边疆宣告消失，财富高度集中，马克·吐温称之为“镀金时代”。浪漫主义的理想主义让位于对日常经验、社会阶层与经济力量的冷静观察。文学市场与杂志业的扩张造就了第一批职业作家。",
+  bgEn: "Post-Civil War America underwent rapid industrialization, urbanization, mass immigration, and the closing of the frontier—an era Mark Twain christened 'The Gilded Age.' Romantic idealism gave way to unsentimental scrutiny of everyday life, class, and economic determinism, supported by an expanding national magazine market.",
+  events: [
+    ["1865", "1865", "内战结束，林肯遇刺", "End of Civil War; assassination of Abraham Lincoln"],
+    ["1869", "1869", "横贯大陆铁路贯通", "Transcontinental Railroad completed"],
+    ["1873", "1873", "马克·吐温与华纳合著《镀金时代》，时代由此得名", "Twain & Warner publish The Gilded Age"],
+    ["1882", "1882", "《排华法案》通过", "Chinese Exclusion Act passed"],
+    ["1890", "1890", "人口普查宣布边疆消失", "U.S. Census declares the closure of the frontier"],
+    ["1898", "1898", "美西战争", "Spanish-American War"],
+    ["1900–1910 年代", "1900s–10s", "进步主义运动与揭发黑幕新闻", "Progressive Era and muckraking journalism"]
+  ],
+  moves: ["realism", "local", "natural", "women"],
+  europeZh: "同期欧洲为现实主义与自然主义的盛期：巴尔扎克、福楼拜、左拉、屠格涅夫、托尔斯泰、乔治·艾略特。亨利·詹姆斯长居欧洲，与屠格涅夫、福楼拜圈子往来密切；自然主义作家直接以左拉为师。",
+  europeEn: "Paralleled European Realism and Naturalism (Balzac, Flaubert, Zola, Turgenev, Tolstoy, George Eliot). Henry James lived in Europe among Flaubert's and Turgenev's circles, while American Naturalists looked directly to Émile Zola.",
+  authors: [
+    {zh:"马克·吐温",en:"Mark Twain (Samuel L. Clemens)",lifeZh:"1835–1910",lifeEn:"1835–1910",tags:["realism","local"],
+     noteZh:"以密西西比河流域的方言和幽默写出真正“美国的”小说。海明威说，现代美国文学都源自《哈克贝利·费恩历险记》。",
+     noteEn:"Brought Mississippi River vernacular and sharp satire to American fiction; Hemingway declared all modern American literature derives from Huckleberry Finn.",
+     works:[{y:"1865",en:"The Celebrated Jumping Frog of Calaveras County",zh:"卡拉维拉斯县驰名的跳蛙"},{y:"1876",en:"The Adventures of Tom Sawyer",zh:"汤姆·索亚历险记"},{y:"1883",en:"Life on the Mississippi",zh:"密西西比河上的生活"},{y:"1884",en:"Adventures of Huckleberry Finn",zh:"哈克贝利·费恩历险记"}]},
+    {zh:"威廉·迪恩·豪威尔斯",en:"William Dean Howells",lifeZh:"1837–1920",lifeEn:"1837–1920",tags:["realism"],
+     noteZh:"《大西洋月刊》主编，被称为“美国现实主义之父”，提携了吐温、詹姆斯与年轻一代作家。",
+     noteEn:"Editor of The Atlantic Monthly and 'Dean of American Letters,' who championed Realism and mentored Twain, James, and younger realists.",
+     works:[{y:"1885",en:"The Rise of Silas Lapham",zh:"塞拉斯·拉帕姆的发迹"},{y:"1891",en:"Criticism and Fiction",zh:"批评与小说"}]},
+    {zh:"亨利·詹姆斯",en:"Henry James",lifeZh:"1843–1916",lifeEn:"1843–1916",tags:["realism"],
+     noteZh:"心理现实主义大师，反复书写“国际题材”：天真的美国人遭遇世故的欧洲；以“视点”技巧影响了整个现代小说。",
+     noteEn:"Master of psychological realism and the 'international theme'—innocent Americans encountering sophisticated Europe—whose point-of-view craft reshaped the modern novel.",
+     works:[{y:"1878",en:"Daisy Miller",zh:"黛西·米勒"},{y:"1881",en:"The Portrait of a Lady",zh:"一位女士的画像"},{y:"1884",en:"The Art of Fiction",zh:"小说的艺术"},{y:"1898",en:"The Turn of the Screw",zh:"螺丝在拧紧"},{y:"1903",en:"The Ambassadors",zh:"使节"}]},
+    {zh:"萨拉·奥恩·朱厄特",en:"Sarah Orne Jewett",lifeZh:"1849–1909",lifeEn:"1849–1909",tags:["local","women"],
+     noteZh:"地方色彩小说的代表，写缅因海边小镇的女性群像，结构松散却极细腻。",
+     noteEn:"Preeminent New England regionalist whose luminous, episodic portraits of coastal Maine women influenced Willa Cather.",
+     works:[{y:"1896",en:"The Country of the Pointed Firs",zh:"尖枞树之乡"}]},
+    {zh:"凯特·肖邦",en:"Kate Chopin",lifeZh:"1850–1904",lifeEn:"1850–1904",tags:["local","women"],
+     noteZh:"以路易斯安那克里奥尔社会为背景，写已婚女性的性觉醒与自我，出版时饱受非议，二十世纪后期被女性主义批评重新发现。",
+     noteEn:"Set in Louisiana Creole society, her candid portrayal of female desire and autonomy drew censure in 1899 before feminist rediscovery.",
+     works:[{y:"1894",en:"The Story of an Hour",zh:"一小时的故事"},{y:"1899",en:"The Awakening",zh:"觉醒"}]},
+    {zh:"夏洛特·珀金斯·吉尔曼",en:"Charlotte Perkins Gilman",lifeZh:"1860–1935",lifeEn:"1860–1935",tags:["women"],
+     noteZh:"以一位被“休息疗法”禁锢的女性的日记，揭示医学与婚姻对女性的压制。",
+     noteEn:"Through the secret diary of a woman confined by the 'rest cure,' she exposed the patriarchal policing of women's minds and bodies.",
+     works:[{y:"1892",en:"The Yellow Wallpaper",zh:"黄色墙纸"}]},
+    {zh:"斯蒂芬·克莱恩",en:"Stephen Crane",lifeZh:"1871–1900",lifeEn:"1871–1900",tags:["natural"],
+     noteZh:"自然主义先驱，从未上过战场却写出最逼真的内战心理小说，印象主义笔法极为现代。",
+     noteEn:"Pioneer of American Naturalism whose impressionistic Civil War novel—written without battle experience—captured psychological terror with striking modernity.",
+     works:[{y:"1893",en:"Maggie: A Girl of the Streets",zh:"街头女郎玛吉"},{y:"1895",en:"The Red Badge of Courage",zh:"红色英勇勋章"},{y:"1897",en:"The Open Boat",zh:"海上扁舟"}]},
+    {zh:"弗兰克·诺里斯",en:"Frank Norris",lifeZh:"1870–1902",lifeEn:"1870–1902",tags:["natural"],
+     noteZh:"自觉追随左拉，写贪婪与本能如何吞噬人。",
+     noteEn:"Conscious disciple of Zola who dramatized how greed, primal instinct, and railroad monopolies crush individual will.",
+     works:[{y:"1899",en:"McTeague",zh:"麦克提格"},{y:"1901",en:"The Octopus",zh:"章鱼"}]},
+    {zh:"西奥多·德莱塞",en:"Theodore Dreiser",lifeZh:"1871–1945",lifeEn:"1871–1945",tags:["natural"],
+     noteZh:"以笨重而有力的文笔写欲望、金钱与城市，小说中人物的沉浮不受道德而受环境决定。",
+     noteEn:"Chronicled urban desire, money, and social drift in unvarnished prose where circumstance rather than conventional morality governs fate.",
+     works:[{y:"1900",en:"Sister Carrie",zh:"嘉莉妹妹"},{y:"1925",en:"An American Tragedy",zh:"美国悲剧"}]},
+    {zh:"杰克·伦敦",en:"Jack London",lifeZh:"1876–1916",lifeEn:"1876–1916",tags:["natural","social"],
+     noteZh:"把达尔文的生存竞争与社会主义理想写进北方荒野与海上冒险故事。",
+     noteEn:"Fused Darwinian struggle for survival with socialist critique in gripping Yukon wilderness and maritime narratives.",
+     works:[{y:"1903",en:"The Call of the Wild",zh:"野性的呼唤"},{y:"1909",en:"Martin Eden",zh:"马丁·伊登"}]},
+    {zh:"伊迪丝·沃顿",en:"Edith Wharton",lifeZh:"1862–1937",lifeEn:"1862–1937",tags:["realism","women"],
+     noteZh:"出身纽约上流社会，以讽刺之笔写旧纽约的风俗与牢笼；首位获普利策小说奖的女性。",
+     noteEn:"Born into Old New York aristocracy, she dissected its gilded manners and social cages with biting irony; first woman to win the Pulitzer Prize for Fiction.",
+     works:[{y:"1905",en:"The House of Mirth",zh:"欢乐之家"},{y:"1911",en:"Ethan Frome",zh:"伊坦·弗洛美"},{y:"1920",en:"The Age of Innocence",zh:"纯真年代"}]},
+    {zh:"W. E. B. 杜波依斯",en:"W. E. B. Du Bois",lifeZh:"1868–1963",lifeEn:"1868–1963",tags:["african"],
+     noteZh:"社会学家、民权运动领袖，提出“双重意识”与“肤色界线”，是二十世纪非裔思想的起点。",
+     noteEn:"Sociologist and civil rights leader whose concepts of 'double consciousness' and 'the color line' anchored twentieth-century Black thought.",
+     works:[{y:"1903",en:"The Souls of Black Folk",zh:"黑人的灵魂"}]},
+    {zh:"厄普顿·辛克莱",en:"Upton Sinclair",lifeZh:"1878–1968",lifeEn:"1878–1968",tags:["social","natural"],
+     noteZh:"揭发黑幕运动的代表作，本意写移民工人的苦难，却因揭露肉类加工业的卫生问题推动了食品药品立法。",
+     noteEn:"Muckraking classic intended to expose the exploitation of immigrant laborers, whose depiction of meatpacking spurred federal food-safety reform.",
+     works:[{y:"1906",en:"The Jungle",zh:"屠场"}]},
+    {zh:"欧·亨利",en:"O. Henry (William Sydney Porter)",lifeZh:"1862–1910",lifeEn:"1862–1910",tags:["local"],
+     noteZh:"以出人意料的结尾著称的短篇小说家，写纽约小人物的悲喜。",
+     noteEn:"Master of the twist-ending short story, capturing the everyday ironies and quiet generosity of working-class New Yorkers.",
+     works:[{y:"1905",en:"The Gift of the Magi",zh:"麦琪的礼物"},{y:"1907",en:"The Last Leaf",zh:"最后一片叶子"}]}
+  ]
+},
+{
+  id: "modernism", roman: "V", nZh: "第五期 · PERIOD V", nEn: "Period V",
+  zh: "现代主义时期", en: "Modernism, the Jazz Age & the Depression",
+  shortZh: "现代主义", shortEn: "Modernism",
+  start: 1914, end: 1945, c: "--e5",
+  bgZh: "一战摧毁了十九世纪的进步信念。1920 年代是爵士时代：繁荣、禁酒、城市化与新女性；1929 年股市崩盘后进入大萧条，左翼与社会抗议文学兴起。美国诗歌与小说在形式上全面革新，并开始获得世界声誉：1930 年至 1962 年间，刘易斯、奥尼尔、赛珍珠、福克纳、海明威、斯坦贝克先后获诺贝尔文学奖。",
+  bgEn: "World War I shattered nineteenth-century faith in progress. The 1920s Jazz Age brought prosperity, Prohibition, and radical formal experimentation, followed by the 1929 crash and Depression-era social protest. American literature achieved global stature, with Lewis, O'Neill, Buck, Faulkner, Hemingway, and Steinbeck winning the Nobel Prize.",
+  events: [
+    ["1917", "1917", "美国参加一战", "United States enters World War I"],
+    ["1920", "1920", "禁酒令生效；第十九修正案赋予女性投票权", "Prohibition begins; 19th Amendment grants women's suffrage"],
+    ["1925", "1925", "斯科普斯“猴子审判”", "Scopes Monkey Trial"],
+    ["1929", "1929", "股市崩盘，大萧条开始", "Stock Market Crash; Great Depression begins"],
+    ["1930", "1930", "辛克莱·刘易斯成为首位获诺贝尔文学奖的美国作家", "Sinclair Lewis becomes first American Nobel laureate in Literature"],
+    ["1933", "1933", "罗斯福推行新政", "Franklin D. Roosevelt launches the New Deal"],
+    ["1941", "1941", "珍珠港事件，美国参加二战", "Pearl Harbor attack; United States enters World War II"]
+  ],
+  moves: ["modern", "imagism", "lost", "harlem", "southern", "social", "drama"],
+  europeZh: "同期欧洲为现代主义高峰：乔伊斯《尤利西斯》与艾略特《荒原》同在 1922 年出版，伍尔夫、普鲁斯特、卡夫卡、里尔克同时活跃。巴黎是美国侨居作家的中心，斯泰因的沙龙连接着毕加索与海明威。",
+  europeEn: "High European Modernism: Joyce's Ulysses and Eliot's The Waste Land both appeared in 1922 alongside Woolf, Proust, Kafka, and Rilke. Paris served as the hub for American expatriates, with Gertrude Stein's salon linking Picasso and Hemingway.",
+  authors: [
+    {zh:"埃兹拉·庞德",en:"Ezra Pound",lifeZh:"1885–1972",lifeEn:"1885–1972",tags:["imagism","modern"],
+     noteZh:"意象派发起人、现代主义的组织者，编辑了艾略特的《荒原》，并通过费诺罗萨的笔记翻译中国古诗。",
+     noteEn:"Architect of Imagism and impresario of Modernism who edited Eliot's The Waste Land and translated classical Chinese poetry via Fenollosa's notebooks.",
+     works:[{y:"1913",en:"In a Station of the Metro",zh:"在地铁站"},{y:"1915",en:"Cathay",zh:"华夏集"},{y:"1917–62",en:"The Cantos",zh:"诗章"}]},
+    {zh:"T. S. 艾略特",en:"T. S. Eliot",lifeZh:"1888–1965",lifeEn:"1888–1965",tags:["modern","faith"],
+     noteZh:"生于圣路易斯，后入籍英国并皈依英国国教。《荒原》以碎片与神话写战后精神废墟，《四个四重奏》则是现代最重要的宗教诗之一。1948 年获诺贝尔文学奖。",
+     noteEn:"St. Louis-born poet who became a British citizen and Anglican; The Waste Land defined postwar spiritual fragmentation, while Four Quartets stands as a summit of modern religious verse. Nobel Prize, 1948.",
+     works:[{y:"1915",en:"The Love Song of J. Alfred Prufrock",zh:"J. 阿尔弗雷德·普鲁弗洛克的情歌"},{y:"1922",en:"The Waste Land",zh:"荒原"},{y:"1943",en:"Four Quartets",zh:"四个四重奏"}]},
+    {zh:"罗伯特·弗罗斯特",en:"Robert Frost",lifeZh:"1874–1963",lifeEn:"1874–1963",tags:["modern"],
+     noteZh:"用新英格兰农民的口语与传统格律写看似朴素、实则幽暗的诗，四获普利策诗歌奖。",
+     noteEn:"Wedded New England vernacular speech to traditional meter in deceptively plain, philosophically austere poems; four-time Pulitzer Prize winner.",
+     works:[{y:"1914",en:"North of Boston",zh:"波士顿以北"},{y:"1916",en:"The Road Not Taken",zh:"未选择的路"},{y:"1923",en:"Stopping by Woods on a Snowy Evening",zh:"雪夜林边停留"}]},
+    {zh:"华莱士·史蒂文斯",en:"Wallace Stevens",lifeZh:"1879–1955",lifeEn:"1879–1955",tags:["modern"],
+     noteZh:"保险公司副总裁，诗歌探讨想象与现实的关系，词藻华丽而哲思深奥。",
+     noteEn:"Insurance executive whose opulent, philosophically exacting verse meditates on the interplay between imagination and reality.",
+     works:[{y:"1923",en:"Harmonium",zh:"簧风琴"}]},
+    {zh:"威廉·卡洛斯·威廉斯",en:"William Carlos Williams",lifeZh:"1883–1963",lifeEn:"1883–1963",tags:["imagism","modern"],
+     noteZh:"新泽西的乡镇医生，主张“观念只在事物之中”，用美国日常口语写诗。",
+     noteEn:"New Jersey physician who championed 'no ideas but in things,' crafting an American idiom rooted in ordinary speech and local detail.",
+     works:[{y:"1923",en:"Spring and All",zh:"春天及一切"},{y:"1946–58",en:"Paterson",zh:"帕特森"}]},
+    {zh:"格特鲁德·斯泰因",en:"Gertrude Stein",lifeZh:"1874–1946",lifeEn:"1874–1946",tags:["modern","lost","women"],
+     noteZh:"巴黎沙龙的主人，以重复与语言实验著称；“迷惘的一代”一语经海明威引用而流传。",
+     noteEn:"Parisian salonnière and radical experimentalist of repetition and cubist prose; her phrase 'a lost generation' was immortalized by Hemingway.",
+     works:[{y:"1909",en:"Three Lives",zh:"三个女人"},{y:"1933",en:"The Autobiography of Alice B. Toklas",zh:"艾丽斯·B. 托克拉斯自传"}]},
+    {zh:"F. 斯科特·菲茨杰拉德",en:"F. Scott Fitzgerald",lifeZh:"1896–1940",lifeEn:"1896–1940",tags:["lost","modern"],
+     noteZh:"“爵士时代”的命名者与编年史家，以华美而哀伤的文笔写美国梦的幻灭。",
+     noteEn:"Chronicler of the Jazz Age whose lyrical, elegiac prose anatomized wealth, longing, and the disillusionment of the American Dream.",
+     works:[{y:"1920",en:"This Side of Paradise",zh:"人间天堂"},{y:"1925",en:"The Great Gatsby",zh:"了不起的盖茨比"},{y:"1934",en:"Tender Is the Night",zh:"夜色温柔"}]},
+    {zh:"欧内斯特·海明威",en:"Ernest Hemingway",lifeZh:"1899–1961",lifeEn:"1899–1961",tags:["lost","modern"],
+     noteZh:"以“冰山理论”和极简的电报式句子重塑了英语散文，写战争、死亡与“压力下的优雅”。1954 年获诺贝尔文学奖。",
+     noteEn:"Reshaped English prose with his spare 'iceberg theory,' depicting war, mortality, and 'grace under pressure.' Nobel Prize, 1954.",
+     works:[{y:"1926",en:"The Sun Also Rises",zh:"太阳照常升起"},{y:"1929",en:"A Farewell to Arms",zh:"永别了，武器"},{y:"1940",en:"For Whom the Bell Tolls",zh:"丧钟为谁而鸣"},{y:"1952",en:"The Old Man and the Sea",zh:"老人与海"}]},
+    {zh:"威廉·福克纳",en:"William Faulkner",lifeZh:"1897–1962",lifeEn:"1897–1962",tags:["southern","modern"],
+     noteZh:"在虚构的约克纳帕塔法县里写南方家族的衰败与种族罪责，意识流与多视角叙事极为大胆。1949 年获诺贝尔文学奖。",
+     noteEn:"Created the mythic Yoknapatawpha County to confront Southern dynastic decay and racial guilt through daring stream-of-consciousness. Nobel Prize, 1949.",
+     works:[{y:"1929",en:"The Sound and the Fury",zh:"喧哗与骚动"},{y:"1930",en:"As I Lay Dying",zh:"我弥留之际"},{y:"1932",en:"Light in August",zh:"八月之光"},{y:"1936",en:"Absalom, Absalom!",zh:"押沙龙，押沙龙！"}]},
+    {zh:"辛克莱·刘易斯",en:"Sinclair Lewis",lifeZh:"1885–1951",lifeEn:"1885–1951",tags:["realism"],
+     noteZh:"讽刺中西部小镇的庸俗与顺从，“巴比特”成为英语中市侩的代名词。1930 年获诺贝尔文学奖。",
+     noteEn:"Satirized Midwestern small-town conformity and bourgeois boosterism; 'Babbitt' entered the English lexicon. First American Nobel laureate, 1930.",
+     works:[{y:"1920",en:"Main Street",zh:"大街"},{y:"1922",en:"Babbitt",zh:"巴比特"}]},
+    {zh:"约翰·斯坦贝克",en:"John Steinbeck",lifeZh:"1902–1968",lifeEn:"1902–1968",tags:["social","natural"],
+     noteZh:"大萧条时期最重要的社会小说家，写加州农业工人与“俄克佬”的流亡，借《出埃及记》的框架讲述迁徙。1962 年获诺贝尔文学奖。",
+     noteEn:"Preeminent Depression-era social novelist who cast the Dust Bowl migration of 'Okies' to California in biblical Exodus proportions. Nobel Prize, 1962.",
+     works:[{y:"1937",en:"Of Mice and Men",zh:"人鼠之间"},{y:"1939",en:"The Grapes of Wrath",zh:"愤怒的葡萄"},{y:"1952",en:"East of Eden",zh:"伊甸之东"}]},
+    {zh:"约翰·多斯·帕索斯",en:"John Dos Passos",lifeZh:"1896–1970",lifeEn:"1896–1970",tags:["social","modern"],
+     noteZh:"三部曲以“新闻短片”“摄影眼”与人物传记拼贴出二十世纪初的美国全景。",
+     noteEn:"Assembled a sweeping panorama of early twentieth-century America using 'Newsreels,' 'Camera Eye' streams, and modernist biographies.",
+     works:[{y:"1930–36",en:"U.S.A.",zh:"美国（三部曲）"}]},
+    {zh:"尤金·奥尼尔",en:"Eugene O’Neill",lifeZh:"1888–1953",lifeEn:"1888–1953",tags:["drama"],
+     noteZh:"美国严肃戏剧的奠基人，吸收表现主义与希腊悲剧。1936 年获诺贝尔文学奖。",
+     noteEn:"Founder of serious American drama, fusing Expressionism and Greek tragedy with searing autobiographical realism. Nobel Prize, 1936.",
+     works:[{y:"1922",en:"The Hairy Ape",zh:"毛猿"},{y:"1924",en:"Desire Under the Elms",zh:"榆树下的欲望"},{y:"1956",en:"Long Day’s Journey into Night",zh:"进入黑夜的漫长旅程（1941 年写成）"}]},
+    {zh:"桑顿·怀尔德",en:"Thornton Wilder",lifeZh:"1897–1975",lifeEn:"1897–1975",tags:["drama"],
+     noteZh:"以几乎空无布景的舞台写新英格兰小镇的生与死。",
+     noteEn:"Stripped the stage of scenery to illuminate the quiet miracle of everyday life and mortality in a New England town.",
+     works:[{y:"1938",en:"Our Town",zh:"我们的小镇"}]},
+    {zh:"兰斯顿·休斯",en:"Langston Hughes",lifeZh:"1901–1967",lifeEn:"1901–1967",tags:["harlem","african"],
+     noteZh:"哈莱姆文艺复兴的代表诗人，把布鲁斯与爵士的节奏写进诗行。",
+     noteEn:"Laureate of the Harlem Renaissance who wove the cadences of blues, jazz, and Black vernacular directly into lyric poetry.",
+     works:[{y:"1921",en:"The Negro Speaks of Rivers",zh:"黑人谈河流"},{y:"1926",en:"The Weary Blues",zh:"疲惫的布鲁斯"}]},
+    {zh:"佐拉·尼尔·赫斯顿",en:"Zora Neale Hurston",lifeZh:"1891–1960",lifeEn:"1891–1960",tags:["harlem","african","women"],
+     noteZh:"人类学家兼小说家，以南方黑人方言写一位女性寻找自我的一生，被埋没多年后由艾丽斯·沃克重新发掘。",
+     noteEn:"Anthropologist and novelist who celebrated Southern Black folklore and female self-discovery; famously recovered by Alice Walker.",
+     works:[{y:"1937",en:"Their Eyes Were Watching God",zh:"他们眼望上苍"}]},
+    {zh:"理查德·赖特",en:"Richard Wright",lifeZh:"1908–1960",lifeEn:"1908–1960",tags:["african","social"],
+     noteZh:"“抗议小说”的代表，以芝加哥黑人青年别格的悲剧控诉种族主义。",
+     noteEn:"Master of the African American protest novel, indicting systemic racism through the stark tragedy of Bigger Thomas in Chicago.",
+     works:[{y:"1940",en:"Native Son",zh:"土生子"},{y:"1945",en:"Black Boy",zh:"黑孩子"}]},
+    {zh:"赛珍珠",en:"Pearl S. Buck",lifeZh:"1892–1973",lifeEn:"1892–1973",tags:["women","faith"],
+     noteZh:"传教士之女，在中国长大，在南京大学任教；以中国农民王龙一家为题材，1938 年获诺贝尔文学奖。",
+     noteEn:"Raised in China by missionary parents and a professor in Nanjing; her sympathetic epic of Chinese peasant life won the 1938 Nobel Prize.",
+     works:[{y:"1931",en:"The Good Earth",zh:"大地"}]}
+  ]
+},
+{
+  id: "postwar", roman: "VI", nZh: "第六期 · PERIOD VI", nEn: "Period VI",
+  zh: "战后文学时期", en: "Postwar Literature",
+  shortZh: "战后文学", shortEn: "Postwar",
+  start: 1945, end: 1970, c: "--e6",
+  bgZh: "二战后美国成为超级大国，郊区化、消费社会与冷战共同塑造了“富裕而焦虑”的五十年代。麦卡锡主义、核恐惧与顺从文化引发反叛；民权运动、越战与反文化运动在六十年代撕开社会裂缝。文学一面延续现实主义，一面走向荒诞、黑色幽默与后现代实验。",
+  bgEn: "Postwar superpower status, suburbanization, consumerism, and Cold War nuclear anxiety produced an 'affluent yet anxious' 1950s, followed by the upheavals of Civil Rights, Vietnam, and the 1960s counterculture. Literature balanced psychological realism with Beat rebellion, confessional poetry, black humor, and early postmodernism.",
+  events: [
+    ["1945", "1945", "二战结束，原子弹投放广岛、长崎", "End of WWII; atomic bombings of Hiroshima and Nagasaki"],
+    ["1950–53", "1950–53", "朝鲜战争", "Korean War"],
+    ["1950 年代", "1950s", "麦卡锡主义", "McCarthyism and the Second Red Scare"],
+    ["1954", "1954", "布朗诉教育委员会案，学校种族隔离违宪", "Brown v. Board of Education outlaws school segregation"],
+    ["1963", "1963", "肯尼迪遇刺；马丁·路德·金发表《我有一个梦想》", "JFK assassinated; MLK delivers 'I Have a Dream'"],
+    ["1965–73", "1965–73", "越战升级与反战运动", "Vietnam War escalation and antiwar movement"],
+    ["1969", "1969", "阿波罗登月", "Apollo 11 moon landing"]
+  ],
+  moves: ["drama", "jewish", "southern", "beat", "confess", "blackhum", "postmod", "african"],
+  europeZh: "同期欧洲为存在主义（萨特、加缪）、荒诞派戏剧（贝克特《等待戈多》，1953）与法国新小说。纳博科夫、辛格等流亡作家把欧洲传统直接带入美国文学。",
+  europeEn: "Paralleled European Existentialism (Sartre, Camus), Theatre of the Absurd (Beckett's Waiting for Godot, 1953), and the French nouveau roman, while émigrés like Nabokov infused European artifice directly into American fiction.",
+  authors: [
+    {zh:"阿瑟·米勒",en:"Arthur Miller",lifeZh:"1915–2005",lifeEn:"1915–2005",tags:["drama","jewish"],
+     noteZh:"写普通人的悲剧。《萨勒姆的女巫》借 1692 年审巫案影射麦卡锡主义，与第一期遥相呼应。",
+     noteEn:"Elevated the common man to tragic stature; The Crucible used the 1692 Salem witch trials as an allegory of McCarthyism, echoing Period I.",
+     works:[{y:"1949",en:"Death of a Salesman",zh:"推销员之死"},{y:"1953",en:"The Crucible",zh:"萨勒姆的女巫"}]},
+    {zh:"田纳西·威廉斯",en:"Tennessee Williams",lifeZh:"1911–1983",lifeEn:"1911–1983",tags:["drama","southern"],
+     noteZh:"以诗意而残酷的舞台写南方旧梦的破碎与脆弱的人。",
+     noteEn:"Brought poetic intensity and Southern Gothic pathos to the American stage, portraying fragile dreamers undone by reality.",
+     works:[{y:"1944",en:"The Glass Menagerie",zh:"玻璃动物园"},{y:"1947",en:"A Streetcar Named Desire",zh:"欲望号街车"}]},
+    {zh:"J. D. 塞林格",en:"J. D. Salinger",lifeZh:"1919–2010",lifeEn:"1919–2010",tags:["modern"],
+     noteZh:"以少年霍尔顿的口吻讽刺成人世界的“虚伪”，成为几代青年的反叛圣经。",
+     noteEn:"Through Holden Caulfield's restless vernacular critique of adult 'phoniness,' he defined postwar adolescent alienation.",
+     works:[{y:"1951",en:"The Catcher in the Rye",zh:"麦田里的守望者"}]},
+    {zh:"拉尔夫·埃里森",en:"Ralph Ellison",lifeZh:"1914–1994",lifeEn:"1914–1994",tags:["african","modern"],
+     noteZh:"无名叙述者在白人社会中“看不见”的经历，融合爵士、民间传说与现代主义技巧。",
+     noteEn:"Fused jazz improvisation, Black folklore, and modernist virtuosity in an unnamed narrator's odyssey through racial invisibility.",
+     works:[{y:"1952",en:"Invisible Man",zh:"看不见的人"}]},
+    {zh:"詹姆斯·鲍德温",en:"James Baldwin",lifeZh:"1924–1987",lifeEn:"1924–1987",tags:["african","faith"],
+     noteZh:"少年时是五旬节派的童子传道人，以布道般的散文写种族、信仰与性。",
+     noteEn:"Former teenage Pentecostal preacher whose prophetic essays and novels examined race, sexuality, and American moral reckoning.",
+     works:[{y:"1953",en:"Go Tell It on the Mountain",zh:"向苍天呼吁"},{y:"1955",en:"Notes of a Native Son",zh:"土生子札记"},{y:"1963",en:"The Fire Next Time",zh:"下一次将是烈火"}]},
+    {zh:"弗兰纳里·奥康纳",en:"Flannery O’Connor",lifeZh:"1925–1964",lifeEn:"1925–1964",tags:["southern","faith","women"],
+     noteZh:"虔诚的天主教徒，在“基督萦绕的”南方以暴力与怪诞写恩典临到不情愿的人。",
+     noteEn:"Devout Catholic writer of the 'Christ-haunted' South who used grotesque comedy and sudden violence to dramatize unsought grace.",
+     works:[{y:"1952",en:"Wise Blood",zh:"慧血"},{y:"1955",en:"A Good Man Is Hard to Find",zh:"好人难寻"}]},
+    {zh:"哈珀·李",en:"Harper Lee",lifeZh:"1926–2016",lifeEn:"1926–2016",tags:["southern","women"],
+     noteZh:"以孩子的眼光写大萧条时期亚拉巴马小镇的种族审判。",
+     noteEn:"Viewed a Depression-era Alabama racial trial through a child's eyes, creating an enduring touchstone of moral courage.",
+     works:[{y:"1960",en:"To Kill a Mockingbird",zh:"杀死一只知更鸟"}]},
+    {zh:"索尔·贝娄",en:"Saul Bellow",lifeZh:"1915–2005",lifeEn:"1915–2005",tags:["jewish"],
+     noteZh:"以喧闹而博学的散文写城市知识分子的精神困境。1976 年获诺贝尔文学奖。",
+     noteEn:"Combined streetwise Chicago energy with philosophical erudition to portray the postwar urban intellectual. Nobel Prize, 1976.",
+     works:[{y:"1953",en:"The Adventures of Augie March",zh:"奥吉·马奇历险记"},{y:"1964",en:"Herzog",zh:"赫索格"},{y:"1975",en:"Humboldt’s Gift",zh:"洪堡的礼物"}]},
+    {zh:"伯纳德·马拉默德",en:"Bernard Malamud",lifeZh:"1914–1986",lifeEn:"1914–1986",tags:["jewish","faith"],
+     noteZh:"写移民小人物的苦难与救赎，带有寓言色彩。",
+     noteEn:"Wrote parables of immigrant hardship, ethical responsibility, and quiet redemption in working-class Brooklyn.",
+     works:[{y:"1957",en:"The Assistant",zh:"伙计"}]},
+    {zh:"菲利普·罗斯",en:"Philip Roth",lifeZh:"1933–2018",lifeEn:"1933–2018",tags:["jewish","postmod"],
+     noteZh:"从早期的喜剧性冒犯到晚年对美国历史的宏大书写，始终追问身份与自我。",
+     noteEn:"Moved from comic transgression to sweeping elegies of postwar American history, relentlessly probing Jewish American identity and selfhood.",
+     works:[{y:"1969",en:"Portnoy’s Complaint",zh:"波特诺伊的怨诉"},{y:"1997",en:"American Pastoral",zh:"美国牧歌"}]},
+    {zh:"艾伦·金斯堡",en:"Allen Ginsberg",lifeZh:"1926–1997",lifeEn:"1926–1997",tags:["beat"],
+     noteZh:"长诗以惠特曼式长句控诉吞噬一代人的社会机器，出版后引发淫秽诉讼。",
+     noteEn:"In Whitmanesque long lines, he indicted the conformist machine devouring his generation, sparking a landmark obscenity trial.",
+     works:[{y:"1956",en:"Howl",zh:"嚎叫"}]},
+    {zh:"杰克·凯鲁亚克",en:"Jack Kerouac",lifeZh:"1922–1969",lifeEn:"1922–1969",tags:["beat"],
+     noteZh:"据说用一卷打字纸连续写成，以爵士即兴般的“自发散文”写横穿美国的公路之旅。",
+     noteEn:"Typed on a continuous scroll, his jazz-inflected 'spontaneous prose' mythologized the Beat cross-country road odyssey.",
+     works:[{y:"1957",en:"On the Road",zh:"在路上"}]},
+    {zh:"威廉·巴勒斯",en:"William S. Burroughs",lifeZh:"1914–1997",lifeEn:"1914–1997",tags:["beat","postmod"],
+     noteZh:"以剪切拼贴写成瘾与控制，是垮掉派中最激进的实验者。",
+     noteEn:"The Beat Generation's most radical avant-gardist, using cut-up collage to satirize addiction, bureaucracy, and control.",
+     works:[{y:"1959",en:"Naked Lunch",zh:"裸体午餐"}]},
+    {zh:"弗拉基米尔·纳博科夫",en:"Vladimir Nabokov",lifeZh:"1899–1977",lifeEn:"1899–1977",tags:["postmod"],
+     noteZh:"俄国流亡作家，用英语写出最炫目的文体游戏，《微暗的火》以诗与注释构成整部小说。",
+     noteEn:"Russian émigré virtuoso of English prose and unreliable narration; Pale Fire constructs a labyrinthine novel from a poem and its commentary.",
+     works:[{y:"1955",en:"Lolita",zh:"洛丽塔"},{y:"1962",en:"Pale Fire",zh:"微暗的火"}]},
+    {zh:"罗伯特·洛厄尔",en:"Robert Lowell",lifeZh:"1917–1977",lifeEn:"1917–1977",tags:["confess"],
+     noteZh:"出身波士顿名门，《生活研究》把家庭与精神病史写入诗中，开启自白派。",
+     noteEn:"Scion of a storied Boston family whose Life Studies broke open personal and psychiatric history, launching Confessional poetry.",
+     works:[{y:"1959",en:"Life Studies",zh:"生活研究"}]},
+    {zh:"西尔维娅·普拉斯",en:"Sylvia Plath",lifeZh:"1932–1963",lifeEn:"1932–1963",tags:["confess","women"],
+     noteZh:"以强烈而精确的意象写死亡、父亲与女性身份，诗集在她去世后出版。",
+     noteEn:"Forged incandescent, razor-sharp imagery of mortality, patriarchy, and female rage; Ariel appeared posthumously.",
+     works:[{y:"1963",en:"The Bell Jar",zh:"钟形罩"},{y:"1965",en:"Ariel",zh:"爱丽尔"}]},
+    {zh:"伊丽莎白·毕肖普",en:"Elizabeth Bishop",lifeZh:"1911–1979",lifeEn:"1911–1979",tags:["women","modern"],
+     noteZh:"与自白派同时代却极为克制，以精确的观察写旅行、失去与地理。",
+     noteEn:"Contemporary of the Confessionals yet fiercely reticent, rendering travel, geography, and loss with crystalline precision.",
+     works:[{y:"1946",en:"North & South",zh:"北与南"},{y:"1976",en:"Geography III",zh:"地理学 III"}]},
+    {zh:"约瑟夫·海勒",en:"Joseph Heller",lifeZh:"1923–1999",lifeEn:"1923–1999",tags:["blackhum"],
+     noteZh:"书名成为英语中“无法摆脱的悖论”的代名词，以荒诞写战争官僚体制。",
+     noteEn:"Coined the English term for a no-win bureaucratic paradox in a darkly comic satire of WWII military absurdity.",
+     works:[{y:"1961",en:"Catch-22",zh:"第二十二条军规"}]},
+    {zh:"库尔特·冯内古特",en:"Kurt Vonnegut",lifeZh:"1922–2007",lifeEn:"1922–2007",tags:["blackhum","postmod"],
+     noteZh:"亲历德累斯顿大轰炸，用科幻与反讽写不可言说的创伤。",
+     noteEn:"Survivor of the Dresden firebombing who blended science fiction, metafiction, and deadpan irony to confront unspeakable trauma.",
+     works:[{y:"1969",en:"Slaughterhouse-Five",zh:"五号屠场"}]},
+    {zh:"托马斯·品钦",en:"Thomas Pynchon",lifeZh:"1937–",lifeEn:"1937–",tags:["postmod","blackhum"],
+     noteZh:"后现代小说的代表，以阴谋、熵与百科全书式的知识构成迷宫。",
+     noteEn:"Arch-postmodernist whose encyclopedic labyrinths weave paranoia, entropy, science, and slapstick into postwar history.",
+     works:[{y:"1966",en:"The Crying of Lot 49",zh:"拍卖第四十九批"},{y:"1973",en:"Gravity’s Rainbow",zh:"万有引力之虹"}]},
+    {zh:"约翰·厄普代克",en:"John Updike",lifeZh:"1932–2009",lifeEn:"1932–2009",tags:["realism","faith"],
+     noteZh:"“兔子”四部曲以四十年时间写一个普通美国男人与中产社会，受巴特神学影响。",
+     noteEn:"Chronicled four decades of American middle-class life through the Rabbit tetralogy, informed by Karl Barth's theology.",
+     works:[{y:"1960",en:"Rabbit, Run",zh:"兔子，跑吧"}]},
+    {zh:"爱德华·阿尔比",en:"Edward Albee",lifeZh:"1928–2016",lifeEn:"1928–2016",tags:["drama"],
+     noteZh:"受荒诞派影响，以一夜的酗酒争吵剥开婚姻的幻象。",
+     noteEn:"Infused American drama with Absurdist bite, stripping bare marital illusion over one ferocious, alcohol-fueled night.",
+     works:[{y:"1962",en:"Who’s Afraid of Virginia Woolf?",zh:"谁害怕弗吉尼亚·伍尔夫"}]}
+  ]
+},
+{
+  id: "contemporary", roman: "VII", nZh: "第七期 · PERIOD VII", nEn: "Period VII",
+  zh: "当代文学时期", en: "Contemporary Literature",
+  shortZh: "当代文学", shortEn: "Contemporary",
+  start: 1970, end: 2026, c: "--e7",
+  bgZh: "民权运动之后，“美国文学”的边界被重新划定：非裔、亚裔、原住民、拉丁裔作家进入中心，女性主义、后殖民与族裔研究改变了经典的构成。后现代实验与回归现实主义并存，全球化、九一一、科技与历史记忆成为新主题。",
+  bgEn: "In the wake of the Civil Rights era, the boundaries of American literature were decisively redrawn as African American, Asian American, Native American, and Latinx writers moved to the center of the canon. Postmodern experiment coexisted with renewed realism, engaging globalization, 9/11, digital culture, and historical memory.",
+  events: [
+    ["1974", "1974", "水门事件，尼克松辞职", "Watergate scandal; President Nixon resigns"],
+    ["1989", "1989", "冷战结束", "Fall of the Berlin Wall; end of the Cold War"],
+    ["1993", "1993", "托妮·莫里森获诺贝尔文学奖", "Toni Morrison wins the Nobel Prize in Literature"],
+    ["2001", "2001", "九一一事件", "September 11 attacks"],
+    ["2008", "2008", "金融危机", "Global Financial Crisis"],
+    ["2016", "2016", "鲍勃·迪伦获诺贝尔文学奖", "Bob Dylan awarded the Nobel Prize in Literature"],
+    ["2020", "2020", "露易丝·格丽克获诺贝尔文学奖", "Louise Glück wins the Nobel Prize in Literature"]
+  ],
+  moves: ["multi", "african", "postmod", "minimal", "southern", "faith", "drama"],
+  europeZh: "同期世界文学为后现代主义（卡尔维诺、博尔赫斯）、拉美魔幻现实主义（加西亚·马尔克斯）与后殖民文学（拉什迪、库切）。“欧洲对照”在这一时期逐渐让位于“世界文学”框架。",
+  europeEn: "Intertwined with global postmodernism (Calvino, Borges), Latin American magical realism (García Márquez), and postcolonial fiction (Rushdie, Coetzee), as 'European parallels' gave way to a truly 'World Literature' horizon.",
+  authors: [
+    {zh:"托妮·莫里森",en:"Toni Morrison",lifeZh:"1931–2019",lifeEn:"1931–2019",tags:["african","women","multi"],
+     noteZh:"以诗性语言与魔幻手法重写奴隶制与黑人历史的记忆。1993 年获诺贝尔文学奖。",
+     noteEn:"Reimagined the haunting memory of slavery and Black interiority in mythic, musical prose. Nobel Prize, 1993.",
+     works:[{y:"1970",en:"The Bluest Eye",zh:"最蓝的眼睛"},{y:"1977",en:"Song of Solomon",zh:"所罗门之歌"},{y:"1987",en:"Beloved",zh:"宠儿"}]},
+    {zh:"汤亭亭",en:"Maxine Hong Kingston",lifeZh:"1940–",lifeEn:"1940–",tags:["multi","women"],
+     noteZh:"把花木兰传说与家族故事交织，开创了华裔美国文学的新形式。",
+     noteEn:"Interwove Chinese 'talk-story' myth and family memoir, pioneering a landmark form for Asian American literature.",
+     works:[{y:"1976",en:"The Woman Warrior",zh:"女勇士"},{y:"1980",en:"China Men",zh:"中国佬"}]},
+    {zh:"谭恩美",en:"Amy Tan",lifeZh:"1952–",lifeEn:"1952–",tags:["multi","women"],
+     noteZh:"四对华裔母女的故事，探讨代际与文化隔阂。",
+     noteEn:"Portrayed four Chinese American mother-daughter pairs navigating generational memory and cultural translation.",
+     works:[{y:"1989",en:"The Joy Luck Club",zh:"喜福会"}]},
+    {zh:"哈金",en:"Ha Jin",lifeZh:"1956–",lifeEn:"1956–",tags:["multi"],
+     noteZh:"四十岁后才用英语写作，以朴素的英语写中国人的生活，获美国国家图书奖。",
+     noteEn:"Adopted English as his literary language in midlife, rendering modern Chinese lives in spare, understated prose; National Book Award winner.",
+     works:[{y:"1999",en:"Waiting",zh:"等待"}]},
+    {zh:"N. 司各特·莫马迪",en:"N. Scott Momaday",lifeZh:"1934–2024",lifeEn:"1934–2024",tags:["multi"],
+     noteZh:"凯奥瓦族作家，1969 年获普利策奖，标志着“美国原住民文艺复兴”的开始。",
+     noteEn:"Kiowa author whose 1969 Pulitzer Prize-winning novel inaugurated the Native American Renaissance.",
+     works:[{y:"1968",en:"House Made of Dawn",zh:"黎明之屋"}]},
+    {zh:"莱斯利·马蒙·西尔科",en:"Leslie Marmon Silko",lifeZh:"1948–",lifeEn:"1948–",tags:["multi","women"],
+     noteZh:"以拉古纳普韦布洛族的仪式与口述传统疗愈二战退伍兵的创伤。",
+     noteEn:"Wove Laguna Pueblo oral tradition and ritual into a modernist novel of healing for a traumatized WWII veteran.",
+     works:[{y:"1977",en:"Ceremony",zh:"典仪"}]},
+    {zh:"路易丝·厄德里克",en:"Louise Erdrich",lifeZh:"1954–",lifeEn:"1954–",tags:["multi","women"],
+     noteZh:"以多声部叙事写北达科他州奥吉布瓦族几代人的命运。",
+     noteEn:"Created a rich, polyphonic saga of Ojibwe families across generations in North Dakota.",
+     works:[{y:"1984",en:"Love Medicine",zh:"爱药"}]},
+    {zh:"桑德拉·希斯内罗丝",en:"Sandra Cisneros",lifeZh:"1954–",lifeEn:"1954–",tags:["multi","women"],
+     noteZh:"以诗化的小片段写芝加哥拉丁裔社区女孩的成长。",
+     noteEn:"Crafted lyrical vignettes of a young Chicana girl coming of age in a Chicago neighborhood.",
+     works:[{y:"1984",en:"The House on Mango Street",zh:"芒果街上的小屋"}]},
+    {zh:"雷蒙德·卡佛",en:"Raymond Carver",lifeZh:"1938–1988",lifeEn:"1938–1988",tags:["minimal"],
+     noteZh:"美国短篇小说的复兴者，以极简笔法写蓝领生活中沉默的危机。",
+     noteEn:"Revitalized the American short story with stark minimalism, capturing quiet crises in working-class domestic life.",
+     works:[{y:"1981",en:"What We Talk About When We Talk About Love",zh:"当我们谈论爱情时我们在谈论什么"},{y:"1983",en:"Cathedral",zh:"大教堂"}]},
+    {zh:"唐·德里罗",en:"Don DeLillo",lifeZh:"1936–",lifeEn:"1936–",tags:["postmod"],
+     noteZh:"写消费社会、媒体与死亡恐惧，被视为预言了九一一后的美国。",
+     noteEn:"Diagnosed consumer culture, media saturation, and dread of mortality in novels widely seen as prophetic of post-9/11 America.",
+     works:[{y:"1985",en:"White Noise",zh:"白噪音"},{y:"1997",en:"Underworld",zh:"地下世界"}]},
+    {zh:"科马克·麦卡锡",en:"Cormac McCarthy",lifeZh:"1933–2023",lifeEn:"1933–2023",tags:["southern","faith"],
+     noteZh:"以圣经般的韵律写暴力、荒野与人类存续的微光。",
+     noteEn:"Brought King James biblical cadence to stark visions of frontier violence, wilderness, and post-apocalyptic endurance.",
+     works:[{y:"1985",en:"Blood Meridian",zh:"血色子午线"},{y:"2006",en:"The Road",zh:"长路"}]},
+    {zh:"玛丽莲·罗宾逊",en:"Marilynne Robinson",lifeZh:"1943–",lifeEn:"1943–",tags:["faith","women"],
+     noteZh:"加尔文与爱德华兹的当代读者，以一位老牧师写给幼子的信，重新呈现清教传统中的恩典与美。",
+     noteEn:"Contemporary reader of Calvin and Jonathan Edwards whose epistolary Gilead recovers the beauty and grace of the Reformed tradition.",
+     works:[{y:"1980",en:"Housekeeping",zh:"管家"},{y:"2004",en:"Gilead",zh:"基列家书"}]},
+    {zh:"大卫·福斯特·华莱士",en:"David Foster Wallace",lifeZh:"1962–2008",lifeEn:"1962–2008",tags:["postmod"],
+     noteZh:"以千页篇幅和大量尾注写娱乐、成瘾与孤独，试图超越后现代的反讽。",
+     noteEn:"Explored entertainment, addiction, and loneliness in a thousand-page encyclopedic novel striving beyond postmodern irony.",
+     works:[{y:"1996",en:"Infinite Jest",zh:"无尽的玩笑"}]},
+    {zh:"裘帕·拉希莉",en:"Jhumpa Lahiri",lifeZh:"1967–",lifeEn:"1967–",tags:["multi","women"],
+     noteZh:"写印度裔移民在两种文化之间的生活，首部短篇集即获普利策奖。",
+     noteEn:"Illuminated the quiet dislocations of the Indian American diaspora; her debut collection won the Pulitzer Prize.",
+     works:[{y:"1999",en:"Interpreter of Maladies",zh:"疾病解说者"}]},
+    {zh:"乔纳森·弗兰岑",en:"Jonathan Franzen",lifeZh:"1959–",lifeEn:"1959–",tags:["realism"],
+     noteZh:"以社会小说的宏大格局写中西部家庭的崩解。",
+     noteEn:"Revived the expansive nineteenth-century social novel to anatomize the unraveling of a Midwestern family.",
+     works:[{y:"2001",en:"The Corrections",zh:"纠正"}]},
+    {zh:"奥古斯特·威尔逊",en:"August Wilson",lifeZh:"1945–2005",lifeEn:"1945–2005",tags:["drama","african"],
+     noteZh:"“匹兹堡十部曲”为二十世纪每个十年写一部非裔生活剧。",
+     noteEn:"Authored the ten-play Pittsburgh Cycle, chronicling African American life across every decade of the twentieth century.",
+     works:[{y:"1985",en:"Fences",zh:"藩篱"}]},
+    {zh:"托尼·库什纳",en:"Tony Kushner",lifeZh:"1956–",lifeEn:"1956–",tags:["drama"],
+     noteZh:"以天使与幻象写八十年代艾滋病危机与里根时代的美国。",
+     noteEn:"Blended political epic and theatrical fantasy to confront the 1980s AIDS crisis and Reagan-era America.",
+     works:[{y:"1991–93",en:"Angels in America",zh:"天使在美国"}]},
+    {zh:"露易丝·格丽克",en:"Louise Glück",lifeZh:"1943–2023",lifeEn:"1943–2023",tags:["women"],
+     noteZh:"以冷静而朴素的声音写失去、神话与信仰的缺席。2020 年获诺贝尔文学奖。",
+     noteEn:"Spoke with austere, unadorned clarity on loss, classical myth, and spiritual solitude. Nobel Prize, 2020.",
+     works:[{y:"1992",en:"The Wild Iris",zh:"野鸢尾"}]},
+    {zh:"阮清越",en:"Viet Thanh Nguyen",lifeZh:"1971–",lifeEn:"1971–",tags:["multi","postmod"],
+     noteZh:"以越南双面间谍的自白重写越战，获普利策小说奖。",
+     noteEn:"Reframed the Vietnam War through the biting confession of a communist double agent; Pulitzer Prize winner.",
+     works:[{y:"2015",en:"The Sympathizer",zh:"同情者"}]},
+    {zh:"科尔森·怀特黑德",en:"Colson Whitehead",lifeZh:"1969–",lifeEn:"1969–",tags:["african","postmod"],
+     noteZh:"把地下铁道写成真实的铁路，两度获普利策小说奖。",
+     noteEn:"Rendered the Underground Railroad as a literal subterranean train in speculative historical fiction; two-time Pulitzer Prize winner.",
+     works:[{y:"2016",en:"The Underground Railroad",zh:"地下铁道"},{y:"2019",en:"The Nickel Boys",zh:"尼克尔男孩"}]},
+    {zh:"珀西瓦尔·埃弗里特",en:"Percival Everett",lifeZh:"1956–",lifeEn:"1956–",tags:["african","postmod"],
+     noteZh:"从吉姆的视角重写《哈克贝利·费恩历险记》，与第四期的马克·吐温形成对话。",
+     noteEn:"Reimagined Adventures of Huckleberry Finn from Jim's perspective, entering into direct dialogue with Mark Twain in Period IV.",
+     works:[{y:"2024",en:"James",zh:"詹姆斯"}]}
+  ]
+}
+];
+
+/* ==========================================================================
+   Application State & Persistence Helpers
+   ========================================================================== */
+const MIN_YEAR = 1600;
+const MAX_YEAR = 2026;
+const YEAR_SPAN = MAX_YEAR - MIN_YEAR;
+
+let appState = {
+  lang: "zh",
+  tag: null,
+  query: "",
+  compact: false
+};
+
+try {
+  const savedLang = localStorage.getItem("us_lit_lang");
+  if (savedLang === "zh" || savedLang === "en") appState.lang = savedLang;
+  const savedTheme = localStorage.getItem("us_lit_theme");
+  if (savedTheme === "dark" || savedTheme === "light") {
+    document.documentElement.dataset.theme = savedTheme;
+  }
+} catch (err) {
+  // Ignore storage restrictions in sandboxed environments
+}
+
+const xPos = y => ((y - MIN_YEAR) / YEAR_SPAN) * 1000;
+const firstYear = s => {
+  const m = String(s).match(/\d{4}/);
+  return m ? Number(m[0]) : null;
+};
+const colorOf = era => `var(${era.c})`;
+const eraColorByIndex = idx => colorOf(ERAS[idx - 1]);
+
+const escapeHtml = s => String(s).replace(/[&<>"']/g, ch => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+}[ch]));
+
+function escapeRegExp(str) {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function highlightText(raw, query) {
+  if (!query) return escapeHtml(raw);
+  const re = new RegExp(`(${escapeRegExp(query)})`, "gi");
+  return raw.split(re).map((part, idx) =>
+    idx % 2 === 1 ? `<mark>${escapeHtml(part)}</mark>` : escapeHtml(part)
+  ).join("");
+}
+
+/* ==========================================================================
+   Theme Toggle
+   ========================================================================== */
+function syncThemeUI() {
+  const root = document.documentElement;
+  const ui = UI_STRINGS[appState.lang];
+  const isDark = root.dataset.theme === "dark" ||
+    (!root.dataset.theme && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  document.getElementById("themeIcon").textContent = isDark ? "☀" : "☾";
+  document.getElementById("themeLabel").textContent = isDark ? ui.themeLight : ui.themeDark;
+}
+
+document.getElementById("themeBtn").addEventListener("click", () => {
+  const root = document.documentElement;
+  const isDark = root.dataset.theme === "dark" ||
+    (!root.dataset.theme && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  const next = isDark ? "light" : "dark";
+  root.dataset.theme = next;
+  try { localStorage.setItem("us_lit_theme", next); } catch (err) {}
+  syncThemeUI();
+});
+
+/* ==========================================================================
+   Render Functions (Full Bilingual Support)
+   ========================================================================== */
+let sectionObserver = null;
+
+function renderStaticChrome() {
+  const lang = appState.lang;
+  const ui = UI_STRINGS[lang];
+  document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+  document.title = ui.docTitle;
+
+  document.getElementById("portalBackLink").textContent = ui.portalBack;
+  document.getElementById("mastheadKicker").textContent = ui.kicker;
+  document.getElementById("heroTitle").textContent = ui.heroTitle;
+  document.getElementById("heroSub").textContent = ui.heroSub;
+  document.getElementById("heroLede").textContent = ui.heroLede;
+  document.getElementById("stripCap").textContent = ui.stripCap;
+  document.getElementById("stripInfo").textContent = ui.stripDefault;
+
+  document.getElementById("toolsTitle").textContent = ui.toolsTitle;
+  document.getElementById("toolsHint").textContent = ui.toolsHint;
+  document.getElementById("q").placeholder = ui.searchPlaceholder;
+  document.getElementById("clear").textContent = ui.clearBtn;
+
+  document.getElementById("readingTitle").textContent = ui.readingTitle;
+  document.getElementById("colophon").textContent = ui.colophon;
+  document.getElementById("booksGrid").innerHTML = BIBLIOGRAPHY.map(b =>
+    `<div><b>${escapeHtml(b.title)}</b><p>${escapeHtml(lang === "zh" ? b.zh : b.en)}</p></div>`
+  ).join("");
+
+  document.querySelectorAll(".lang-btn").forEach(btn => {
+    btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang));
+  });
+
+  syncCompactUI();
+  syncThemeUI();
+}
+
+function renderTimelineStrip() {
+  const lang = appState.lang;
+  const ui = UI_STRINGS[lang];
+  const svg = document.getElementById("stripSvg");
+  const info = document.getElementById("stripInfo");
+  let markup = "";
+
+  ERAS.forEach(era => {
+    era.authors.forEach(author => {
+      author.works.forEach(work => {
+        const yr = firstYear(work.y);
+        if (!yr) return;
+        const tip = ui.stripWorkTip(work, author);
+        markup += `<line class="work-line" data-tip="${escapeHtml(tip)}" data-era="${era.id}" x1="${xPos(yr)}" x2="${xPos(yr)}" y1="6" y2="72" stroke="${colorOf(era)}" stroke-width="1.8" opacity=".78" vector-effect="non-scaling-stroke"><title>${escapeHtml(tip)}</title></line>`;
+      });
+    });
+  });
+
+  ERAS.forEach(era => {
+    const tip = ui.stripEraTip(era);
+    const width = Math.max(2, xPos(era.end) - xPos(era.start) - 2);
+    markup += `<rect class="seg" tabindex="0" role="link" aria-label="${escapeHtml(tip)}" data-id="${era.id}" data-tip="${escapeHtml(tip)}" x="${xPos(era.start)}" y="82" width="${width}" height="26" rx="2" fill="${colorOf(era)}"><title>${escapeHtml(tip)}</title></rect>`;
+  });
+
+  svg.innerHTML = markup;
+  info.textContent = ui.stripDefault;
+
+  // Bind axis once
+  const axis = document.getElementById("axis");
+  if (!axis.hasChildNodes()) {
+    [1607, 1700, 1800, 1900, 2000, 2026].forEach(yr => {
+      const spanEl = document.createElement("span");
+      spanEl.textContent = yr;
+      spanEl.style.left = (xPos(yr) / 10) + "%";
+      axis.appendChild(spanEl);
+    });
+  }
+
+  document.getElementById("legend").innerHTML = ERAS.map(era => {
+    const label = lang === "zh" ? era.zh : era.shortEn;
+    const endText = era.end === 2026 ? ui.present : era.end;
+    return `<a href="#${era.id}" style="--c:${colorOf(era)}"><span class="leg-roman">${era.roman}</span><b>${escapeHtml(label)}</b><small>${era.start}–${endText}</small></a>`;
+  }).join("");
+
+  document.getElementById("topnav").innerHTML = ERAS.map(era => {
+    const label = lang === "zh" ? era.shortZh : era.shortEn;
+    return `<a href="#${era.id}" data-id="${era.id}" style="--c:${colorOf(era)}"><span class="nav-roman">${era.roman}.</span>${escapeHtml(label)}</a>`;
+  }).join("");
+}
+
+function renderChips() {
+  const lang = appState.lang;
+  document.getElementById("chips").innerHTML = MOVE_ORDER.map(m => {
+    const label = lang === "zh" ? MOVES[m].zh : MOVES[m].en;
+    return `<button type="button" class="chip" aria-pressed="${String(appState.tag === m)}" data-tag="${m}" style="--c:${eraColorByIndex(MOVE_HOME[m])}">${escapeHtml(label)}</button>`;
+  }).join("");
+}
+
+function renderEras() {
+  const lang = appState.lang;
+  const ui = UI_STRINGS[lang];
+  const mainEl = document.getElementById("eras");
+
+  mainEl.innerHTML = ERAS.map(era => {
+    const workCount = era.authors.reduce((sum, a) => sum + a.works.length, 0);
+    const titlePrimary = lang === "zh" ? era.zh : era.en;
+    const titleAlt = lang === "zh" ? era.en : era.zh;
+    const bgText = lang === "zh" ? era.bgZh : era.bgEn;
+    const europeText = lang === "zh" ? era.europeZh : era.europeEn;
+    const periodLabel = lang === "zh" ? era.nZh : `${era.nEn} · ${era.roman}`;
+
+    return `
+<section class="era" id="${era.id}" style="--c:${colorOf(era)}" aria-labelledby="h-${era.id}">
+  <div class="era-head"><div class="stick">
+    <div class="era-roman">${escapeHtml(periodLabel)}</div>
+    <div class="era-years">${era.start}<small>${escapeHtml(ui.toSpan(era.end))}</small></div>
+    <h2 id="h-${era.id}">${escapeHtml(titlePrimary)}</h2>
+    <span class="alt-title">${escapeHtml(titleAlt)}</span>
+    <div class="era-stat">${escapeHtml(ui.eraStat(era.authors.length, workCount))}</div>
+  </div></div>
+  <div class="era-body">
+    <div class="era-block">
+      <h3>${escapeHtml(ui.secContext)}</h3>
+      <p class="era-bg">${escapeHtml(bgText)}</p>
+    </div>
+    <div class="context-grid">
+      <div>
+        <h3>${escapeHtml(ui.secEvents)}</h3>
+        <ul class="events">${era.events.map(ev => {
+          const yLabel = lang === "zh" ? ev[0] : ev[1];
+          const evText = lang === "zh" ? ev[2] : ev[3];
+          return `<li><span class="y">${escapeHtml(yLabel)}</span><span>${escapeHtml(evText)}</span></li>`;
+        }).join("")}</ul>
+      </div>
+      <div class="europe">
+        <span class="europe-label">${escapeHtml(ui.secEurope)}</span>
+        ${escapeHtml(europeText)}
+      </div>
+    </div>
+    <div class="era-block">
+      <h3>${escapeHtml(ui.secMoves)}</h3>
+      <div class="moves">${era.moves.map(m => {
+        const mv = MOVES[m];
+        const mPrimary = lang === "zh" ? mv.zh : mv.en;
+        const mAlt = lang === "zh" ? mv.en : mv.zh;
+        const mDesc = lang === "zh" ? mv.descZh : mv.descEn;
+        return `<div class="move"><b>${escapeHtml(mPrimary)}</b><span class="alt-move">${escapeHtml(mAlt)}</span><p>${escapeHtml(mDesc)}</p></div>`;
+      }).join("")}</div>
+    </div>
+    <div class="era-block">
+      <h3>${escapeHtml(ui.secAuthors)}</h3>
+      <div class="authors">${era.authors.map(author => {
+        // Bilingual search index so queries match across both Chinese and English
+        const searchIndex = [
+          author.zh, author.en, author.lifeZh, author.lifeEn,
+          author.noteZh, author.noteEn,
+          ...author.works.map(w => `${w.y} ${w.yEn || ""} ${w.en} ${w.zh}`)
+        ].join(" ").toLowerCase();
+
+        const namePrimary = lang === "zh" ? author.zh : author.en;
+        const nameSub = lang === "zh" ? author.en : author.zh;
+        const life = lang === "zh" ? author.lifeZh : author.lifeEn;
+        const note = lang === "zh" ? author.noteZh : author.noteEn;
+
+        return `
+        <article class="author" data-tags="${author.tags.join(" ")}" data-text="${escapeHtml(searchIndex)}">
+          <div class="author-top">
+            <div class="author-id">
+              <span class="nm" data-raw="${escapeHtml(namePrimary)}">${escapeHtml(namePrimary)}</span>
+              <span class="nm-sub" data-raw="${escapeHtml(nameSub)}">${escapeHtml(nameSub)}</span>
+              ${life ? `<span class="life">${escapeHtml(life)}</span>` : ""}
+            </div>
+            <span class="tags">${author.tags.map(t => `<button type="button" class="tag" data-tag="${t}">${escapeHtml(lang === "zh" ? MOVES[t].zh : MOVES[t].en)}</button>`).join("")}</span>
+          </div>
+          <p class="note" data-raw="${escapeHtml(note)}">${escapeHtml(note)}</p>
+          <ul class="works">${author.works.map(w => {
+            const yr = lang === "zh" ? w.y : (w.yEn || w.y);
+            const zhPart = lang === "zh" ? `<span class="zh-title" data-raw="《${escapeHtml(w.zh)}》">《${escapeHtml(w.zh)}》</span>` : "";
+            return `<li><span class="y" data-raw="${escapeHtml(yr)}">${escapeHtml(yr)}</span><span><i class="wt" data-raw="${escapeHtml(w.en)}">${escapeHtml(w.en)}</i>${zhPart}</span></li>`;
+          }).join("")}</ul>
+        </article>`;
+      }).join("")}
+        <p class="empty" hidden>${escapeHtml(ui.emptyPeriod)}</p>
+      </div>
+    </div>
+  </div>
+</section>`;
+  }).join("");
+
+  bindSectionObserver();
+}
+
+function applyFilters() {
+  const lang = appState.lang;
+  const ui = UI_STRINGS[lang];
+  const q = appState.query.trim();
+  const qLower = q.toLowerCase();
+  const allAuthors = [...document.querySelectorAll(".author")];
+  const totalWorks = allAuthors.reduce((n, a) => n + a.querySelectorAll(".works li").length, 0);
+  let visibleCount = 0;
+
+  allAuthors.forEach(card => {
+    const matchesTag = !appState.tag || card.dataset.tags.split(" ").includes(appState.tag);
+    const matchesQuery = !qLower || card.dataset.text.includes(qLower);
+    card.hidden = !(matchesTag && matchesQuery);
+    if (!card.hidden) {
+      visibleCount++;
+      card.querySelectorAll("[data-raw]").forEach(el => {
+        el.innerHTML = highlightText(el.dataset.raw, q);
+      });
+    }
+  });
+
+  document.querySelectorAll(".authors").forEach(group => {
+    const hasVisible = [...group.querySelectorAll(".author")].some(a => !a.hidden);
+    group.querySelector(".empty").hidden = hasVisible;
+  });
+
+  document.querySelectorAll("#chips .chip").forEach(chip => {
+    chip.setAttribute("aria-pressed", String(chip.dataset.tag === appState.tag));
+  });
+
+  const movePanelEl = document.getElementById("movepanel");
+  if (appState.tag) {
+    const mv = MOVES[appState.tag];
+    const mPrimary = lang === "zh" ? mv.zh : mv.en;
+    const mAlt = lang === "zh" ? mv.en : mv.zh;
+    const mDesc = lang === "zh" ? mv.descZh : mv.descEn;
+    movePanelEl.style.setProperty("--c", eraColorByIndex(MOVE_HOME[appState.tag]));
+    movePanelEl.innerHTML = `<h3>${escapeHtml(mPrimary)} <span class="sub-name">${escapeHtml(mAlt)}</span></h3><p>${escapeHtml(mDesc)}</p>`;
+    movePanelEl.hidden = false;
+  } else {
+    movePanelEl.hidden = true;
+  }
+
+  document.getElementById("count").textContent = (appState.tag || qLower)
+    ? ui.countFiltered(visibleCount, allAuthors.length)
+    : ui.countAll(allAuthors.length, totalWorks);
+}
+
+function syncCompactUI() {
+  const ui = UI_STRINGS[appState.lang];
+  document.body.classList.toggle("compact", appState.compact);
+  const navBtn = document.getElementById("compactBtn");
+  const linkBtn = document.getElementById("compactLink");
+  navBtn.setAttribute("aria-pressed", String(appState.compact));
+  navBtn.textContent = appState.compact ? ui.compactOn : ui.compactOff;
+  linkBtn.textContent = appState.compact ? ui.compactLinkOn : ui.compactLinkOff;
+}
+
+function bindSectionObserver() {
+  if (sectionObserver) sectionObserver.disconnect();
+  const navLinks = [...document.querySelectorAll("#topnav a")];
+  sectionObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => {
+          const isActive = link.dataset.id === entry.target.id;
+          link.classList.toggle("on", isActive);
+          if (isActive) {
+            const container = link.parentElement;
+            container.scrollLeft = link.offsetLeft - container.clientWidth / 2 + link.offsetWidth / 2;
+          }
+        });
+      }
+    });
+  }, { rootMargin: "-35% 0px -58% 0px" });
+
+  document.querySelectorAll("section.era").forEach(sec => sectionObserver.observe(sec));
+}
+
+function renderAll() {
+  renderStaticChrome();
+  renderTimelineStrip();
+  renderChips();
+  renderEras();
+  applyFilters();
+}
+
+/* ==========================================================================
+   Event Delegation & Interactions
+   ========================================================================== */
+// Synchronized bilingual switch buttons (masthead + sticky nav)
+document.addEventListener("click", ev => {
+  const langBtn = ev.target.closest(".lang-btn");
+  if (!langBtn) return;
+  const nextLang = langBtn.dataset.lang;
+  if (nextLang !== appState.lang) {
+    appState.lang = nextLang;
+    try { localStorage.setItem("us_lit_lang", nextLang); } catch (err) {}
+    renderAll();
+  }
+});
+
+// Timeline SVG hover & click delegation
+const stripSvg = document.getElementById("stripSvg");
+stripSvg.addEventListener("mouseover", ev => {
+  const target = ev.target.closest("[data-tip]");
+  if (target) document.getElementById("stripInfo").textContent = target.dataset.tip;
+});
+stripSvg.addEventListener("mouseout", ev => {
+  if (!ev.relatedTarget || !stripSvg.contains(ev.relatedTarget)) {
+    document.getElementById("stripInfo").textContent = UI_STRINGS[appState.lang].stripDefault;
+  }
+});
+stripSvg.addEventListener("click", ev => {
+  const seg = ev.target.closest(".seg");
+  if (seg) { window.location.hash = seg.dataset.id; return; }
+  const line = ev.target.closest(".work-line");
+  if (line) { window.location.hash = line.dataset.era; }
+});
+stripSvg.addEventListener("keydown", ev => {
+  const seg = ev.target.closest(".seg");
+  if (seg && (ev.key === "Enter" || ev.key === " ")) {
+    ev.preventDefault();
+    window.location.hash = seg.dataset.id;
+  }
+});
+
+// Movement chip filter
+document.getElementById("chips").addEventListener("click", ev => {
+  const btn = ev.target.closest(".chip");
+  if (!btn) return;
+  appState.tag = appState.tag === btn.dataset.tag ? null : btn.dataset.tag;
+  applyFilters();
+});
+
+// Author card movement tag click
+document.getElementById("eras").addEventListener("click", ev => {
+  const btn = ev.target.closest(".tag");
+  if (!btn) return;
+  appState.tag = btn.dataset.tag;
+  applyFilters();
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelector(".tools").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+});
+
+// Search input & clear button
+document.getElementById("q").addEventListener("input", ev => {
+  appState.query = ev.target.value;
+  applyFilters();
+});
+document.getElementById("clear").addEventListener("click", () => {
+  appState.tag = null;
+  appState.query = "";
+  document.getElementById("q").value = "";
+  applyFilters();
+});
+
+// Compact directory view toggles
+function handleCompactToggle() {
+  appState.compact = !appState.compact;
+  syncCompactUI();
+}
+document.getElementById("compactBtn").addEventListener("click", handleCompactToggle);
+document.getElementById("compactLink").addEventListener("click", handleCompactToggle);
+
+// Back-to-top button
+const backToTopBtn = document.getElementById("btt");
+window.addEventListener("scroll", () => {
+  backToTopBtn.classList.toggle("show", window.scrollY > 600);
+}, { passive: true });
+backToTopBtn.addEventListener("click", () => {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+});
+
+// Initial render
+renderAll();
+</script>
+</body>
+</html>

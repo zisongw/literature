@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>文学史总览：中国、欧洲与美国 | Comparative Literary History</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   Design Tokens: Archival Ivory Paper & University Press Monograph Palette
+   ========================================================================== */
+:root {
+  --paper: #F6F2E9;
+  --surface: #FBF8F1;
+  --elevated: #FFFFFF;
+  --ink: #1A1B1E;
+  --muted: #5A5B60;
+  --subtle: #82838A;
+  --rule: #D6CFC1;
+  --rule-light: #E8E3D7;
+  --accent: #822626;
+  --shadow: 0 4px 18px rgba(26, 27, 30, 0.045);
+  --shadow-hover: 0 12px 30px rgba(26, 27, 30, 0.09);
+
+  /* Volume-specific archival accents */
+  --vol-cn: #2B5F58;
+  --vol-eu: #7E6B47;
+  --vol-us: #822626;
+
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Leather Study Dark Mode */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #131418;
+    --surface: #1A1C22;
+    --elevated: #22252E;
+    --ink: #E8E3D8;
+    --muted: #A4A6B0;
+    --subtle: #787A85;
+    --rule: #2F323E;
+    --rule-light: #252833;
+    --accent: #D47A7A;
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    --shadow-hover: 0 14px 34px rgba(0, 0, 0, 0.5);
+
+    --vol-cn: #6EBBAE;
+    --vol-eu: #C5B084;
+    --vol-us: #D47A7A;
+
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --paper: #131418;
+  --surface: #1A1C22;
+  --elevated: #22252E;
+  --ink: #E8E3D8;
+  --muted: #A4A6B0;
+  --subtle: #787A85;
+  --rule: #2F323E;
+  --rule-light: #252833;
+  --accent: #D47A7A;
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+  --shadow-hover: 0 14px 34px rgba(0, 0, 0, 0.5);
+
+  --vol-cn: #6EBBAE;
+  --vol-eu: #C5B084;
+  --vol-us: #D47A7A;
+
+  color-scheme: dark;
+}
+
+*, *::before, *::after {
+  box-sizing: inherit;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "EB Garamond", "Noto Serif SC", "Songti SC", Georgia, serif;
+  font-size: 17px;
+  line-height: 1.82;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+html[lang="en"] body {
+  font-size: 18px;
+  line-height: 1.72;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* ==========================================================================
+   1. Top Masthead Bar
+   ========================================================================== */
+.masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 18px 0 14px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.masthead-series {
+  font-variant: small-caps;
+  letter-spacing: 0.14em;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.masthead-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  border-radius: 4px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.lang-btn {
+  font-family: "EB Garamond", "Noto Serif SC", serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 3px 10px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  line-height: 1.35;
+}
+
+.lang-btn:hover {
+  color: var(--ink);
+}
+
+.lang-btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: #FBF8F1;
+}
+
+.pill-btn {
+  font-family: "EB Garamond", "Noto Serif SC", serif;
+  font-size: 13.5px;
+  padding: 4px 12px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 4px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.18s ease;
+}
+
+.pill-btn:hover {
+  border-color: var(--ink);
+  background: var(--elevated);
+}
+
+/* ==========================================================================
+   2. Hero Section (Double Hairline Borders)
+   ========================================================================== */
+header.hero {
+  padding: 44px 0 40px;
+  text-align: center;
+  border-top: 3px double var(--rule);
+  border-bottom: 3px double var(--rule);
+}
+
+.hero-ornament {
+  color: var(--accent);
+  font-size: 20px;
+  line-height: 1;
+  margin-bottom: 14px;
+}
+
+.hero h1 {
+  font-family: "Cormorant Garamond", "Noto Serif SC", serif;
+  font-weight: 700;
+  font-size: clamp(36px, 5.4vw, 66px);
+  line-height: 1.12;
+  margin: 0;
+  letter-spacing: 0.015em;
+}
+
+html[lang="zh-CN"] .hero h1 {
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+}
+
+.hero .sub {
+  font-family: "Cormorant Garamond", "EB Garamond", serif;
+  font-style: italic;
+  font-size: clamp(19px, 2.2vw, 24px);
+  color: var(--muted);
+  margin: 12px auto 0;
+  max-width: 44em;
+  line-height: 1.4;
+}
+
+.hero .lede {
+  margin: 22px auto 0;
+  max-width: 48em;
+  color: var(--ink);
+  font-size: 16.5px;
+  line-height: 1.85;
+}
+
+/* ==========================================================================
+   Section Headers
+   ========================================================================== */
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 48px 0 22px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.section-head h2 {
+  font-family: "Cormorant Garamond", "Noto Serif SC", serif;
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.section-kicker {
+  font-variant: small-caps;
+  letter-spacing: 0.12em;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ==========================================================================
+   3. Three-Volume Library Shelf
+   ========================================================================== */
+.shelf-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+@media (max-width: 960px) {
+  .shelf-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.volume-card {
+  background: var(--elevated);
+  border: 1px solid var(--rule);
+  border-top: 4px solid var(--vol-color);
+  border-radius: 6px;
+  padding: 26px 26px 24px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  position: relative;
+}
+
+.volume-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--vol-color);
+}
+
+.volume-card.is-forthcoming {
+  background: var(--surface);
+}
+
+.volume-card.is-forthcoming::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px dashed var(--rule);
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.vol-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.vol-roman {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--vol-color);
+}
+
+.vol-badge {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 3px;
+  color: var(--vol-color);
+  background: color-mix(in srgb, var(--vol-color) 11%, transparent);
+  border: 1px solid color-mix(in srgb, var(--vol-color) 30%, transparent);
+}
+
+.vol-title {
+  font-family: "Cormorant Garamond", "Noto Serif SC", serif;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.22;
+  margin: 0;
+}
+
+html[lang="zh-CN"] .vol-title {
+  font-family: "Noto Serif SC", serif;
+  font-weight: 900;
+  font-size: 24px;
+}
+
+.vol-alt {
+  display: block;
+  font-style: italic;
+  font-size: 15px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.vol-span {
+  display: inline-block;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule-light);
+  width: 100%;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--vol-color);
+  font-variant-numeric: tabular-nums;
+}
+
+.vol-desc {
+  margin: 12px 0 22px;
+  font-size: 15.5px;
+  line-height: 1.75;
+  color: var(--ink);
+  flex: 1;
+}
+
+.vol-cta {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 11px 16px;
+  font-family: "EB Garamond", "Noto Serif SC", serif;
+  font-size: 15.5px;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.vol-cta.primary {
+  background: var(--vol-color);
+  color: #FBF8F1;
+  border: 1px solid var(--vol-color);
+}
+
+.vol-cta.primary:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.vol-cta.secondary {
+  background: var(--elevated);
+  color: var(--vol-color);
+  border: 1px solid var(--vol-color);
+}
+
+.vol-cta.secondary:hover {
+  background: color-mix(in srgb, var(--vol-color) 10%, var(--elevated));
+}
+
+/* ==========================================================================
+   4. Interactive Synoptic Chronology
+   ========================================================================== */
+.synoptic-box {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-top: 3px double var(--rule);
+  border-radius: 6px;
+  padding: 26px 28px;
+  box-shadow: var(--shadow);
+}
+
+.synoptic-svg-wrap {
+  margin-bottom: 22px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--rule-light);
+}
+
+.synoptic-svg-cap {
+  font-size: 14.5px;
+  color: var(--muted);
+  margin: 0 0 12px;
+}
+
+.synoptic-svg {
+  display: block;
+  width: 100%;
+  height: 108px;
+  overflow: visible;
+}
+
+.horizon-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.horizon-pill {
+  font-family: "EB Garamond", "Noto Serif SC", serif;
+  font-size: 14px;
+  padding: 6px 13px;
+  border: 1px solid var(--rule);
+  background: var(--elevated);
+  color: var(--ink);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.horizon-pill:hover {
+  border-color: var(--accent);
+}
+
+.horizon-pill[aria-selected="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FBF8F1;
+  font-weight: 600;
+}
+
+.synoptic-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 860px) {
+  .synoptic-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.syn-col {
+  background: var(--elevated);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--col-color);
+  border-radius: 4px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.syn-col-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+}
+
+.syn-tradition {
+  font-variant: small-caps;
+  letter-spacing: 0.08em;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--col-color);
+}
+
+.syn-status {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.syn-text {
+  margin: 0 0 12px;
+  font-size: 15.5px;
+  line-height: 1.65;
+}
+
+.syn-link {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--col-color);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  align-self: flex-start;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.syn-link:hover {
+  color: var(--ink);
+}
+
+.syn-muted-note {
+  font-size: 13.5px;
+  font-style: italic;
+  color: var(--muted);
+}
+
+.synthesis-card {
+  margin-top: 18px;
+  padding: 18px 22px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 4px 4px 0;
+}
+
+.synthesis-label {
+  display: block;
+  font-variant: small-caps;
+  letter-spacing: 0.1em;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 5px;
+}
+
+.synthesis-card p {
+  margin: 0;
+  font-size: 15.8px;
+  line-height: 1.75;
+}
+
+/* ==========================================================================
+   5. Editorial Colophon & Footer
+   ========================================================================== */
+footer.colophon-footer {
+  margin-top: 64px;
+  padding: 44px 0 72px;
+  border-top: 3px double var(--rule);
+}
+
+.methodology-box {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 24px 28px;
+  margin-bottom: 28px;
+}
+
+.methodology-box h3 {
+  font-family: "Cormorant Garamond", "Noto Serif SC", serif;
+  font-size: 22px;
+  margin: 0 0 10px;
+}
+
+.methodology-box p {
+  margin: 0;
+  font-size: 15.5px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.footer-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer-links a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.footer-links a:hover {
+  color: var(--accent);
+}
+
+/* ==========================================================================
+   Accessible Modal for Planned European Syllabus
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(19, 20, 24, 0.65);
+  backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal-dialog {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-top: 4px solid var(--vol-eu);
+  border-radius: 6px;
+  width: min(740px, 100%);
+  max-height: 86vh;
+  overflow-y: auto;
+  padding: 28px 30px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 18px;
+}
+
+.modal-header h3 {
+  font-family: "Cormorant Garamond", "Noto Serif SC", serif;
+  font-size: 25px;
+  margin: 0;
+  color: var(--vol-eu);
+}
+
+.modal-sub {
+  font-size: 14.5px;
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+
+.modal-close {
+  font-size: 22px;
+  line-height: 1;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--rule);
+  background: var(--elevated);
+  color: var(--ink);
+  border-radius: 4px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.modal-close:hover {
+  border-color: var(--ink);
+}
+
+.syllabus-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.syllabus-item {
+  display: grid;
+  grid-template-columns: 42px 1fr;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--elevated);
+  border: 1px solid var(--rule-light);
+  border-left: 3px solid var(--vol-eu);
+  border-radius: 4px;
+}
+
+.syllabus-roman {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--vol-eu);
+  line-height: 1.2;
+}
+
+.syllabus-title {
+  font-weight: 700;
+  font-size: 16px;
+  margin: 0;
+}
+
+.syllabus-span {
+  font-size: 13px;
+  color: var(--vol-eu);
+  font-variant-numeric: tabular-nums;
+  margin-left: 8px;
+  font-weight: 600;
+}
+
+.syllabus-note {
+  margin: 4px 0 0;
+  font-size: 14.5px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+@media print {
+  .masthead-controls, .horizon-pills, .modal-backdrop {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+    color: #000;
+    font-size: 11.5pt;
+  }
+  .volume-card, .synoptic-box, .methodology-box {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <!-- 1. Top Masthead Bar -->
+  <div class="masthead">
+    <span class="masthead-series" id="mastheadSeries"></span>
+    <div class="masthead-controls">
+      <div class="lang-switch" role="group" aria-label="Language Switch">
+        <button type="button" class="lang-btn" data-lang="zh" aria-pressed="true">中文</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button id="themeBtn" class="pill-btn" type="button" aria-label="Toggle color theme">
+        <span id="themeIcon">☾</span><span id="themeLabel"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- 2. Hero Section -->
+  <header class="hero">
+    <div class="hero-ornament" aria-hidden="true">❧</div>
+    <h1 id="heroTitle"></h1>
+    <p class="sub" id="heroSub"></p>
+    <p class="lede" id="heroLede"></p>
+  </header>
+
+  <!-- 3. Three-Volume Library Shelf -->
+  <section aria-labelledby="shelfHeading">
+    <div class="section-head">
+      <h2 id="shelfHeading"></h2>
+      <span class="section-kicker" id="shelfKicker"></span>
+    </div>
+    <div class="shelf-grid" id="shelfGrid"></div>
+  </section>
+
+  <!-- 4. Interactive Synoptic Chronology -->
+  <section aria-labelledby="synopticHeading">
+    <div class="section-head">
+      <h2 id="synopticHeading"></h2>
+      <span class="section-kicker" id="synopticKicker"></span>
+    </div>
+    <div class="synoptic-box">
+      <div class="synoptic-svg-wrap">
+        <p class="synoptic-svg-cap" id="synopticSvgCap"></p>
+        <svg id="synopticSvg" class="synoptic-svg" viewBox="0 0 1000 108" preserveAspectRatio="none" role="img" aria-label="Parallel literary timelines of China, Europe, and America"></svg>
+      </div>
+      <div class="horizon-pills" id="horizonPills" role="tablist"></div>
+      <div class="synoptic-row" id="synopticRow"></div>
+      <div class="synthesis-card" id="synthesisCard"></div>
+    </div>
+  </section>
+
+  <!-- 5. Editorial Colophon & Footer -->
+  <footer class="colophon-footer">
+    <div class="methodology-box">
+      <h3 id="methodTitle"></h3>
+      <p id="methodBody"></p>
+    </div>
+    <div class="footer-bar">
+      <span id="colophonNote"></span>
+      <div class="footer-links" id="footerLinks"></div>
+    </div>
+  </footer>
+</div>
+
+<!-- Accessible Modal for Planned European Syllabus -->
+<div id="euModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="euModalTitle">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <div>
+        <h3 id="euModalTitle"></h3>
+        <p class="modal-sub" id="euModalSub"></p>
+      </div>
+      <button id="euModalClose" class="modal-close" type="button" aria-label="Close modal">×</button>
+    </div>
+    <ol class="syllabus-list" id="euSyllabusList"></ol>
+  </div>
+</div>
+
+<script>
+/* ==========================================================================
+   Bilingual UI Content Dictionary
+   ========================================================================== */
+const UI_CONTENT = {
+  zh: {
+    docTitle: "文学史总览：中国、欧洲与美国 | Comparative Literary History",
+    seriesLabel: "COMPARATIVE LITERARY HISTORIOGRAPHY · 三卷本数字导览",
+    themeLight: "浅色模式",
+    themeDark: "深色模式",
+    heroTitle: "文学史总览：中国、欧洲与美国",
+    heroSub: "Comparative Literary History: China, Europe & the United States",
+    heroLede: "本系列以比较文学史视野将中国、欧洲与美国三大文学传统并置阅读。编纂思路参照《诺顿文学选集》《剑桥文学史》《哥伦比亚文学史》及《哈佛新编文学史》等西方主流大学出版社框架，着重呈现书写媒介、印刷传播、思想史与跨文明互参。",
+    shelfHeading: "三卷本藏书架",
+    shelfKicker: "THREE-VOLUME LIBRARY SHELF",
+    synopticHeading: "跨文明同期对照年表",
+    synopticKicker: "SYNOPTIC CHRONOLOGY",
+    synopticSvgCap: "三大文学传统在六个共享历史视域下的并行跨度（点击下方视域标签查看同期对照与比较综合）：",
+    svgLabels: { cn: "中国文学", eu: "欧洲文学 (筹备)", us: "美国文学" },
+    synStatus: { published: "已上线", forthcoming: "筹备中", precontact: "殖民前口述传统" },
+    synthesisLabel: "跨文明比较综合 · Comparative Synthesis",
+    methodTitle: "编史方法与中西体例说明",
+    methodBody: "传统中国文学史多按朝代更替与文体演变分期，强调社会背景与作家作品评析；而欧美主流文学史（如诺顿选集、剑桥与哥伦比亚系列）则更注重文化转折点、物质媒介（简帛、手抄本、雕版与活字印刷）、阅读共同体及经典建构史。本网站尝试融汇两种编史传统，为读者提供清晰的双语跨文明坐标。",
+    colophonNote: "三卷本比较文学史门户 · 浅色/深色主题与中英文偏好自动跨页保存",
+    euModalTitle: "第二卷：欧洲文学史（筹备大纲）",
+    euModalSub: "拟综合《诺顿西方文学选集》《剑桥欧洲各语种文学史》及比较语文学框架，规划为七大历史分期：",
+    linkVol1: "第一卷：中国文学史 →",
+    linkVol3: "第三卷：美国文学史 →"
+  },
+  en: {
+    docTitle: "Comparative Literary History: China, Europe & the United States",
+    seriesLabel: "COMPARATIVE LITERARY HISTORIOGRAPHY · THREE-VOLUME EDITION",
+    themeLight: "Light Paper",
+    themeDark: "Leather Study",
+    heroTitle: "Comparative Literary History",
+    heroSub: "China, Europe & the United States: Timelines, Movements & Media Traditions",
+    heroLede: "This three-volume digital monograph places Chinese, European, and American literary traditions side by side. Modeled on mainstream Western university press historiography—the Norton Anthologies, Cambridge Histories, Columbia, and Harvard—it traces how material media, print culture, and intellectual movements shaped three millennia of letters.",
+    shelfHeading: "Three-Volume Library Shelf",
+    shelfKicker: "SELECT A VOLUME TO ENTER",
+    synopticHeading: "Interactive Synoptic Chronology",
+    synopticKicker: "COMPARATIVE PARALLEL TIMELINE",
+    synopticSvgCap: "Parallel historical spans of Chinese, European, and American literature across six shared horizons (select any horizon below to compare):",
+    svgLabels: { cn: "China", eu: "Europe (Planned)", us: "America" },
+    synStatus: { published: "Published", forthcoming: "Forthcoming", precontact: "Pre-Contact" },
+    synthesisLabel: "Comparative Synthesis",
+    methodTitle: "Editorial Methodology & Historiographical Note",
+    methodBody: "Traditional Chinese literary histories typically follow dynastic succession and genre evolution, whereas Western university press histories (Norton, Cambridge, Columbia) foreground cultural watersheds, material transmission (bamboo slips, manuscripts, woodblock and movable print), reading publics, and canon formation. This portal bridges both traditions in a unified bilingual framework.",
+    colophonNote: "Three-Volume Comparative Literary History Portal · Theme and language preferences persist across volumes",
+    euModalTitle: "Volume II: European Literary History (Planned Syllabus)",
+    euModalSub: "Synthesizing The Norton Anthology of Western Literature and The Cambridge Histories across seven planned periods:",
+    linkVol1: "Volume I: Chinese Literature →",
+    linkVol3: "Volume III: American Literature →"
+  }
+};
+
+/* ==========================================================================
+   Three-Volume Metadata
+   ========================================================================== */
+const VOLUMES = [
+  {
+    id: "china",
+    roman: "I",
+    colorVar: "--vol-cn",
+    status: "published",
+    href: "chinese_literature_history.html",
+    badgeZh: "已上线 · 第一卷",
+    badgeEn: "Published · Vol. I",
+    titleZh: "中国文学史",
+    titleEn: "Chinese Literary History",
+    spanZh: "约公元前 1046 — 至今",
+    spanEn: "c. 1046 BCE – Present",
+    descZh: "参照《剑桥中国文学史》（宇文所安、孙康宜主编）、《哥伦比亚中国文学史》与《哈佛新编中国现代文学史》编史思路，围绕七大媒介与文化转折期展开：简帛礼乐、手抄本文化、唐宋变革与雕版印刷、晚明商业出版至当代华语语系。",
+    descEn: "Follows the Cambridge, Columbia, and Harvard sinological frameworks—foregrounding material culture, manuscript-to-print transmission, and seven cultural epochs from Bronze & Bamboo through Tang–Song print, late Ming commercial publishing, and contemporary Sinophone letters.",
+    ctaZh: "进入阅读 →",
+    ctaEn: "Enter Volume I →"
+  },
+  {
+    id: "europe",
+    roman: "II",
+    colorVar: "--vol-eu",
+    status: "forthcoming",
+    href: null,
+    badgeZh: "筹备中 · 第二卷",
+    badgeEn: "Forthcoming · Vol. II",
+    titleZh: "欧洲文学史",
+    titleEn: "European Literary History",
+    spanZh: "约公元前 800 — 至今",
+    spanEn: "c. 800 BCE – Present",
+    descZh: "筹备中的第二卷将综合《诺顿西方文学选集》与《剑桥欧洲文学史》体系，贯通古希腊罗马古典时代、中世纪拉丁与方言文学、文艺复兴人文主义、启蒙运动、浪漫主义、19 世纪现实主义至现当代欧洲多语写作。",
+    descEn: "Reserved archival folio synthesizing The Norton Anthology of Western Literature and The Cambridge Histories across seven planned periods: Classical Antiquity, Medieval Europe, Renaissance Humanism, Enlightenment, Romanticism, Realism, and Modernist & Contemporary Europe.",
+    ctaZh: "查看筹备大纲",
+    ctaEn: "Preview Planned Syllabus"
+  },
+  {
+    id: "america",
+    roman: "III",
+    colorVar: "--vol-us",
+    status: "published",
+    href: "american_literature_history.html",
+    badgeZh: "已上线 · 第三卷",
+    badgeEn: "Published · Vol. III",
+    titleZh: "美国文学史",
+    titleEn: "American Literary History",
+    spanZh: "1607 — 至今",
+    spanEn: "1607 – Present",
+    descZh: "参照《诺顿美国文学选集》与《剑桥美国文学史》七期框架，完整呈现从殖民地清教书写、理性与革命、美国文艺复兴、现实主义与自然主义、现代主义、战后文学到当代多元族裔写作的四百年脉络。",
+    descEn: "Follows the Norton and Cambridge seven-period framework—tracing four centuries from Colonial Puritanism and the Age of Reason through the American Renaissance, Realism & Naturalism, Modernism, Postwar letters, to Contemporary multiethnic writing.",
+    ctaZh: "进入阅读 →",
+    ctaEn: "Enter Volume III →"
+  }
+];
+
+/* ==========================================================================
+   Planned European Syllabus (7 Periods)
+   ========================================================================== */
+const EU_SYLLABUS = [
+  {
+    roman: "I",
+    spanZh: "约前 800 – 公元 400", spanEn: "c. 800 BCE – 400 CE",
+    titleZh: "古典时代（古希腊与罗马）", titleEn: "Classical Antiquity",
+    noteZh: "荷马史诗、雅典悲剧（索福克勒斯、欧里庇得斯）、柏拉图与亚里士多德诗学，至维吉尔、奥维德与罗马散文。",
+    noteEn: "Homer, Athenian tragedy (Sophocles, Euripides), Plato and Aristotle's poetics, through Virgil, Ovid, and Roman historiography."
+  },
+  {
+    roman: "II",
+    spanZh: "400 – 1450", spanEn: "400 – 1450",
+    titleZh: "中世纪欧洲", titleEn: "Medieval Europe",
+    noteZh: "奥古斯丁《忏悔录》、修道院拉丁手抄本、普罗旺斯游吟诗人与骑士传奇，直至但丁《神曲》、薄伽丘与乔叟。",
+    noteEn: "Augustine's Confessions, monastic Latin manuscripts, Troubadour lyrics and romance, culminating in Dante, Boccaccio, and Chaucer."
+  },
+  {
+    roman: "III",
+    spanZh: "1450 – 1660", spanEn: "1450 – 1660",
+    titleZh: "文艺复兴与人文主义", titleEn: "Renaissance & Humanism",
+    noteZh: "古腾堡印刷革命、伊拉斯谟与蒙田随笔、莎士比亚戏剧、塞万提斯《堂吉诃德》与弥尔顿《失乐园》。",
+    noteEn: "Gutenberg print revolution, Erasmus and Montaigne's essays, Shakespearean drama, Cervantes's Don Quixote, and Milton's Paradise Lost."
+  },
+  {
+    roman: "IV",
+    spanZh: "1660 – 1789", spanEn: "1660 – 1789",
+    titleZh: "新古典主义与启蒙运动", titleEn: "Neoclassicism & Enlightenment",
+    noteZh: "法国古典主义戏剧（莫里哀、拉辛）、伏尔泰与卢梭、英国现代长篇小说兴起（笛福、菲尔丁）与公共报刊。",
+    noteEn: "French neoclassical drama (Molière, Racine), Voltaire and Rousseau, the rise of the English novel (Defoe, Fielding), and public periodicals."
+  },
+  {
+    roman: "V",
+    spanZh: "1789 – 1848", spanEn: "1789 – 1848",
+    titleZh: "浪漫主义", titleEn: "Romanticism",
+    noteZh: "歌德与德国唯心主义、华兹华斯与雪莱、雨果与普希金，高扬自然、个体想象与民族历史意识。",
+    noteEn: "Goethe and German Idealism, Wordsworth and Shelley, Victor Hugo and Pushkin, celebrating nature, subjectivity, and national myth."
+  },
+  {
+    roman: "VI",
+    spanZh: "1848 – 1914", spanEn: "1848 – 1914",
+    titleZh: "现实主义与自然主义", titleEn: "Realism & Naturalism",
+    noteZh: "巴尔扎克、福楼拜、左拉、狄更斯、陀思妥耶夫斯基与托尔斯泰的社会心理巨著，以及波德莱尔开启的象征派。",
+    noteEn: "Balzac, Flaubert, Zola, Dickens, Dostoevsky, and Tolstoy's social and psychological masterworks alongside Baudelaire's Symbolism."
+  },
+  {
+    roman: "VII",
+    spanZh: "1914 – 至今", spanEn: "1914 – Present",
+    titleZh: "现代主义、战后与当代欧洲", titleEn: "Modernism & Postwar/Contemporary",
+    noteZh: "乔伊斯、伍尔夫、普鲁斯特、卡夫卡的形式革命，战后萨特、加缪、贝克特与卡尔维诺，至当代欧洲多语文学。",
+    noteEn: "Joyce, Woolf, Proust, and Kafka's formal revolution, postwar Sartre, Camus, Beckett, and Calvino, through contemporary multilingual Europe."
+  }
+];
+
+/* ==========================================================================
+   Six Interactive Historical Horizons
+   ========================================================================== */
+const HORIZONS = [
+  {
+    id: "classical",
+    labelZh: "1. 古典与轴心奠基", labelEn: "1. Classical & Axial Foundations",
+    spanZh: "约前 1046 – 公元 220", spanEn: "c. 1046 BCE – 220 CE",
+    cnTextZh: "先秦经史与两汉书写：《诗经》《楚辞》《左传》《史记》与汉赋乐府。",
+    cnTextEn: "Pre-Qin & Han Classics: Classic of Poetry, Songs of the South, Zuo Tradition, Shiji, and Han rhapsodies.",
+    cnHref: "chinese_literature_history.html#antiquity",
+    euTextZh: "古希腊史诗（荷马）、雅典悲剧、柏拉图与亚里士多德诗学，至罗马黄金时代（维吉尔、奥维德）。",
+    euTextEn: "Homeric epic, Athenian tragedy, Plato and Aristotle's poetics, and Roman Augustan letters (Virgil, Ovid).",
+    usTextZh: "欧洲殖民接触前的北美原住民口述传统：创世神话、仪式歌谣与部族口传记忆。",
+    usTextEn: "Pre-contact Indigenous oral traditions: creation myths, ceremonial chants, and tribal storytelling.",
+    usHref: null,
+    usStatus: "precontact",
+    synthesisZh: "欧亚大陆两端同步进入“轴心时代”：古希腊以长篇英雄史诗与剧场悲剧奠基，而中国古典传统则以短篇抒情总集（《诗经》）与史官纪传（《史记》）确立了截然不同的文类原型。",
+    synthesisEn: "Both ends of Eurasia entered the Axial Age simultaneously: whereas Mediterranean letters opened with martial epics (Homer) and civic tragedy, China anchored its canon in short lyric anthologies (Shijing) and historical biography (Shiji)."
+  },
+  {
+    id: "medieval",
+    labelZh: "2. 中古世界与唐宋变革", labelEn: "2. Medieval Worlds & Tang–Song",
+    spanZh: "220 – 1450", spanEn: "220 – 1450",
+    cnTextZh: "魏晋手抄本文化、盛唐诗歌巅峰、755 年唐宋变革与雕版初兴、宋词与元杂剧。",
+    cnTextEn: "Six Dynasties manuscript culture, High Tang poetry, the 755 Tang–Song woodblock shift, Song ci, and Yuan zaju.",
+    cnHref: "chinese_literature_history.html#tang-song",
+    euTextZh: "奥古斯丁、修道院拉丁手抄本、普罗旺斯游吟诗人，直至但丁《神曲》、薄伽丘与乔叟。",
+    euTextEn: "Augustine, monastic Latin manuscripts, Provençal Troubadours, culminating in Dante, Boccaccio, and Chaucer.",
+    usTextZh: "前殖民时期北美原住民多元口述文学与跨部族叙事网络。",
+    usTextEn: "Pre-colonial North American Indigenous oral literatures and diverse regional storytelling networks.",
+    usHref: null,
+    usStatus: "precontact",
+    synthesisZh: "在欧洲尚处于拉丁修道院手抄本文化之际，中国已于中晚唐至北宋率先进入雕版印刷时代；而 13–14 世纪但丁、薄伽丘的欧洲方言崛起，则与宋元城市话本及元杂剧的市民世俗化遥相呼应。",
+    synthesisEn: "While medieval Europe remained a monastic manuscript world, China pioneered woodblock printing during the Tang–Song transition; later, European vernaculars (Dante, Boccaccio, Chaucer) mirrored the urban vitality of Song–Yuan huaben and zaju."
+  },
+  {
+    id: "early-modern",
+    labelZh: "3. 近代早期印刷与殖民初兴", labelEn: "3. Early Modern Print & Colonial Beginnings",
+    spanZh: "1450 – 1700", spanEn: "1450 – 1700",
+    cnTextZh: "晚明商业出版革命、“情”的发现与白话章回小说（《西游记》《牡丹亭》《金瓶梅》《三言》）。",
+    cnTextEn: "Late Ming commercial woodblock boom, the Cult of Qing, and vernacular classics (Journey to the West, Peony Pavilion, Jin Ping Mei).",
+    cnHref: "chinese_literature_history.html#late-imperial",
+    euTextZh: "古腾堡活字印刷革命、文艺复兴人文主义、蒙田、莎士比亚、塞万提斯《堂吉诃德》与弥尔顿。",
+    euTextEn: "Gutenberg print revolution, Renaissance Humanism, Montaigne, Shakespeare, Cervantes's Don Quixote, and Milton.",
+    usTextZh: "北美殖民地与清教书写：布拉德福德、温斯罗普“山上之城”、布拉德斯特里特与爱德华·泰勒。",
+    usTextEn: "Colonial & Puritan Writing: William Bradford, John Winthrop, Anne Bradstreet, and Edward Taylor.",
+    usHref: "american_literature_history.html#colonial",
+    usStatus: "published",
+    synthesisZh: "16 至 17 世纪中欧同步迎来商业印刷爆发：《金瓶梅》与《堂吉诃德》、汤显祖与莎士比亚（同卒于 1616 年）几乎同时探索世俗欲望与主体性；与此同时，新英格兰清教徒正以朴素文风建立北美“圣约共同体”。",
+    synthesisEn: "Commercial print transformed both Ming China and Early Modern Europe—Jin Ping Mei and Don Quixote, Tang Xianzu and Shakespeare (both died 1616)—just as Puritan settlers forged covenantal writing in New England."
+  },
+  {
+    id: "enlightenment",
+    labelZh: "4. 启蒙、盛清与革命", labelEn: "4. Enlightenment, High Qing & Revolution",
+    spanZh: "1700 – 1820", spanEn: "1700 – 1820",
+    cnTextZh: "盛清评点文化与古典叙事巅峰：《桃花扇》《聊斋志异》《儒林外史》《红楼梦》及闺秀诗社。",
+    cnTextEn: "High Qing commentary culture and narrative summits: Peach Blossom Fan, Strange Tales, The Scholars, Dream of the Red Chamber, and women's poetry clubs.",
+    cnHref: "chinese_literature_history.html#late-imperial",
+    euTextZh: "欧洲启蒙运动（伏尔泰、卢梭）、英国现代长篇小说兴起（笛福、菲尔丁）与狂飙突进运动（歌德）。",
+    euTextEn: "European Enlightenment (Voltaire, Rousseau), the rise of the English novel (Defoe, Fielding), and Sturm und Drang (Goethe).",
+    usTextZh: "理性与革命时期：富兰克林《自传》、潘恩《常识》、杰斐逊《独立宣言》与菲莉斯·惠特利。",
+    usTextEn: "Age of Reason & Revolution: Franklin's Autobiography, Paine's Common Sense, Jefferson's Declaration, and Phillis Wheatley.",
+    usHref: "american_literature_history.html#revolution",
+    usStatus: "published",
+    synthesisZh: "18 世纪是全球长篇小说与公共理性的黄金时代：清代《红楼梦》与《儒林外史》以精微写实与反讽总结传统帝国秩序，欧洲启蒙思想与英国小说重塑现代市民意识，而北美革命政论则将启蒙理念转化为立国文本。",
+    synthesisEn: "The eighteenth century marked a global watershed for the novel and public reason: Dream of the Red Chamber and The Scholars anatomized imperial society, European Enlightenment and English fiction reshaped bourgeois consciousness, and American pamphlets turned philosophy into a republic."
+  },
+  {
+    id: "nineteenth",
+    labelZh: "5. 19 世纪浪漫与现实主义", labelEn: "5. 19th-Century Romanticism & Realism",
+    spanZh: "1820 – 1914", spanEn: "1820 – 1914",
+    cnTextZh: "晚清危机意识、通商口岸报刊、翻译文学（林纾、梁启超）与“被压抑的现代性”。",
+    cnTextEn: "Late Qing crisis, treaty-port periodicals, mass translation (Lin Shu, Liang Qichao), and 'repressed modernities.'",
+    cnHref: "chinese_literature_history.html#modernity",
+    euTextZh: "欧洲浪漫主义（雨果、华兹华斯）至 19 世纪现实主义与自然主义巨匠（巴尔扎克、福楼拜、托尔斯泰、左拉）。",
+    euTextEn: "European Romanticism (Hugo, Wordsworth) through 19th-century Realism and Naturalism (Balzac, Flaubert, Tolstoy, Zola).",
+    usTextZh: "美国文艺复兴（爱默生、霍桑、梅尔维尔、惠特曼、狄金森）至现实主义与自然主义（马克·吐温、亨利·詹姆斯）。",
+    usTextEn: "American Renaissance (Emerson, Hawthorne, Melville, Whitman, Dickinson) through Realism & Naturalism (Twain, Henry James).",
+    usHref: "american_literature_history.html#romantic",
+    usStatus: "published",
+    synthesisZh: "19 世纪建立了跨大西洋与跨太平洋的文学回路：美国现实主义与自然主义作家直接师法福楼拜、屠格涅夫与左拉；而晚清中国通过林纾译介《黑奴吁天录》《茶花女》，首次将欧美小说大规模引入汉语现代转型。",
+    synthesisEn: "The nineteenth century forged transatlantic and transpacific literary circuits: American realists and naturalists conversed directly with Flaubert, Turgenev, and Zola, while Late Qing translators like Lin Shu introduced Stowe and Dumas into Chinese letters."
+  },
+  {
+    id: "modern-contemporary",
+    labelZh: "6. 现代主义与当代世界文学", labelEn: "6. Modernism & Contemporary World Literature",
+    spanZh: "1914 – 至今", spanEn: "1914 – Present",
+    cnTextZh: "五四白话革命（鲁迅）、海派现代主义（张爱玲）、1980 年代朦胧诗与寻根先锋（莫言、余华）及刘慈欣科幻。",
+    cnTextEn: "May Fourth revolution (Lu Xun), Shanghai modernism (Eileen Chang), 1980s Avant-Garde (Mo Yan, Yu Hua), and Liu Cixin's sci-fi.",
+    cnHref: "chinese_literature_history.html#contemporary",
+    euTextZh: "欧洲现代主义高峰（乔伊斯、伍尔夫、卡夫卡）、战后存在主义（萨特、加缪）、荒诞派（贝克特）与当代欧洲。",
+    euTextEn: "High European Modernism (Joyce, Woolf, Kafka), postwar Existentialism (Sartre, Camus), Beckett, and contemporary Europe.",
+    usTextZh: "美国现代主义（庞德、艾略特、福克纳、海明威）、战后垮掉派与后现代（品钦）及当代多元族裔文学（莫里森）。",
+    usTextEn: "American Modernism (Pound, Eliot, Faulkner, Hemingway), Beat & Postmodernism (Pynchon), and Multiethnic Literature (Morrison).",
+    usHref: "american_literature_history.html#modernism",
+    usStatus: "published",
+    synthesisZh: "20 世纪以来三地文学形成深度双向交融：庞德借翻译唐诗点燃英美意象派革命，鲁迅、穆旦与张爱玲吸收欧洲现代主义重塑现代汉语；战后欧美后现代与华裔、科幻写作更使中欧美文学汇入共享的世界文学空间。",
+    synthesisEn: "Since 1914, cross-pollination has run in every direction: Pound drew on Tang verse to ignite Imagism, Chinese modernists reinvented baihua via European forms, and postwar postmodernism, diaspora writing, and global sci-fi united all three traditions."
+  }
+];
+
+/* ==========================================================================
+   Application State & Shared Persistence ('lit_lang' & 'lit_theme')
+   ========================================================================== */
+let appState = {
+  lang: "zh",
+  activeHorizonIdx: 2
+};
+
+try {
+  const savedLang = localStorage.getItem("lit_lang");
+  if (savedLang === "zh" || savedLang === "en") appState.lang = savedLang;
+  const savedTheme = localStorage.getItem("lit_theme");
+  if (savedTheme === "dark" || savedTheme === "light") {
+    document.documentElement.dataset.theme = savedTheme;
+  }
+} catch (err) {
+  // Ignore storage restrictions in sandboxed environments
+}
+
+const escapeHtml = s => String(s).replace(/[&<>"']/g, ch => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+}[ch]));
+
+/* ==========================================================================
+   Theme Toggle
+   ========================================================================== */
+function syncThemeUI() {
+  const root = document.documentElement;
+  const ui = UI_CONTENT[appState.lang];
+  const isDark = root.dataset.theme === "dark" ||
+    (!root.dataset.theme && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  document.getElementById("themeIcon").textContent = isDark ? "☀" : "☾";
+  document.getElementById("themeLabel").textContent = isDark ? ui.themeLight : ui.themeDark;
+}
+
+document.getElementById("themeBtn").addEventListener("click", () => {
+  const root = document.documentElement;
+  const isDark = root.dataset.theme === "dark" ||
+    (!root.dataset.theme && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  const next = isDark ? "light" : "dark";
+  root.dataset.theme = next;
+  try {
+    localStorage.setItem("lit_theme", next);
+    localStorage.setItem("cn_lit_theme", next);
+    localStorage.setItem("us_lit_theme", next);
+  } catch (err) {}
+  syncThemeUI();
+});
+
+/* ==========================================================================
+   Render Functions
+   ========================================================================== */
+function renderStaticChrome() {
+  const lang = appState.lang;
+  const ui = UI_CONTENT[lang];
+  document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+  document.title = ui.docTitle;
+
+  document.getElementById("mastheadSeries").textContent = ui.seriesLabel;
+  document.getElementById("heroTitle").textContent = ui.heroTitle;
+  document.getElementById("heroSub").textContent = ui.heroSub;
+  document.getElementById("heroLede").textContent = ui.heroLede;
+
+  document.getElementById("shelfHeading").textContent = ui.shelfHeading;
+  document.getElementById("shelfKicker").textContent = ui.shelfKicker;
+  document.getElementById("synopticHeading").textContent = ui.synopticHeading;
+  document.getElementById("synopticKicker").textContent = ui.synopticKicker;
+  document.getElementById("synopticSvgCap").textContent = ui.synopticSvgCap;
+
+  document.getElementById("methodTitle").textContent = ui.methodTitle;
+  document.getElementById("methodBody").textContent = ui.methodBody;
+  document.getElementById("colophonNote").textContent = ui.colophonNote;
+  document.getElementById("footerLinks").innerHTML = `
+    <a href="chinese_literature_history.html">${escapeHtml(ui.linkVol1)}</a>
+    <a href="american_literature_history.html">${escapeHtml(ui.linkVol3)}</a>
+  `;
+
+  document.querySelectorAll(".lang-btn").forEach(btn => {
+    btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang));
+  });
+
+  syncThemeUI();
+}
+
+function renderShelf() {
+  const lang = appState.lang;
+  document.getElementById("shelfGrid").innerHTML = VOLUMES.map(vol => {
+    const isForthcoming = vol.status === "forthcoming";
+    const badge = lang === "zh" ? vol.badgeZh : vol.badgeEn;
+    const title = lang === "zh" ? vol.titleZh : vol.titleEn;
+    const alt = lang === "zh" ? vol.titleEn : vol.titleZh;
+    const span = lang === "zh" ? vol.spanZh : vol.spanEn;
+    const desc = lang === "zh" ? vol.descZh : vol.descEn;
+    const cta = lang === "zh" ? vol.ctaZh : vol.ctaEn;
+
+    const actionEl = isForthcoming
+      ? `<button type="button" class="vol-cta secondary" id="openEuModalBtn">${escapeHtml(cta)}</button>`
+      : `<a href="${escapeHtml(vol.href)}" class="vol-cta primary">${escapeHtml(cta)}</a>`;
+
+    return `
+      <article class="volume-card ${isForthcoming ? "is-forthcoming" : ""}" style="--vol-color:var(${vol.colorVar})">
+        <div class="vol-meta">
+          <span class="vol-roman">${vol.roman}</span>
+          <span class="vol-badge">${escapeHtml(badge)}</span>
+        </div>
+        <h3 class="vol-title">${escapeHtml(title)}</h3>
+        <span class="vol-alt">${escapeHtml(alt)}</span>
+        <span class="vol-span">${escapeHtml(span)}</span>
+        <p class="vol-desc">${escapeHtml(desc)}</p>
+        ${actionEl}
+      </article>
+    `;
+  }).join("");
+}
+
+function renderSynopticSvg() {
+  const ui = UI_CONTENT[appState.lang];
+  const svg = document.getElementById("synopticSvg");
+  const segW = 860 / 6;
+  const startX = 140;
+  const activeX = startX + appState.activeHorizonIdx * segW;
+
+  let markup = `
+    <rect x="${activeX.toFixed(1)}" y="2" width="${segW.toFixed(1)}" height="92" rx="3" fill="var(--accent)" opacity="0.09"/>
+  `;
+
+  for (let i = 0; i <= 6; i++) {
+    const x = startX + i * segW;
+    markup += `<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="4" y2="92" stroke="var(--rule)" stroke-width="1" stroke-dasharray="2 3" opacity="0.65"/>`;
+  }
+
+  // Track 1: China
+  markup += `
+    <text x="0" y="24" fill="var(--vol-cn)" font-size="13" font-weight="700">${escapeHtml(ui.svgLabels.cn)}</text>
+    <rect x="${startX}" y="12" width="860" height="16" rx="3" fill="var(--vol-cn)" opacity="0.88"/>
+  `;
+
+  // Track 2: Europe (forthcoming dashed style)
+  markup += `
+    <text x="0" y="54" fill="var(--vol-eu)" font-size="13" font-weight="700">${escapeHtml(ui.svgLabels.eu)}</text>
+    <rect x="${(startX + 12).toFixed(1)}" y="42" width="848" height="16" rx="3" fill="var(--vol-eu)" opacity="0.34" stroke="var(--vol-eu)" stroke-width="1.4" stroke-dasharray="5 3"/>
+  `;
+
+  // Track 3: America (pre-contact + 1607-Present)
+  const usStart = startX + segW * 2 + 24;
+  markup += `
+    <text x="0" y="84" fill="var(--vol-us)" font-size="13" font-weight="700">${escapeHtml(ui.svgLabels.us)}</text>
+    <rect x="${startX}" y="72" width="${(usStart - startX - 4).toFixed(1)}" height="16" rx="3" fill="var(--vol-us)" opacity="0.14"/>
+    <rect x="${usStart.toFixed(1)}" y="72" width="${(1000 - usStart).toFixed(1)}" height="16" rx="3" fill="var(--vol-us)" opacity="0.9"/>
+  `;
+
+  const ticks = ["1046 BCE", "220 CE", "1450", "1700", "1820", "1914", "2026"];
+  ticks.forEach((t, idx) => {
+    const x = startX + idx * segW;
+    const anchor = idx === 6 ? "end" : (idx === 0 ? "start" : "middle");
+    markup += `<text x="${x.toFixed(1)}" y="106" text-anchor="${anchor}" fill="var(--muted)" font-size="11.5">${t}</text>`;
+  });
+
+  svg.innerHTML = markup;
+}
+
+function renderSynopticSection() {
+  const lang = appState.lang;
+  const ui = UI_CONTENT[lang];
+
+  document.getElementById("horizonPills").innerHTML = HORIZONS.map((h, idx) => {
+    const label = lang === "zh" ? h.labelZh : h.labelEn;
+    const isSelected = idx === appState.activeHorizonIdx;
+    return `<button type="button" class="horizon-pill" role="tab" aria-selected="${String(isSelected)}" data-horizon="${idx}">${escapeHtml(label)}</button>`;
+  }).join("");
+
+  const h = HORIZONS[appState.activeHorizonIdx];
+  const cnText = lang === "zh" ? h.cnTextZh : h.cnTextEn;
+  const euText = lang === "zh" ? h.euTextZh : h.euTextEn;
+  const usText = lang === "zh" ? h.usTextZh : h.usTextEn;
+  const synthesis = lang === "zh" ? h.synthesisZh : h.synthesisEn;
+
+  const cnFooter = `<a href="${escapeHtml(h.cnHref)}" class="syn-link">${lang === "zh" ? "前往中国卷对应时期 →" : "Read in Volume I →"}</a>`;
+  const euFooter = `<button type="button" class="syn-link" data-open-eu="true">${lang === "zh" ? "查看欧洲卷筹备大纲 →" : "Preview Planned Syllabus →"}</button>`;
+  const usFooter = h.usHref
+    ? `<a href="${escapeHtml(h.usHref)}" class="syn-link">${lang === "zh" ? "前往美国卷对应时期 →" : "Read in Volume III →"}</a>`
+    : `<span class="syn-muted-note">${lang === "zh" ? "欧洲殖民前的北美口述文学传统" : "Pre-colonial North American oral traditions"}</span>`;
+
+  document.getElementById("synopticRow").innerHTML = `
+    <div class="syn-col" style="--col-color:var(--vol-cn)">
+      <div>
+        <div class="syn-col-head">
+          <span class="syn-tradition">${lang === "zh" ? "第一卷 · 中国" : "Vol. I · China"}</span>
+          <span class="syn-status">${escapeHtml(ui.synStatus.published)}</span>
+        </div>
+        <p class="syn-text">${escapeHtml(cnText)}</p>
+      </div>
+      ${cnFooter}
+    </div>
+    <div class="syn-col" style="--col-color:var(--vol-eu)">
+      <div>
+        <div class="syn-col-head">
+          <span class="syn-tradition">${lang === "zh" ? "第二卷 · 欧洲" : "Vol. II · Europe"}</span>
+          <span class="syn-status">${escapeHtml(ui.synStatus.forthcoming)}</span>
+        </div>
+        <p class="syn-text">${escapeHtml(euText)}</p>
+      </div>
+      ${euFooter}
+    </div>
+    <div class="syn-col" style="--col-color:var(--vol-us)">
+      <div>
+        <div class="syn-col-head">
+          <span class="syn-tradition">${lang === "zh" ? "第三卷 · 美国" : "Vol. III · America"}</span>
+          <span class="syn-status">${escapeHtml(ui.synStatus[h.usStatus])}</span>
+        </div>
+        <p class="syn-text">${escapeHtml(usText)}</p>
+      </div>
+      ${usFooter}
+    </div>
+  `;
+
+  document.getElementById("synthesisCard").innerHTML = `
+    <span class="synthesis-label">${escapeHtml(ui.synthesisLabel)}</span>
+    <p>${escapeHtml(synthesis)}</p>
+  `;
+
+  renderSynopticSvg();
+}
+
+function renderEuModal() {
+  const lang = appState.lang;
+  const ui = UI_CONTENT[lang];
+  document.getElementById("euModalTitle").textContent = ui.euModalTitle;
+  document.getElementById("euModalSub").textContent = ui.euModalSub;
+  document.getElementById("euSyllabusList").innerHTML = EU_SYLLABUS.map(item => `
+    <li class="syllabus-item">
+      <span class="syllabus-roman">${item.roman}</span>
+      <div>
+        <p class="syllabus-title">
+          ${escapeHtml(lang === "zh" ? item.titleZh : item.titleEn)}
+          <span class="syllabus-span">${escapeHtml(lang === "zh" ? item.spanZh : item.spanEn)}</span>
+        </p>
+        <p class="syllabus-note">${escapeHtml(lang === "zh" ? item.noteZh : item.noteEn)}</p>
+      </div>
+    </li>
+  `).join("");
+}
+
+function renderAll() {
+  renderStaticChrome();
+  renderShelf();
+  renderSynopticSection();
+  renderEuModal();
+}
+
+/* ==========================================================================
+   Modal Accessibility & Event Delegation
+   ========================================================================== */
+const euModal = document.getElementById("euModal");
+const euModalClose = document.getElementById("euModalClose");
+let lastFocusedEl = null;
+
+function openEuModal() {
+  lastFocusedEl = document.activeElement;
+  euModal.hidden = false;
+  euModalClose.focus();
+}
+
+function closeEuModal() {
+  euModal.hidden = true;
+  if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+    lastFocusedEl.focus();
+  }
+}
+
+document.addEventListener("click", ev => {
+  const langBtn = ev.target.closest(".lang-btn");
+  if (langBtn) {
+    const nextLang = langBtn.dataset.lang;
+    if (nextLang !== appState.lang) {
+      appState.lang = nextLang;
+      try {
+        localStorage.setItem("lit_lang", nextLang);
+        localStorage.setItem("cn_lit_lang", nextLang);
+        localStorage.setItem("us_lit_lang", nextLang);
+      } catch (err) {}
+      renderAll();
+    }
+    return;
+  }
+
+  const horizonBtn = ev.target.closest(".horizon-pill");
+  if (horizonBtn) {
+    appState.activeHorizonIdx = Number(horizonBtn.dataset.horizon);
+    renderSynopticSection();
+    return;
+  }
+
+  if (ev.target.closest("#openEuModalBtn") || ev.target.closest("[data-open-eu]")) {
+    openEuModal();
+    return;
+  }
+
+  if (ev.target === euModal || ev.target.closest("#euModalClose")) {
+    closeEuModal();
+  }
+});
+
+document.addEventListener("keydown", ev => {
+  if (ev.key === "Escape" && !euModal.hidden) {
+    closeEuModal();
+  }
+});
+
+// Initial render
+renderAll();
+</script>
+</body>
+</html>

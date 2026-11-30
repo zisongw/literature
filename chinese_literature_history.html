@@ -1,0 +1,2125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>中国文学史：时间线、媒介变迁与作家作品 | A Literary History of China</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   Design Tokens: University Press Monograph & Archival Parchment Palette
+   ========================================================================== */
+:root{
+  --paper:#F6F2E9;
+  --surface:#FAF7F0;
+  --elevated:#FFFFFF;
+  --ink:#1B202C;
+  --muted:#5A606E;
+  --subtle:#838896;
+  --rule:#D5CFC2;
+  --rule-light:#E6E1D6;
+  --accent:#822626;
+  --nav:rgba(246,242,233,0.94);
+  --shadow:0 3px 16px rgba(27,32,44,0.045);
+  --shadow-hover:0 10px 28px rgba(27,32,44,0.085);
+  /* Seven mineral-pigment era colors */
+  --e1:#7C5332; /* Bronze Ochre */
+  --e2:#3E6B48; /* Bamboo Green */
+  --e3:#26685E; /* Celadon Teal */
+  --e4:#9C6C14; /* Imperial Amber */
+  --e5:#A63839; /* Cinnabar Vermilion */
+  --e6:#33559E; /* Indigo Blue */
+  --e7:#6B488C; /* Plum Purple */
+  color-scheme:light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+
+/* Leather-Bound Study Dark Theme */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#12141A;
+    --surface:#181B24;
+    --elevated:#202430;
+    --ink:#E6E2D8;
+    --muted:#A0A4B0;
+    --subtle:#737887;
+    --rule:#2F3442;
+    --rule-light:#242834;
+    --accent:#D46A6A;
+    --nav:rgba(18,20,26,0.94);
+    --shadow:0 4px 20px rgba(0,0,0,0.34);
+    --shadow-hover:0 12px 32px rgba(0,0,0,0.5);
+    --e1:#D2A67E;
+    --e2:#8CC499;
+    --e3:#76C4B6;
+    --e4:#E3B962;
+    --e5:#E68384;
+    --e6:#8FA9E8;
+    --e7:#BE9AD9;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#12141A;
+  --surface:#181B24;
+  --elevated:#202430;
+  --ink:#E6E2D8;
+  --muted:#A0A4B0;
+  --subtle:#737887;
+  --rule:#2F3442;
+  --rule-light:#242834;
+  --accent:#D46A6A;
+  --nav:rgba(18,20,26,0.94);
+  --shadow:0 4px 20px rgba(0,0,0,0.34);
+  --shadow-hover:0 12px 32px rgba(0,0,0,0.5);
+  --e1:#D2A67E;
+  --e2:#8CC499;
+  --e3:#76C4B6;
+  --e4:#E3B962;
+  --e5:#E68384;
+  --e6:#8FA9E8;
+  --e7:#BE9AD9;
+  color-scheme:dark;
+}
+
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 68px);scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"EB Garamond","Noto Serif SC","Songti SC",Georgia,serif;
+  font-size:17px;
+  line-height:1.85;
+  -webkit-font-smoothing:antialiased;
+  transition:background-color .25s ease, color .25s ease;
+}
+html[lang="en"] body{
+  font-size:18px;
+  line-height:1.72;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0 0 auto;
+  height:env(safe-area-inset-top,0px);
+  z-index:30;
+  background:var(--nav);
+}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+i,.en{font-style:italic}
+
+/* ==========================================================================
+   Series Masthead & Utility Controls
+   ========================================================================== */
+.masthead{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+  padding:16px 0 14px;
+  border-bottom:3px double var(--rule);
+  font-size:13.5px;
+  color:var(--muted);
+}
+.series-nav{
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px 14px;
+}
+.series-link{
+  text-decoration:none;
+  color:var(--muted);
+  transition:color .15s ease;
+  font-weight:600;
+}
+.series-link:hover{color:var(--accent)}
+.series-sep{color:var(--rule);user-select:none}
+.volume-badge{
+  font-variant:small-caps;
+  letter-spacing:.08em;
+  font-weight:700;
+  color:var(--accent);
+  background:color-mix(in srgb, var(--accent) 10%, transparent);
+  padding:2px 9px;
+  border-radius:3px;
+  border:1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+}
+.masthead-controls{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+/* Synchronized Bilingual Toggle [ 中文 | EN ] */
+.lang-switch{
+  display:inline-flex;
+  align-items:center;
+  border:1px solid var(--rule);
+  background:var(--surface);
+  border-radius:4px;
+  padding:2px;
+  gap:2px;
+}
+.lang-btn{
+  font-family:"EB Garamond","Noto Serif SC",serif;
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:.04em;
+  padding:3px 10px;
+  border:none;
+  background:transparent;
+  color:var(--muted);
+  border-radius:3px;
+  cursor:pointer;
+  transition:all .18s ease;
+  line-height:1.35;
+}
+.lang-btn:hover{color:var(--ink)}
+.lang-btn[aria-pressed="true"]{
+  background:var(--accent);
+  color:#FAF7F0;
+}
+
+.pill-btn{
+  font-family:"EB Garamond","Noto Serif SC",serif;
+  font-size:13.5px;
+  padding:4px 12px;
+  border:1px solid var(--rule);
+  background:var(--surface);
+  color:var(--ink);
+  border-radius:4px;
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  transition:all .18s ease;
+}
+.pill-btn:hover{border-color:var(--ink);background:var(--elevated)}
+
+/* ==========================================================================
+   Monograph Title Page Hero
+   ========================================================================== */
+header.hero{padding:40px 0 34px}
+.hero-ornament{
+  color:var(--accent);
+  font-size:20px;
+  line-height:1;
+  margin-bottom:10px;
+  letter-spacing:.22em;
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.18fr 0.82fr;
+  gap:40px;
+  align-items:end;
+}
+.hero h1{
+  font-family:"Cormorant Garamond","Noto Serif SC","Songti SC",serif;
+  font-weight:700;
+  font-size:clamp(40px,6.4vw,76px);
+  line-height:1.06;
+  margin:0;
+  letter-spacing:.01em;
+}
+html[lang="zh-CN"] .hero h1{
+  font-family:"Noto Serif SC","Songti SC",serif;
+  font-weight:900;
+  letter-spacing:.03em;
+}
+.hero .sub{
+  font-family:"Cormorant Garamond","EB Garamond",serif;
+  font-style:italic;
+  font-size:clamp(19px,2.3vw,25px);
+  color:var(--muted);
+  margin:12px 0 0;
+  line-height:1.35;
+}
+.hero .lede{
+  margin:0;
+  color:var(--ink);
+  font-size:16px;
+  line-height:1.8;
+  border-left:2px solid var(--accent);
+  padding-left:22px;
+}
+@media (max-width:860px){
+  .hero-grid{grid-template-columns:1fr;gap:20px}
+  .hero .lede{border-left:none;padding-left:0;border-top:1px solid var(--rule);padding-top:16px}
+}
+
+/* ==========================================================================
+   3,000-Year Era-Balanced Timeline Strip (SVG)
+   ========================================================================== */
+.strip{
+  margin:38px 0 8px;
+  padding:22px 26px 20px;
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-top:3px double var(--rule);
+  border-radius:4px;
+  box-shadow:var(--shadow);
+}
+.strip-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:14px;
+}
+.strip-cap{font-size:14.5px;color:var(--muted);margin:0}
+.strip-hover-info{
+  font-size:14.5px;
+  font-weight:600;
+  color:var(--accent);
+  min-height:22px;
+  font-family:"EB Garamond","Noto Serif SC",serif;
+}
+.strip svg{display:block;width:100%;height:112px;overflow:visible}
+.strip .work-line{transition:opacity .15s ease, stroke-width .15s ease;cursor:pointer}
+.strip .work-line:hover{opacity:1 !important;stroke-width:3 !important}
+.strip .seg{cursor:pointer;transition:opacity .15s ease}
+.strip .seg:hover,.strip .seg:focus{opacity:.82}
+.axis{
+  position:relative;
+  height:24px;
+  font-size:12.5px;
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+  margin-top:4px;
+}
+.axis span{position:absolute;transform:translateX(-50%);top:2px;white-space:nowrap}
+.axis span:first-child{transform:none}
+.axis span:last-child{transform:translateX(-100%)}
+.eralegend{
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:8px 12px;
+  margin-top:14px;
+  padding-top:14px;
+  border-top:1px solid var(--rule-light);
+}
+.eralegend a{
+  text-decoration:none;
+  font-size:13.5px;
+  line-height:1.38;
+  padding:7px 8px 6px;
+  border-top:3px solid var(--c);
+  border-radius:0 0 3px 3px;
+  transition:background-color .15s ease, transform .15s ease;
+}
+.eralegend a:hover{background:var(--elevated);transform:translateY(-1px)}
+.eralegend a .leg-roman{
+  display:block;
+  font-family:"Cormorant Garamond",serif;
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.1em;
+  color:var(--c);
+}
+.eralegend a b{
+  display:block;
+  font-weight:700;
+  font-family:"EB Garamond","Noto Serif SC",serif;
+  margin-top:1px;
+}
+.eralegend a small{color:var(--muted);font-variant-numeric:tabular-nums;font-size:11.8px}
+@media (max-width:960px){.eralegend{grid-template-columns:repeat(2,1fr)}}
+
+/* ==========================================================================
+   Sticky Period Navigation Bar
+   ========================================================================== */
+nav.top{
+  position:sticky;
+  top:env(safe-area-inset-top,0px);
+  z-index:20;
+  background:var(--nav);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-top:1px solid var(--rule);
+  border-bottom:1px solid var(--rule);
+}
+nav.top .wrap{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+.nav-links{
+  display:flex;
+  gap:4px;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+.nav-links::-webkit-scrollbar{display:none}
+nav.top a{
+  flex:0 0 auto;
+  text-decoration:none;
+  font-size:14.5px;
+  padding:12px 11px 10px;
+  color:var(--muted);
+  border-bottom:3px solid transparent;
+  font-family:"EB Garamond","Noto Serif SC",serif;
+  white-space:nowrap;
+  transition:color .15s ease, border-color .15s ease;
+}
+nav.top a .nav-roman{
+  font-family:"Cormorant Garamond",serif;
+  font-weight:700;
+  color:var(--c);
+  margin-right:5px;
+  font-size:13px;
+}
+nav.top a:hover{color:var(--ink)}
+nav.top a.on{color:var(--ink);font-weight:700;border-bottom-color:var(--c)}
+.nav-actions{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-shrink:0;
+}
+.nav-mini-btn{
+  font-family:"EB Garamond","Noto Serif SC",serif;
+  font-size:13px;
+  padding:4px 10px;
+  border:1px solid var(--rule);
+  background:var(--surface);
+  color:var(--muted);
+  border-radius:4px;
+  cursor:pointer;
+  white-space:nowrap;
+}
+.nav-mini-btn:hover{color:var(--ink);border-color:var(--ink)}
+@media (max-width:860px){
+  .nav-mini-btn{display:none}
+}
+
+/* ==========================================================================
+   Movement & Author Filter Index
+   ========================================================================== */
+.tools{
+  margin:36px 0 12px;
+  padding:24px 26px;
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:4px;
+  box-shadow:var(--shadow);
+}
+.tools-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  flex-wrap:wrap;
+  gap:14px;
+  margin-bottom:16px;
+}
+.tools h2{
+  font-family:"Cormorant Garamond","Noto Serif SC",serif;
+  font-size:24px;
+  font-weight:700;
+  margin:0 0 3px;
+}
+.tools p.hint{color:var(--muted);margin:0;font-size:15px}
+.searchrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.search-box{position:relative;display:flex;align-items:center}
+.search-box svg{position:absolute;left:11px;width:15px;height:15px;color:var(--muted);pointer-events:none}
+.searchrow input{
+  font:inherit;
+  font-size:15.5px;
+  padding:7px 12px 7px 34px;
+  border:1px solid var(--rule);
+  background:var(--elevated);
+  color:var(--ink);
+  border-radius:4px;
+  min-width:min(300px,100%);
+  transition:border-color .15s ease;
+}
+.searchrow input:focus{outline:none;border-color:var(--accent)}
+.searchrow button{
+  font:inherit;
+  font-size:14.5px;
+  padding:7px 14px;
+  border:1px solid var(--rule);
+  background:var(--elevated);
+  color:var(--ink);
+  border-radius:4px;
+  cursor:pointer;
+}
+.searchrow button:hover{border-color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{
+  font-family:"EB Garamond","Noto Serif SC",serif;
+  font-size:14px;
+  line-height:1.3;
+  padding:5px 11px 5px 9px;
+  border:1px solid var(--rule);
+  border-left:3.5px solid var(--c);
+  background:var(--elevated);
+  color:var(--ink);
+  border-radius:3px;
+  cursor:pointer;
+  transition:all .15s ease;
+}
+.chip:hover{transform:translateY(-1px);box-shadow:0 2px 6px rgba(0,0,0,0.06)}
+.chip[aria-pressed="true"]{
+  background:var(--ink);
+  color:var(--paper);
+  border-color:var(--ink);
+  border-left-color:var(--c);
+  font-weight:600;
+}
+.movepanel{
+  margin:16px 0 0;
+  padding:16px 20px;
+  border-left:4px solid var(--c);
+  background:var(--elevated);
+  border-top:1px solid var(--rule-light);
+  border-right:1px solid var(--rule-light);
+  border-bottom:1px solid var(--rule-light);
+  border-radius:0 4px 4px 0;
+}
+.movepanel[hidden]{display:none}
+.movepanel h3{
+  margin:0;
+  font-family:"Cormorant Garamond","Noto Serif SC",serif;
+  font-size:20px;
+  color:var(--c);
+}
+.movepanel .sub-name{color:var(--muted);font-size:15px;font-weight:400;font-style:italic;margin-left:8px}
+.movepanel p{margin:6px 0 0;font-size:16px}
+.count-bar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:14px;
+  padding-top:12px;
+  border-top:1px solid var(--rule-light);
+  font-size:14.5px;
+  color:var(--muted);
+}
+.text-link-btn{
+  background:none;
+  border:none;
+  padding:0;
+  font:inherit;
+  font-size:14px;
+  color:var(--accent);
+  text-decoration:underline;
+  text-underline-offset:3px;
+  cursor:pointer;
+}
+.text-link-btn:hover{color:var(--ink)}
+
+/* ==========================================================================
+   Seven Period Chapters
+   ========================================================================== */
+section.era{
+  display:grid;
+  grid-template-columns:270px 1fr;
+  gap:46px;
+  padding:64px 0;
+  border-top:3px double var(--rule);
+}
+section.era:first-child{border-top:none;padding-top:40px}
+.era-head{position:relative}
+.era-head .stick{position:sticky;top:calc(env(safe-area-inset-top,0px) + 74px)}
+.era-roman{
+  font-family:"Cormorant Garamond",serif;
+  font-size:15px;
+  font-weight:700;
+  font-variant:small-caps;
+  letter-spacing:.14em;
+  color:var(--c);
+}
+.era-years{
+  font-family:"Cormorant Garamond","EB Garamond",serif;
+  font-size:clamp(34px,4vw,48px);
+  font-weight:600;
+  line-height:1.05;
+  color:var(--c);
+  font-variant-numeric:lining-nums;
+  margin:8px 0 12px;
+  letter-spacing:-.01em;
+}
+.era-years small{
+  display:block;
+  font-family:"EB Garamond","Noto Serif SC",serif;
+  font-size:.38em;
+  font-weight:400;
+  color:var(--muted);
+  margin-top:6px;
+  letter-spacing:.03em;
+}
+.era-head h2{
+  font-family:"Cormorant Garamond","Noto Serif SC",serif;
+  font-weight:700;
+  font-size:27px;
+  line-height:1.25;
+  margin:0;
+}
+html[lang="zh-CN"] .era-head h2{
+  font-family:"Noto Serif SC",serif;
+  font-weight:900;
+  font-size:24px;
+}
+.era-head .alt-title{
+  display:block;
+  color:var(--muted);
+  font-size:15px;
+  font-style:italic;
+  line-height:1.45;
+  margin-top:6px;
+}
+.era-stat{
+  margin-top:18px;
+  padding-top:14px;
+  border-top:1px solid var(--rule-light);
+  font-size:13.5px;
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+}
+
+.era-body{min-width:0}
+.era-block{margin-bottom:32px}
+.era-body h3{
+  font-family:"Cormorant Garamond","Noto Serif SC",serif;
+  font-size:17px;
+  font-variant:small-caps;
+  letter-spacing:.08em;
+  color:var(--c);
+  margin:0 0 13px;
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.era-body h3::after{content:"";flex:1;height:1px;background:var(--rule-light)}
+.era-body p{margin:0 0 10px}
+
+/* Editorial Drop-Cap in English Mode */
+html[lang="en"] .era-bg::first-letter{
+  float:left;
+  font-family:"Cormorant Garamond",serif;
+  font-size:3.4em;
+  line-height:0.82;
+  padding:4px 9px 0 0;
+  color:var(--c);
+  font-weight:600;
+}
+
+/* Dedicated Material Culture, Media & Transmission Callout */
+.media-card{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-left:4px solid var(--c);
+  border-radius:4px;
+  padding:16px 20px;
+  margin-bottom:32px;
+  box-shadow:var(--shadow);
+}
+.media-label{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-family:"Cormorant Garamond","Noto Serif SC",serif;
+  font-variant:small-caps;
+  letter-spacing:.08em;
+  font-weight:700;
+  font-size:15px;
+  color:var(--c);
+  margin-bottom:6px;
+}
+.media-card p{
+  margin:0;
+  font-size:15.5px;
+  line-height:1.75;
+  color:var(--ink);
+}
+
+/* Chronology & World Parallels Two-Column Grid */
+.context-grid{
+  display:grid;
+  grid-template-columns:1.08fr 0.92fr;
+  gap:26px;
+  margin-bottom:34px;
+  align-items:start;
+}
+@media (max-width:960px){.context-grid{grid-template-columns:1fr;gap:24px}}
+
+.events{list-style:none;margin:0;padding:0;border-left:2px solid var(--c)}
+.events li{
+  display:grid;
+  grid-template-columns:102px 1fr;
+  gap:10px;
+  padding:4px 0 4px 14px;
+  line-height:1.58;
+  font-size:15.5px;
+}
+.events .y{font-variant-numeric:tabular-nums;color:var(--c);font-weight:700;font-size:14.2px}
+
+.parallels{
+  background:var(--surface);
+  padding:17px 20px;
+  border:1px solid var(--rule);
+  border-top:3px solid var(--c);
+  border-radius:4px;
+  font-size:15.5px;
+  line-height:1.75;
+}
+.parallels-label{
+  display:block;
+  font-family:"Cormorant Garamond","Noto Serif SC",serif;
+  font-variant:small-caps;
+  letter-spacing:.08em;
+  font-weight:700;
+  font-size:14.5px;
+  color:var(--c);
+  margin-bottom:6px;
+}
+
+.moves{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.move{
+  background:var(--surface);
+  padding:15px 17px;
+  border:1px solid var(--rule);
+  border-left:3px solid var(--c);
+  border-radius:4px;
+}
+.move b{font-family:"Cormorant Garamond","Noto Serif SC",serif;font-size:17px}
+.move .alt-move{color:var(--muted);font-size:14px;font-style:italic;margin-left:6px}
+.move p{margin:6px 0 0;font-size:15px;line-height:1.68;color:var(--ink)}
+
+/* Author Folio Cards */
+.authors{display:grid;gap:14px}
+.author{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:4px;
+  padding:18px 22px;
+  transition:box-shadow .2s ease, border-color .2s ease;
+}
+.author:hover{box-shadow:var(--shadow-hover);border-color:var(--c)}
+.author[hidden]{display:none}
+.author-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.author-id{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 8px}
+.author .nm{
+  font-family:"Cormorant Garamond","Noto Serif SC",serif;
+  font-weight:700;
+  font-size:21px;
+}
+html[lang="zh-CN"] .author .nm{font-size:19.5px}
+.author .nm-sub{font-size:15.5px;color:var(--muted);font-style:italic}
+.author .life{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.author .tags{display:inline-flex;flex-wrap:wrap;gap:5px}
+.author .tag{
+  font-size:12.5px;
+  line-height:1.25;
+  padding:3px 8px;
+  border:1px solid var(--rule);
+  border-radius:3px;
+  color:var(--muted);
+  font-family:"EB Garamond","Noto Serif SC",serif;
+  background:var(--elevated);
+  cursor:pointer;
+  transition:all .15s ease;
+}
+.author .tag:hover{color:var(--ink);border-color:var(--c)}
+.author .note{margin:8px 0 12px;color:var(--ink);font-size:16px;line-height:1.75}
+.works{
+  list-style:none;
+  margin:0;
+  padding:10px 0 0;
+  border-top:1px dashed var(--rule);
+  display:grid;
+  gap:4px;
+}
+.works li{
+  display:grid;
+  grid-template-columns:108px 1fr;
+  gap:8px;
+  line-height:1.58;
+  padding:2px 0;
+  font-size:15.8px;
+}
+.works .y{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px}
+.works .wt{font-style:italic}
+.works .zh-title{font-family:"Noto Serif SC",serif;color:var(--muted);margin-left:6px;font-size:15px}
+.empty{
+  color:var(--muted);
+  font-size:15.5px;
+  padding:18px;
+  text-align:center;
+  background:var(--surface);
+  border:1px dashed var(--rule);
+  border-radius:4px;
+}
+.empty[hidden]{display:none}
+mark{
+  background:rgba(156,108,20,0.22);
+  background:color-mix(in srgb,var(--c,#9C6C14) 26%,transparent);
+  color:inherit;
+  padding:0 2px;
+  border-radius:2px;
+}
+
+/* Compact Directory Mode */
+body.compact .author .note,
+body.compact .works{display:none}
+body.compact .author{padding:12px 18px}
+body.compact .authors{grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:10px}
+
+@media (max-width:820px){
+  section.era{grid-template-columns:1fr;gap:18px;padding:42px 0}
+  .era-head .stick{position:static}
+  .events li{grid-template-columns:86px 1fr}
+  .works li{grid-template-columns:88px 1fr}
+  .author{padding:15px 16px}
+}
+
+/* ==========================================================================
+   Back-to-Top Button & Scholarly Bibliography Footer
+   ========================================================================== */
+.btt{
+  position:fixed;
+  right:22px;
+  bottom:calc(env(safe-area-inset-bottom,0px) + 22px);
+  z-index:25;
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  border:1px solid var(--rule);
+  background:var(--elevated);
+  color:var(--ink);
+  box-shadow:var(--shadow-hover);
+  cursor:pointer;
+  display:grid;
+  place-items:center;
+  font-size:18px;
+  opacity:0;
+  pointer-events:none;
+  transform:translateY(8px);
+  transition:all .2s ease;
+}
+.btt.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+.btt:hover{border-color:var(--accent);color:var(--accent)}
+
+footer.reading{
+  border-top:3px double var(--rule);
+  padding:56px 0 80px;
+  margin-top:24px;
+}
+footer.reading h2{
+  font-family:"Cormorant Garamond","Noto Serif SC",serif;
+  font-size:27px;
+  margin:0 0 20px;
+}
+.books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px}
+.books div{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  border-radius:4px;
+  padding:16px 20px;
+}
+.books b{font-style:italic;font-weight:700;font-size:17.5px;display:block;margin-bottom:4px}
+.books p{margin:0;font-size:15px;color:var(--muted);line-height:1.7}
+.fine{margin-top:32px;color:var(--muted);font-size:14.2px;max-width:56em;line-height:1.7}
+@media (max-width:820px){.books{grid-template-columns:1fr}}
+
+/* Print Stylesheet */
+@media print{
+  nav.top,.tools,.masthead,.btt{display:none !important}
+  body{background:#fff;color:#000;font-size:11.5pt}
+  .author,.strip,.parallels,.media-card,.move,.books div{box-shadow:none;break-inside:avoid}
+  section.era{grid-template-columns:180px 1fr;padding:24px 0}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <!-- Series Navigation & Masthead -->
+  <div class="masthead">
+    <div class="series-nav">
+      <a href="index.html" class="series-link" id="portalLink"></a>
+      <span class="series-sep" aria-hidden="true">/</span>
+      <span class="volume-badge" id="currentVolumeBadge"></span>
+      <span class="series-sep" aria-hidden="true">·</span>
+      <a href="american_literature_history.html" class="series-link" id="siblingUsLink"></a>
+    </div>
+    <div class="masthead-controls">
+      <div class="lang-switch" role="group" aria-label="Language Switch">
+        <button type="button" class="lang-btn" data-lang="zh" aria-pressed="true">中文</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button id="themeBtn" class="pill-btn" type="button" aria-label="Toggle color theme">
+        <span id="themeIcon">☾</span><span id="themeLabel"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Monograph Title Page Hero -->
+  <header class="hero">
+    <div class="hero-ornament" aria-hidden="true">❧</div>
+    <div class="hero-grid">
+      <div>
+        <h1 id="heroTitle"></h1>
+        <p class="sub" id="heroSub"></p>
+      </div>
+      <p class="lede" id="heroLede"></p>
+    </div>
+
+    <!-- 3,000-Year Era-Balanced Timeline Strip -->
+    <div class="strip" aria-label="Three-thousand-year chronological distribution of Chinese literary works">
+      <div class="strip-head">
+        <p class="strip-cap" id="stripCap"></p>
+        <div class="strip-hover-info" id="stripInfo"></div>
+      </div>
+      <svg id="stripSvg" viewBox="0 0 1000 112" preserveAspectRatio="none" role="img" aria-label="Canonical Chinese literary works plotted across seven periods"></svg>
+      <div class="axis" id="axis"></div>
+      <div class="eralegend" id="legend"></div>
+    </div>
+  </header>
+</div>
+
+<!-- Sticky Frosted-Glass Period Navigation -->
+<nav class="top" aria-label="Period navigation">
+  <div class="wrap">
+    <div class="nav-links" id="topnav"></div>
+    <div class="nav-actions">
+      <button id="compactBtn" class="nav-mini-btn" type="button" aria-pressed="false"></button>
+      <div class="lang-switch" role="group" aria-label="Language Switch">
+        <button type="button" class="lang-btn" data-lang="zh" aria-pressed="true">中文</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button id="navThemeBtn" class="nav-mini-btn" type="button" aria-label="Toggle color theme"></button>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+  <!-- Scholarly Movement & Author Filter Panel -->
+  <div class="tools">
+    <div class="tools-top">
+      <div>
+        <h2 id="toolsTitle"></h2>
+        <p class="hint" id="toolsHint"></p>
+      </div>
+      <div class="searchrow">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="q" type="search" aria-label="Search authors, works, or dates">
+        </div>
+        <button id="clear" type="button"></button>
+      </div>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="movepanel" id="movepanel" hidden></div>
+    <div class="count-bar">
+      <span id="count" aria-live="polite"></span>
+      <div class="view-toggles">
+        <button id="compactLink" class="text-link-btn" type="button"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Seven Period Chapters -->
+  <main id="eras"></main>
+
+  <!-- Scholarly Bibliography Footer -->
+  <footer class="reading">
+    <h2 id="readingTitle"></h2>
+    <div class="books" id="booksGrid"></div>
+    <p class="fine" id="colophon"></p>
+  </footer>
+</div>
+
+<button id="btt" class="btt" type="button" aria-label="Back to top" title="Back to top">↑</button>
+
+<script>
+/* ==========================================================================
+   Bilingual UI Dictionary
+   ========================================================================== */
+const UI_STRINGS = {
+  zh: {
+    docTitle: "中国文学史：时间线、媒介变迁与作家作品 | A Literary History of China",
+    portalLink: "← 总览 / Portal",
+    currentBadge: "中国文学史 · 中国卷",
+    siblingUs: "美国文学史 / US Literature →",
+    heroTitle: "中国文学史",
+    heroSub: "A Literary History of China: Chronology, Print Culture, Movements & Authors",
+    heroLede: "参照《剑桥中国文学史》（宇文所安、孙康宜主编）、《哥伦比亚中国文学史》（梅维恒主编）与《哈佛新编中国现代文学史》（王德威主编）的西方汉学编史思路，并与袁行霈《中国文学史》互参：打破机械的朝代断限，以书写媒介、传播体制与文化转折（简帛、手抄本、安史之乱755、雕版印刷、晚明商业出版与现代报刊）重绘三千年中国文学脉络。",
+    stripCap: "七个时期采用均衡宽度分段，每道竖线代表一部经典作品的年代位置；悬停查看详情，点击色带跳转章节。",
+    stripDefault: "约公元前 1046 — 2026 · 三千年中国文学星图",
+    toolsTitle: "思潮、文体与作家索引",
+    toolsHint: "按文学思潮、媒介形态或文体筛选，或输入中英文/拼音作家名、书名与年代检索（支持跨语言实时高亮）。",
+    searchPlaceholder: "如：Su Shi、红楼梦、755、Lu Xun…",
+    clearBtn: "清除筛选",
+    compactOn: "展开作品详情",
+    compactOff: "仅看作家名录",
+    compactLinkOn: "展开作品详情",
+    compactLinkOff: "切换紧凑视图",
+    themeLight: "浅色模式",
+    themeDark: "深色模式",
+    secContext: "历史与文学概观",
+    secMedia: "媒介、传播与阅读史",
+    secEvents: "大事年表",
+    secParallels: "同期欧美与世界文学对照",
+    secMoves: "核心思潮与文体演进",
+    secAuthors: "主要作家与经典文本",
+    emptyPeriod: "当前筛选条件下，本时期没有匹配的作家或作品。",
+    readingTitle: "延伸阅读与中西编史书目对照",
+    colophon: "编史体例说明：本页打破“一朝一代”的政治史框架，例如将 755 年安史之乱（而非 907/960 年）作为唐宋变革分水岭，并将晚明商业出版革命（约 1550）与晚清“被压抑的现代性”（约 1795）独立标出。早期文本年代多为成书或流传约数。",
+    present: "今",
+    eraStat: (a, w) => `收录 ${a} 位作家/文本 · ${w} 部代表作`,
+    stripEraTip: e => `${e.zh}（${e.spanZh}）· 收录 ${e.authors.length} 位作家/文本`,
+    stripWorkTip: (w, a) => `${w.yZh} · ${a.zh}《${w.zh}》`,
+    countFiltered: (shown, total) => `筛选结果：显示 ${shown} 位作家/文本（共 ${total} 位）`,
+    countAll: (authors, works) => `全览统计：共收录 ${authors} 位代表作家/文本、${works} 部经典作品`
+  },
+  en: {
+    docTitle: "A Literary History of China | Chronology, Print Culture, Movements & Authors",
+    portalLink: "← Portal / 总览",
+    currentBadge: "Chinese Literature · Vol. China",
+    siblingUs: "US Literature / 美国文学史 →",
+    heroTitle: "A Literary History of China",
+    heroSub: "Chronology, Material Culture, Print Networks, Movements & Canonical Authors",
+    heroLede: "Modeled on The Cambridge History of Chinese Literature (Stephen Owen & Kang-i Sun Chang), The Columbia History of Chinese Literature (Victor Mair), and A New Literary History of Modern China (David Der-wei Wang), cross-referenced with Yuan Xingpei's standard Chinese survey. Rather than mechanical dynastic blocks, these seven periods trace institutional and media watersheds—from bamboo slips and manuscript circulation to the 755 Tang–Song divide, woodblock print, late Ming commercial publishing, and modern periodicals.",
+    stripCap: "Each of the seven periods occupies a balanced horizontal band; every vertical tick marks a canonical work. Hover to inspect or click a band to jump.",
+    stripDefault: "c. 1046 BCE — 2026 · Three Millennia of Chinese Letters",
+    toolsTitle: "Index of Movements, Media & Authors",
+    toolsHint: "Filter by literary movement, genre, or media culture, or search across English, Pinyin, and Chinese names, titles, and dates.",
+    searchPlaceholder: "e.g., Du Fu, Red Chamber, 755, Lu Xun…",
+    clearBtn: "Reset",
+    compactOn: "Full View",
+    compactOff: "Directory View",
+    compactLinkOn: "Expand Full Entries",
+    compactLinkOff: "Compact Directory View",
+    themeLight: "Light Paper",
+    themeDark: "Study Dark",
+    secContext: "Historical & Literary Overview",
+    secMedia: "Material Culture, Media & Transmission",
+    secEvents: "Chronology",
+    secParallels: "Western & World Literary Parallels",
+    secMoves: "Key Movements & Genres",
+    secAuthors: "Major Authors & Canonical Works",
+    emptyPeriod: "No authors or texts in this period match the current filter criteria.",
+    readingTitle: "Further Reading & Historiographical Comparison",
+    colophon: "Historiographical Note: Following recent Sinological historiography, period boundaries foreground media and cultural watersheds—most notably 755 CE (the An Lushan Rebellion) for the Tang–Song transformation, c. 1550 for the late Ming commercial print boom, and c. 1795 for Late Qing 'repressed modernities.' Early dates represent approximate compilation or circulation eras.",
+    present: "Present",
+    eraStat: (a, w) => `${a} Authors / Texts · ${w} Canonical Works`,
+    stripEraTip: e => `${e.en} (${e.spanEn}) · ${e.authors.length} Authors / Texts`,
+    stripWorkTip: (w, a) => `${w.yEn} · ${a.en} — ${w.en}`,
+    countFiltered: (shown, total) => `Showing ${shown} of ${total} authors / texts`,
+    countAll: (authors, works) => `Catalogued: ${authors} major authors / texts · ${works} canonical works`
+  }
+};
+
+/* ==========================================================================
+   Scholarly Bibliography (Bilingual)
+   ========================================================================== */
+const BIBLIOGRAPHY = [
+  {
+    title: "The Cambridge History of Chinese Literature (2 vols., 2010)",
+    zh: "孙康宜（Kang-i Sun Chang）、宇文所安（Stephen Owen）主编。英语世界最重磅的中国文学通史，打破传统王朝断代，极度重视手抄本文化、雕版印刷、阅读史与女性写作网络（三联书店有中译本）。",
+    en: "Edited by Kang-i Sun Chang and Stephen Owen. The landmark English-language history that restructures Chinese literature around cultural epochs, manuscript vs. print transmission, reading communities, and women's literary networks."
+  },
+  {
+    title: "The Columbia History of Chinese Literature (2001)",
+    zh: "梅维恒（Victor H. Mair）主编。单卷本学术巨著，按文体与专题并重，特别凸显佛教翻译、敦煌变文、口头传统、少数民族与通俗文学对中国文学史的塑造。",
+    en: "Edited by Victor H. Mair. A sweeping single-volume history emphasizing genre evolution, Buddhist translation, Dunhuang oral-performative texts, vernacular fiction, and multiethnic interactions."
+  },
+  {
+    title: "A New Literary History of Modern China (Harvard, 2017)",
+    zh: "王德威（David Der-wei Wang）主编。以具体年份与事件为切片（从 1635 至 2066），将晚清“被压抑的现代性”、华语语系与跨媒介写作纳入现代中国文学史版图。",
+    en: "Edited by David Der-wei Wang. Organized through pivotal dates and cultural moments, foregrounding Late Qing 'repressed modernities,' Sinophone voices, and cross-media literary modernity."
+  },
+  {
+    title: "An Anthology of Chinese Literature: Beginnings to 1911 (Norton, 1996)",
+    zh: "宇文所安（Stephen Owen）编选并翻译。美国高校最经典的单卷本中国古典文学选集，以精妙的英文译笔和专题导论展现文本细读与文化语境。",
+    en: "Edited and translated by Stephen Owen. The premier Norton-published anthology of classical Chinese literature, pairing nuanced translations with thematic introductions to poetics and cultural context."
+  },
+  {
+    title: "《中国文学史》（四卷本） / History of Chinese Literature",
+    zh: "袁行霈主编（高等教育出版社）。中国大陆高校中文系最权威的通用教材，体例严谨，兼顾社会历史脉络、作家作品分析与文体演变，适合与剑桥本对照阅读。",
+    en: "Edited by Yuan Xingpei (4 vols.). The standard Chinese university textbook, offering balanced dynastic surveys, philological rigor, and genre analysis—an essential counterpart to the Cambridge History."
+  },
+  {
+    title: "《中国文学史新著》（三卷本） / A New History of Chinese Literature",
+    zh: "章培恒、骆玉明主编（复旦大学出版社）。国内极具思想史深度的通史著作，以“人性的觉醒与解放”为内在主线，与西方汉学对晚明“情”与现代性的关注多有呼应。",
+    en: "Edited by Zhang Peiheng and Luo Yuming (3 vols.). An influential Chinese scholarly history structured around the awakening of individual subjectivity and emotion, resonating with Western studies of late Ming qing."
+  }
+];
+
+/* ==========================================================================
+   20 Bilingual Movement, Genre & Historiographical Tags
+   ========================================================================== */
+const MOVES = {
+  classics: {
+    zh: "礼乐与经史传统", en: "Ritual & Classics",
+    descZh: "以《诗经》《左传》《史记》为核心，文学尚未从礼乐教化、史官叙事与诸子论辩中完全独立，奠定了“诗言志”与史传实录两大原型。",
+    descEn: "Anchored in the Classic of Poetry, Zuo Tradition, and Shiji, where literature operated within ritual, historiography, and philosophical debate—forging the twin paradigms of 'poetry articulates intent' (shi yan zhi) and historical biography."
+  },
+  chuci: {
+    zh: "楚辞与汉赋", en: "Chu Lyrics & Han Rhapsody",
+    descZh: "发源于南方巫风与骚体抒情，经屈原确立个体流放者的忠怨原型；至汉代演变为铺陈帝国气象与宫廷仪典的大赋（fu）。",
+    descEn: "Rooted in southern shamanic lyrics and Qu Yuan's exiled loyalist persona, evolving in the Han court into the epideictic rhapsody (fu) celebrating imperial cosmology and grandeur."
+  },
+  manuscript: {
+    zh: "手抄本与选本文化", en: "Manuscript & Anthology Culture",
+    descZh: "宇文所安强调：中唐以前文本主要靠手抄流传，极易散佚或异文并存；《文选》等总集与文论（《文心雕龙》）决定了经典的筛选与“个体作者”的诞生。",
+    descEn: "As Stephen Owen emphasizes, pre-print texts circulated via fragile manuscripts prone to variants; anthologies like the Wenxuan and criticism like Wenxin Diaolong canonized texts and shaped individual authorship."
+  },
+  buddhism: {
+    zh: "佛经翻译与志怪", en: "Buddhist Translation & Anomaly Tales",
+    descZh: "梅维恒高度重视的跨文化动力：佛经汉译引入了因果轮回、音韵声律（四声）与长篇叙事技巧，直接催生了六朝志怪与后世白话小说。",
+    descEn: "A vital cross-cultural engine highlighted by Victor Mair: Buddhist translation introduced karma, tonal prosody, and expansive narrative framing, catalyzing Six Dynasties anomaly tales (zhiguai) and later vernacular fiction."
+  },
+  hightang: {
+    zh: "山水田园与盛唐气象", en: "Landscape & High Tang Poetics",
+    descZh: "从陶渊明的隐逸田园、谢灵运的山水刻画，到王维的禅意空明与李白、杜甫的宏阔气象，近体律绝与古风在盛唐臻于化境。",
+    descEn: "From Tao Yuanming's reclusion and Xie Lingyun's landscape verse to Wang Wei's Chan stillness, Li Bai's exuberance, and Du Fu's moral breadth, regulated and ancient-style poetry reached their zenith."
+  },
+  guwen: {
+    zh: "唐宋变革与古文运动", en: "Tang–Song Guwen & Examination Culture",
+    descZh: "755 年安史之乱后，门阀衰落、科举兴盛。韩愈、欧阳修倡导“文以载道”的古文运动，确立了士大夫以散文介入政治与道德批评的新范式。",
+    descEn: "After the 755 An Lushan Rebellion, aristocratic clans gave way to civil-service examination literati. Han Yu and Ouyang Xiu championed Ancient-Style Prose (guwen) as a vehicle for moral and political discourse."
+  },
+  chuanqi: {
+    zh: "唐传奇与早期叙事", en: "Tang Chuanqi Tales",
+    descZh: "中晚唐士人有意为之的文言短篇小说，融合史传笔法与诗赋才情，书写都市豪侠、科举梦魇与才子佳人，标志着中国虚构叙事的自觉。",
+    descEn: "Self-conscious classical tales of the mid-to-late Tang blending historiographical style with lyric elegance to portray urban romance, knights-errant, and examination anxieties."
+  },
+  songci: {
+    zh: "宋词与雅俗之辨", en: "Song Lyric (Ci) & Literati Poetics",
+    descZh: "由唐五代燕乐歌词演变而来，经柳永拓展慢词都市经验、苏轼“以诗为词”打破雅俗界限，至李清照、辛弃疾、姜夔成为宋代最具代表性的抒情文体。",
+    descEn: "Evolving from banquet song lyrics, expanded by Liu Yong's urban long tunes and elevated by Su Shi's 'treating ci as shi,' becoming the signature lyric medium of Li Qingzhao, Xin Qiji, and Jiang Kui."
+  },
+  lixue: {
+    zh: "理学与南宋遗民意识", en: "Neo-Confucianism & Loyalist Poetics",
+    descZh: "南宋偏安与金元鼎革催生了深沉的家国悲慨（陆游、辛弃疾），同时朱熹理学重塑了经典诠释与士人修身之道。",
+    descEn: "Southern Song territorial loss and dynastic upheaval forged poignant loyalist poetics (Lu You, Xin Qiji), while Zhu Xi's Neo-Confucianism reshaped canonical commentary and literati self-cultivation."
+  },
+  zaju: {
+    zh: "元杂剧与城市演剧", en: "Yuan Zaju & Urban Drama",
+    descZh: "蒙古帝国统治下科举一度中断，大批文人转入勾栏瓦舍，与民间艺人合作创造了四折一楔子、曲白相生的元杂剧高峰。",
+    descEn: "With civil examinations suspended under Mongol rule, literati collaborated with urban performers in commercial theaters to create the four-act Northern zaju dramatic golden age."
+  },
+  print: {
+    zh: "商业出版与评点文化", en: "Commercial Print & Commentary",
+    descZh: "晚明建阳、江南商业刻书业爆发，书商与文人（李卓吾、金圣叹、黄周星）通过“评点本”将白话小说与戏曲提升至与《史记》《杜诗》并列的经典地位。",
+    descEn: "The late Ming commercial woodblock boom turned Jiangnan and Jianyang into print hubs; critics (Li Zhuowu, Jin Shengtan) used commentary editions to elevate vernacular novels and drama into high classics."
+  },
+  qing: {
+    zh: "晚明“情”的发现与公安派", en: "Cult of Qing & Late Ming Individualism",
+    descZh: "受王阳明心学左派与李贽“童心说”启发，汤显祖、袁宏道、冯梦龙高扬“情”与“性灵”，以真情反抗理学教条与前后七子的复古模拟。",
+    descEn: "Inspired by Wang Yangming's philosophy of mind, Tang Xianzu, Yuan Hongdao, and Feng Menglong celebrated authentic emotion (qing) and native sensibility against Neo-Confucian orthodoxy and archaist imitation."
+  },
+  novel: {
+    zh: "章回白话小说", en: "Vernacular Chapter Novel",
+    descZh: "从宋元讲史话本演进至明清“四大奇书”与《儒林外史》《红楼梦》，以百科全书式的广度描绘历史兴衰、神魔寓言、市井世情与家族挽歌。",
+    descEn: "Growing from Song-Yuan oral storytelling into the Ming-Qing masterworks—Romance of the Three Kingdoms, Journey to the West, Jin Ping Mei, The Scholars, and Dream of the Red Chamber."
+  },
+  women: {
+    zh: "明清闺秀与女性写作", en: "Women’s Poetry Networks",
+    descZh: "孙康宜在《剑桥中国文学史》中重点发掘的传统：明清江南形成了庞大的女性诗社、刊刻网络与母女唱和传统，打破了“女子无才便是德”的刻板印象。",
+    descEn: "A major focus of Kang-i Sun Chang's scholarship: Ming-Qing Jiangnan fostered vibrant women's poetry clubs, anthologies, and publishing networks that challenged conventional domestic boundaries."
+  },
+  lateqing: {
+    zh: "晚清“被压抑的现代性”", en: "Late Qing Repressed Modernities",
+    descZh: "王德威提出的核心命题：早在五四之前，晚清谴责小说、狭邪小说、科幻奇谈与翻译文学（梁启超、林纾、韩邦庆）已展现出多元而奇诡的现代性实验。",
+    descEn: "David Der-wei Wang's influential thesis: well before May Fourth, Late Qing courtesan fiction, exposé novels, science fantasy, and translation (Liang Qichao, Lin Shu, Han Bangqing) pioneered plural modernities."
+  },
+  mayfourth: {
+    zh: "五四新文化与白话革命", en: "May Fourth & Vernacular Revolution",
+    descZh: "胡适、陈独秀、鲁迅、周作人推动白话文取代文言成为现代书面语，引入写实主义、启蒙理性与“人的文学”，重塑现代中国国民性批判。",
+    descEn: "Hu Shi, Lu Xun, and Zhou Zuoren replaced classical wenyan with vernacular baihua, championing 'humane literature,' enlightenment critique, and modern psychological realism."
+  },
+  shanghai: {
+    zh: "海派现代主义与京派乡土", en: "Shanghai Modernism & Lyric Regionalism",
+    descZh: "1930–40 年代中国现代文学的两极：上海租界的都市感官与现代派实验（张爱玲、新感觉派），以及沈从文、老舍、钱锺书笔下的乡土诗意与世态讽刺。",
+    descEn: "Twin poles of Republican-era fiction: cosmopolitan Shanghai modernism and sensory decadence (Eileen Chang) alongside Shen Congwen's lyrical regionalism, Lao She's Beijing realism, and Qian Zhongshu's satire."
+  },
+  realism: {
+    zh: "左翼写实与体制书写", en: "Left-Wing & Socialist Realism",
+    descZh: "从 1930 年代茅盾、巴金、曹禺的社会剖析与抗战文学，到 1949 年后以工农兵为中心的体制化书写（赵树理、浩然），文学深度介入革命与国家建构。",
+    descEn: "Spanning 1930s social-realist epics (Mao Dun, Ba Jin, Cao Yu) and wartime mobilization to post-1949 Socialist Realism (Zhao Shuli, Hao Ran), tightly binding literature to revolutionary nation-building."
+  },
+  avantgarde: {
+    zh: "朦胧诗、寻根与先锋", en: "Misty Poetry, Roots-Seeking & Avant-Garde",
+    descZh: "1978 年后中国文学的思想解放与形式爆发：北岛、顾城的朦胧诗，阿城、韩少功的文化寻根，以及莫言、余华、王小波对叙事语言与历史创伤的先锋重构。",
+    descEn: "Post-1978 aesthetic liberation: the Misty Poets (Bei Dao, Gu Cheng), Roots-Seeking cultural reflection (Ah Cheng, Han Shaogong), and bold narrative experimentation (Mo Yan, Yu Hua, Wang Xiaobo)."
+  },
+  sinophone: {
+    zh: "华语语系、类型与科幻", en: "Sinophone, Wuxia & Sci-Fi",
+    descZh: "突破单一地域疆界：白先勇的台湾现代主义、金庸的新派武侠神话、王安忆的海派长篇与刘慈欣的硬科幻，共同构成全球视野下的当代华语文学版图。",
+    descEn: "Expanding beyond mainland borders and high-brow canons: Bai Xianyong's Taiwanese modernism, Jin Yong's wuxia cosmos, Wang Anyi's urban chronicles, and Liu Cixin's global hard science fiction."
+  }
+};
+
+const MOVE_ORDER = [
+  "classics","chuci","manuscript","buddhism","hightang","guwen","chuanqi","songci",
+  "lixue","zaju","print","qing","novel","women","lateqing","mayfourth",
+  "shanghai","realism","avantgarde","sinophone"
+];
+
+const MOVE_HOME = {
+  classics:1, chuci:1, manuscript:2, buddhism:2, hightang:2,
+  guwen:3, chuanqi:3, songci:3, lixue:4, zaju:4,
+  print:5, qing:5, novel:5, women:5,
+  lateqing:6, mayfourth:6, shanghai:6, realism:6,
+  avantgarde:7, sinophone:7
+};
+
+/* ==========================================================================
+   Seven Historical Periods & 73 Canonical Authors / Texts (Bilingual)
+   ========================================================================== */
+const ERAS = [
+{
+  id: "antiquity", roman: "I", nZh: "第一期 · PERIOD I", nEn: "Period I",
+  zh: "先秦至两汉：礼乐、简帛与帝国书写",
+  en: "Antiquity to Early Empire: Ritual, Bamboo & Imperial Canons",
+  shortZh: "先秦两汉", shortEn: "Antiquity–Han",
+  spanZh: "约前 1046 – 公元 220", spanEn: "c. 1046 BCE – 220 CE",
+  axisStart: "1046 BCE",
+  startYear: -1046, endYear: 220, c: "--e1",
+  bgZh: "从西周礼乐制度、春秋战国百家争鸣到秦汉大一统帝国，中国文学的源头与政治仪典、史官记录、哲学思辨密不可分。这一时期确立了两大核心传统：以《诗经》和《楚辞》为代表的抒情言志传统，以及以《左传》《史记》为代表的史传叙事传统；汉代则通过宫廷大赋与乐府民歌，展现了帝国威仪与民间声音的并置。",
+  bgEn: "From Western Zhou ritual culture and Warring States philosophical debates to the unified Qin–Han empire, early Chinese writing was inseparable from state ceremony, historiography, and moral persuasion. This era established the twin foundations of Chinese letters—lyric expression (Classic of Poetry, Songs of the South) and historical narrative (Zuo Tradition, Shiji)—while Han court rhapsodies and Music Bureau ballads balanced imperial majesty with popular voice.",
+  mediaZh: "书写载体以青铜铭文、竹简与缣帛为主，文本篇幅受物质形态制约，常以口头诵读与师徒传授并行。西汉刘向、刘歆父子校书天禄阁，将散落的竹简整理定型为“书”，奠定了后世目录学与经典化的物质基础。",
+  mediaEn: "Inscribed on bronze vessels, bamboo slips, and silk scrolls, early texts circulated alongside oral recitation and master–disciple transmission. In the Western Han, imperial bibliographers Liu Xiang and Liu Xin collated scattered bamboo bundles into stable 'books,' establishing the material foundation of the Chinese canon.",
+  events: [
+    ["约前 1046", "c. 1046 BCE", "周克商，确立礼乐文明框架", "Zhou conquest of Shang; foundation of ritual-musical order"],
+    ["前 551–479", "551–479 BCE", "孔子生平，删定六经与儒家兴起", "Life of Confucius; emergence of Ruist textual scholarship"],
+    ["前 475–221", "475–221 BCE", "战国诸子百家争鸣，楚辞兴盛", "Warring States Hundred Schools; flowering of Chu lyrics"],
+    ["前 221", "221 BCE", "秦统一六国，书同文", "Qin unification; standardization of the Chinese script"],
+    ["前 136", "136 BCE", "汉武帝设五经博士，儒学独尊", "Emperor Wu establishes Erudites of the Five Classics"],
+    ["约前 91", "c. 91 BCE", "司马迁完成《史记》", "Sima Qian completes the Records of the Grand Historian"],
+    ["公元 105", "105 CE", "蔡伦改进造纸术（考古见更早西汉纸）", "Cai Lun improves papermaking (earlier Han paper attested)"]
+  ],
+  moves: ["classics", "chuci"],
+  parallelsZh: "同期西方为古希腊史诗（荷马）、悲剧与哲学（柏拉图、亚里士多德）至罗马帝国黄金时代（维吉尔、奥维德、塔西佗）。与希腊以长篇英雄史诗开篇不同，中国古典传统以短篇抒情诗集《诗经》与编年史传奠基。",
+  parallelsEn: "Contemporaneous with Homeric epic, Athenian tragedy and philosophy (Plato, Aristotle), and Roman Augustan literature (Virgil, Ovid, Tacitus). Whereas the Mediterranean tradition opened with long martial epics, China's canon began with short lyric anthologies and historical prose.",
+  authors: [
+    {zh:"《诗经》",en:"The Classic of Poetry (Shijing)",lifeZh:"约前 11–前 6 世纪",lifeEn:"c. 11th–6th c. BCE",tags:["classics"],
+     noteZh:"中国最早的诗歌总集，收录风、雅、颂三百零五篇，经汉代儒家阐释成为礼乐教化与“比兴”诗学的源头。",
+     noteEn:"China's earliest anthology of 305 songs (Airs, Odes, Hymns), canonized by Han commentators as the fountainhead of ritual poetics and affective-image (bixing) reading.",
+     works:[{y:-700,yZh:"约前 11–前 6 世纪",yEn:"c. 11th–6th c. BCE",en:"Shijing (Classic of Poetry)",zh:"诗经"}]},
+    {zh:"《左传》",en:"Zuo Tradition (Zuozhuan)",lifeZh:"约前 4 世纪成书",lifeEn:"compiled c. 4th c. BCE",tags:["classics"],
+     noteZh:"先秦叙事散文的巅峰，以春秋列国霸业与外交辞令展现精妙的叙事裁剪与道德评判。",
+     noteEn:"Pinnacle of pre-Qin historical narrative, chronicling Spring and Autumn interstate diplomacy, warfare, and moral causation with spare dramatic precision.",
+     works:[{y:-380,yZh:"约前 4 世纪",yEn:"c. 4th c. BCE",en:"Zuozhuan (Zuo Tradition)",zh:"左传"}]},
+    {zh:"庄子",en:"Zhuangzi",lifeZh:"约前 369–前 286",lifeEn:"c. 369–286 BCE",tags:["classics"],
+     noteZh:"道家哲学的浪漫主义高峰，以汪洋恣肆的寓言（鲲鹏、蝶梦）打破世俗是非，深刻滋养了后世魏晋与唐宋文学的想象力。",
+     noteEn:"Daoist master of paradoxical fables (the giant Peng bird, the butterfly dream) whose playful, unbounded prose shaped two millennia of Chinese literary imagination.",
+     works:[{y:-300,yZh:"约前 3 世纪",yEn:"c. 3rd c. BCE",en:"Zhuangzi",zh:"庄子"}]},
+    {zh:"屈原与《楚辞》",en:"Qu Yuan & Songs of the South",lifeZh:"约前 340–前 278",lifeEn:"c. 340–278 BCE",tags:["chuci"],
+     noteZh:"中国文学史上第一位具名大诗人，以香草美人与神游意象抒发流放忠怨，开创了极具个人色彩的骚体传统。",
+     noteEn:"First named major poet in Chinese history; fused southern shamanic flight and fragrant-herb allegory into the archetype of the exiled loyalist.",
+     works:[{y:-290,yZh:"约前 300",yEn:"c. 300 BCE",en:"Li Sao (Encountering Sorrow)",zh:"离骚"},{y:-280,yZh:"约前 3 世纪",yEn:"c. 3rd c. BCE",en:"Jiu Ge (Nine Songs)",zh:"九歌"}]},
+    {zh:"司马相如",en:"Sima Xiangru",lifeZh:"约前 179–前 117",lifeEn:"c. 179–117 BCE",tags:["chuci"],
+     noteZh:"汉大赋的集大成者，以繁复瑰丽的辞藻与空间铺陈描绘汉武帝时期的帝国版图与皇家猎苑。",
+     noteEn:"Supreme master of the Han epideictic rhapsody (fu), deploying encyclopedic diction to stage the cosmic grandeur of Emperor Wu's imperial hunting parks.",
+     works:[{y:-135,yZh:"约前 135",yEn:"c. 135 BCE",en:"Shanglin Fu (Rhapsody on the Imperial Park)",zh:"上林赋"}]},
+    {zh:"司马迁",en:"Sima Qian",lifeZh:"约前 145–前 86",lifeEn:"c. 145–86 BCE",tags:["classics"],
+     noteZh:"开创纪传体通史，《史记》以“发愤著书”的精神为帝王、游侠、刺客与商贾立传，被鲁迅誉为“史家之绝唱，无韵之离骚”。",
+     noteEn:"Creator of China's biographical-annalistic historiography; his Shiji portrayed emperors, assassins, and merchants with tragic empathy—'the historian's swan song, a rhymeless Li Sao.'",
+     works:[{y:-91,yZh:"约前 91",yEn:"c. 91 BCE",en:"Shiji (Records of the Grand Historian)",zh:"史记"}]},
+    {zh:"汉乐府与《古诗十九首》",en:"Han Yuefu & Nineteen Old Poems",lifeZh:"前 2–公元 2 世纪",lifeEn:"2nd c. BCE–2nd c. CE",tags:["classics"],
+     noteZh:"乐府民歌直面战争与底层苦难，而东汉末年的《古诗十九首》则以五言抒情写游子思妇与人生无常，开启魏晋五言诗时代。",
+     noteEn:"Music Bureau ballads voiced vernacular hardship, while the late-Han Nineteen Old Poems perfected the five-syllable lyric of parting and mortality.",
+     works:[{y:50,yZh:"两汉",yEn:"Han Dynasty",en:"Yuefu Ballads (Mo Shang Sang / Kongque Dongnan Fei)",zh:"汉乐府（陌上桑、孔雀东南飞等）"},{y:180,yZh:"东汉末",yEn:"Late Eastern Han",en:"Nineteen Old Poems (Gushi shijiu shou)",zh:"古诗十九首"}]},
+    {zh:"班固",en:"Ban Gu",lifeZh:"32–92",lifeEn:"32–92 CE",tags:["classics","chuci"],
+     noteZh:"撰成第一部断代史《汉书》，并以《两都赋》确立京都大赋典范，其《汉书·艺文志》奠定了中国古典书目分类体系。",
+     noteEn:"Author of the first dynastic history (Book of Han) and the model capital rhapsody; his bibliographic monograph established China's classical taxonomy of knowledge.",
+     works:[{y:82,yZh:"约公元 82",yEn:"c. 82 CE",en:"Hanshu (Book of Han)",zh:"汉书"},{y:65,yZh:"约公元 65",yEn:"c. 65 CE",en:"Liangdu Fu (Rhapsody on the Two Capitals)",zh:"两都赋"}]}
+  ]
+},
+{
+  id: "manuscript", roman: "II", nZh: "第二期 · PERIOD II", nEn: "Period II",
+  zh: "魏晋至盛唐：手抄本文化与个体作者的诞生",
+  en: "Early Medieval to High Tang: Manuscript Culture & Individual Authorship",
+  shortZh: "魏晋至盛唐", shortEn: "Early Medieval–High Tang",
+  spanZh: "220 – 755", spanEn: "220 – 755 CE",
+  axisStart: "220 CE",
+  startYear: 220, endYear: 755, c: "--e2",
+  bgZh: "东汉帝国瓦解后，中国经历了长达三百余年的分裂、玄学兴起与佛教东渐，直至隋唐重建大一统。宇文所安将这一长达五百年的阶段视为统一的“手抄本文化”时代：文学从经学附庸走向自觉，个体抒情诗人与山水田园美学诞生，最终在开元、天宝年间汇聚为盛唐诗歌的灿烂高峰。",
+  bgEn: "Following the Han collapse, three centuries of political division, Xuanxue metaphysics, and Buddhist arrival preceded Sui–Tang reunification. Stephen Owen frames this five-century span as the great era of manuscript culture: literature declared autonomy from classical exegesis, individual authorship and landscape aesthetics emerged, culminating in the radiant synthesis of High Tang poetry.",
+  mediaZh: "纸张取代简帛成为主流书写材料，但印刷术尚未普及，诗歌与文章全赖手抄、题壁与乐工传唱流传。南朝贵族宫廷编纂《文选》《玉台新咏》等总集，确立了文学经典；同时佛经翻译带来了四声声律学说，直接催生了唐代近体格律诗。",
+  mediaEn: "Paper replaced bamboo and silk, yet without printing, poems circulated through hand-copied scrolls, temple walls, and courtesan singers. Southern court anthologies (Wenxuan, New Songs from a Jade Terrace) codified literary taste, while Buddhist translation inspired tonal prosody (four tones), enabling Tang regulated verse.",
+  events: [
+    ["220", "220", "曹丕称帝，著《典论·论文》宣告文学自觉", "Cao Pi founds Wei; his Discourse on Literature asserts literary autonomy"],
+    ["317", "317", "永嘉南渡，东晋偏安江南，玄言与山水诗兴起", "Eastern Jin established in the South; Xuanxue and landscape verse rise"],
+    ["401", "401", "鸠摩罗什抵长安，大规模佛经翻译展开", "Kumarajiva arrives in Chang'an, transforming Buddhist translation"],
+    ["约 501", "c. 501", "刘勰撰成《文心雕龙》", "Liu Xie completes The Literary Mind and the Carving of Dragons"],
+    ["约 526", "c. 526", "萧统编纂《文选》，成为唐宋文人必读经典", "Xiao Tong compiles the Wenxuan anthology"],
+    ["589", "589", "隋灭陈，结束南北分裂；科举制萌芽", "Sui reunifies China; early civil examinations emerge"],
+    ["713–755", "713–755", "唐玄宗开元、天宝盛世，盛唐诗歌巅峰", "Kaiyuan and Tianbao eras; zenith of High Tang poetry"]
+  ],
+  moves: ["manuscript", "buddhism", "hightang"],
+  parallelsZh: "同期欧洲历经罗马帝国衰亡、基督教神学兴起（奥古斯丁《忏悔录》）与中世纪早期拉丁修道院手抄本时代，以及古英语史诗《贝奥武夫》的口头流传。中欧两地此时均处于贵族与宗教中心主导的手抄本文化期。",
+  parallelsEn: "Paralleled late Roman antiquity, Augustine's Confessions, early medieval monastic manuscript culture in Latin Europe, and oral transmission of Beowulf—both civilizations inhabiting aristocratic and monastic manuscript worlds.",
+  authors: [
+    {zh:"曹植",en:"Cao Zhi",lifeZh:"192–232",lifeEn:"192–232",tags:["manuscript"],
+     noteZh:"建安风骨的代表诗人，将五言诗从民间乐府提升为文人抒发壮志与身世悲慨的精致艺术。",
+     noteEn:"Foremost Jian'an poet who transformed the five-syllable line from anonymous ballad into an intensely personal vehicle of ambition and political grief.",
+     works:[{y:222,yZh:"222",yEn:"222",en:"Luoshen Fu (Rhapsody on the Luo River Goddess)",zh:"洛神赋"},{y:215,yZh:"约 215",yEn:"c. 215",en:"White Horse (Baima pian)",zh:"白马篇"}]},
+    {zh:"阮籍与嵇康",en:"Ruan Ji & Xi Kang",lifeZh:"210–263",lifeEn:"210–263",tags:["manuscript"],
+     noteZh:"“竹林七贤”核心人物，在魏晋禅代的政治恐怖中以《咏怀诗》与《与山巨源绝交书》确立名士风度与内在焦虑的书写。",
+     noteEn:"Leading 'Seven Sages of the Bamboo Grove' who confronted Wei–Jin political terror with cryptic lyric melancholy and defiant philosophical independence.",
+     works:[{y:250,yZh:"约 250",yEn:"c. 250",en:"Poems Singing of My Cares (Yonghuai shi)",zh:"咏怀诗八十二首"},{y:261,yZh:"261",yEn:"261",en:"Letter Breaking Off Relations with Shan Tao",zh:"与山巨源绝交书"}]},
+    {zh:"陶渊明",en:"Tao Yuanming",lifeZh:"365–427",lifeEn:"365–427",tags:["hightang","manuscript"],
+     noteZh:"辞官归隐的田园诗鼻祖，以平淡自然之语建构“桃花源”与饮酒自适的精神乌托邦，至宋代经苏轼推崇而成为士大夫最高人格典范。",
+     noteEn:"Founder of fields-and-gardens poetry whose plain-spoken lyrics and 'Peach Blossom Spring' created an enduring utopia of reclusion, later canonized by Su Shi.",
+     works:[{y:405,yZh:"405",yEn:"405",en:"Return Home (Guiqulai xi ci)",zh:"归去来兮辞"},{y:417,yZh:"约 417",yEn:"c. 417",en:"Drinking Wine (Yinjiu)",zh:"饮酒二十首"},{y:421,yZh:"421",yEn:"421",en:"Peach Blossom Spring (Taohuayuan ji)",zh:"桃花源记"}]},
+    {zh:"谢灵运",en:"Xie Lingyun",lifeZh:"385–433",lifeEn:"385–433",tags:["hightang","manuscript"],
+     noteZh:"东晋豪门之后，开创以精工对仗刻画江南自然景物的“山水诗”派，使自然景观成为独立的审美对象。",
+     noteEn:"Aristocratic pioneer of Chinese landscape poetry (shanshui shi), rendering southern mountains and rivers in intricate parallel couplets as autonomous aesthetic objects.",
+     works:[{y:423,yZh:"423",yEn:"423",en:"Climbing the Lakeside Tower (Deng chishang lou)",zh:"登池上楼"}]},
+    {zh:"刘勰",en:"Liu Xie",lifeZh:"约 465–520",lifeEn:"c. 465–520",tags:["manuscript","buddhism"],
+     noteZh:"撰成中国古代最宏大严密的文学理论巨著《文心雕龙》，系统论述文体源流、创作构思与批评标准。",
+     noteEn:"Author of China's most comprehensive treatise of literary theory and aesthetics, systematically analyzing genres, creative imagination, and critical standards.",
+     works:[{y:501,yZh:"约 501",yEn:"c. 501",en:"Wenxin Diaolong (The Literary Mind and the Carving of Dragons)",zh:"文心雕龙"}]},
+    {zh:"萧统与《文选》",en:"Xiao Tong & the Wenxuan",lifeZh:"501–531",lifeEn:"501–531",tags:["manuscript"],
+     noteZh:"南朝梁昭明太子主持编纂的《文选》，确立“事出于沉思，义归乎翰藻”的纯文学标准，深刻左右了唐代科举与文人阅读史。",
+     noteEn:"Prince Zhaoming's landmark anthology defining pure literature through 'deep contemplation and ornate diction,' shaping Tang–Song reading habits for centuries.",
+     works:[{y:526,yZh:"约 526",yEn:"c. 526",en:"Wenxuan (Selections of Refined Literature)",zh:"昭明文选"}]},
+    {zh:"佛经翻译与志怪（干宝等）",en:"Buddhist Translation & Anomaly Tales (Gan Bao)",lifeZh:"4–5 世纪",lifeEn:"4th–5th c.",tags:["buddhism"],
+     noteZh:"鸠摩罗什译介《维摩诘经》《法华经》丰富了汉语叙事与哲理词汇；干宝《搜神记》等志怪则以简劲文言记录鬼神灵异，孕育后世小说。",
+     noteEn:"Kumarajiva's translations of the Vimalakirti and Lotus Sutras enriched Chinese narrative prose, while Gan Bao's In Search of the Supernatural pioneered anomaly tales.",
+     works:[{y:340,yZh:"约 340",yEn:"c. 340",en:"Soushen ji (In Search of the Supernatural)",zh:"搜神记"},{y:406,yZh:"406",yEn:"406",en:"Lotus Sutra (Kumarajiva translation)",zh:"妙法莲华经（鸠摩罗什译）"}]},
+    {zh:"王维",en:"Wang Wei",lifeZh:"约 701–761",lifeEn:"c. 701–761",tags:["hightang","buddhism"],
+     noteZh:"“诗佛”，将禅宗空观、水墨画意与五言绝句融为一体，苏轼评其“味摩诘之诗，诗中有画；观摩诘之画，画中有诗”。",
+     noteEn:"The 'Poet-Buddha' who fused Chan Buddhist emptiness, ink-wash painting, and five-syllable quatrains into luminous stillness—'painting within poetry.'",
+     works:[{y:745,yZh:"约 745",yEn:"c. 745",en:"Wang River Collection (Wangchuan ji)",zh:"辋川集"}]},
+    {zh:"李白",en:"Li Bai",lifeZh:"701–762",lifeEn:"701–762",tags:["hightang"],
+     noteZh:"“诗仙”，以道教游仙、侠客气概与奔放乐府古风展现盛唐无拘无束的自我意识与想象力巅峰。",
+     noteEn:"The 'Poet-Immortal' whose Daoist flights, knight-errant bravado, and exuberant ancient-style ballads embody the unrestrained ego and grandeur of the High Tang.",
+     works:[{y:742,yZh:"约 742",yEn:"c. 742",en:"Hard Is the Road to Shu (Shudao nan)",zh:"蜀道难"},{y:752,yZh:"约 752",yEn:"c. 752",en:"Bring in the Wine (Qiang jinjiu)",zh:"将进酒"}]},
+    {zh:"杜甫（早中期）",en:"Du Fu (Early & Mid Career)",lifeZh:"712–770",lifeEn:"712–770",tags:["hightang"],
+     noteZh:"“诗圣”，在开元天宝的繁华背后敏锐洞察社会危机，《自京赴奉先县咏怀五百字》以“朱门酒肉臭”预告了盛唐的崩塌。",
+     noteEn:"The 'Poet-Sage' who perceived structural crisis beneath High Tang splendor, prophetically recording imperial fracture on the eve of the 755 rebellion.",
+     works:[{y:755,yZh:"755",yEn:"755",en:"Five Hundred Words from the Capital to Fengxian",zh:"自京赴奉先县咏怀五百字"}]}
+  ]
+},
+{
+  id: "tang-song", roman: "III", nZh: "第三期 · PERIOD III", nEn: "Period III",
+  zh: "中唐至北宋：唐宋变革、古文运动与印刷初兴",
+  en: "The Tang–Song Transformation: Examination Culture & Early Print",
+  shortZh: "唐宋变革", shortEn: "Tang–Song",
+  spanZh: "755 – 1127", spanEn: "755 – 1127",
+  axisStart: "755",
+  startYear: 755, endYear: 1127, c: "--e3",
+  bgZh: "参照内藤湖南“唐宋变革论”与宇文所安《剑桥中国文学史》的划期，755 年安史之乱（而非 907/960 年的朝代更替）才是中国文化史的真正分水岭。盛唐贵族帝国瓦解后，科举选官催生了全新的士大夫阶层：韩愈与欧阳修推动古文运动，白居易与苏轼将日常生活与哲思引入诗歌，词（ci）与传奇小说全面兴盛。",
+  bgEn: "Following Naito Konan's 'Tang–Song Transition' and Stephen Owen's Cambridge periodization, the 755 An Lushan Rebellion—rather than dynastic shifts in 907 or 960—marks the true cultural watershed. As aristocratic clans declined, examination-recruited scholar-officials rose: guwen prose reformed moral discourse, poetry turned toward everyday reflection, and Song ci lyrics flourished.",
+  mediaZh: "雕版印刷术在中晚唐萌芽（现存最早标年印本为 868 年《金刚经》），至北宋实现大规模官刻与坊刻。印刷术使文集得以完整保存与广泛流通，改变了文人“依赖记忆与手抄”的阅读习惯，也使科举程文与诗话批评成为公共文化。",
+  mediaEn: "Woodblock printing emerged in the late Tang (the 868 Diamond Sutra) and expanded across Northern Song state and commercial presses. Print stabilized collected works (bieji), transformed reading from memorization to cross-referencing, and fostered 'remarks on poetry' (shihua) criticism.",
+  events: [
+    ["755–763", "755–763", "安史之乱，盛唐终结，文化重心开始南移", "An Lushan Rebellion; end of High Tang and southward cultural shift"],
+    ["802–824", "802–824", "韩愈、柳宗元倡导古文运动", "Han Yu and Liu Zongyuan champion the Ancient-Style Prose movement"],
+    ["868", "868", "敦煌雕版印本《金刚经》刊印", "Woodblock-printed Diamond Sutra produced at Dunhuang"],
+    ["960", "960", "北宋建立，重文抑武与科举全面制度化", "Northern Song founded; civil examinations fully institutionalized"],
+    ["1057", "1057", "欧阳修主持礼部贡举，苏轼等登第，古文大盛", "Ouyang Xiu presides over the 1057 exams; Su Shi passes"],
+    ["1079", "1079", "乌台诗案，苏轼因诗获罪贬谪黄州", "Crow Terrace Poetry Trial; Su Shi exiled to Huangzhou"],
+    ["1127", "1127", "靖康之变，北宋灭亡，宋室南渡", "Jingkang Incident; fall of the Northern Song"]
+  ],
+  moves: ["guwen", "chuanqi", "songci"],
+  parallelsZh: "同期欧洲为中世纪盛期：法兰西武功歌（《罗兰之歌》）、普罗旺斯游吟诗人（Troubadours）与骑士抒情诗兴起，与北宋婉约词的都市音乐文化遥相呼应；阿拔斯王朝巴格达则处于伊斯兰黄金时代。",
+  parallelsEn: "Paralleled High Medieval Europe—Old French chansons de geste (Song of Roland) and Provençal Troubadour love lyrics resonating with Song musical ci—alongside the Abbasid Golden Age in Baghdad.",
+  authors: [
+    {zh:"杜甫（后期）",en:"Late Du Fu",lifeZh:"756–770 创作",lifeEn:"756–770 works",tags:["guwen"],
+     noteZh:"安史之乱后的流离岁月造就了杜甫最深沉的“诗史”与夔州七律，以精密的格律结构承载家国创伤与日常微物，开启宋诗先声。",
+     noteEn:"Exile after 755 forged Du Fu's 'poetic history' and dense Kuizhou regulated octaves, turning intricate form into a vessel for trauma and everyday detail.",
+     works:[{y:759,yZh:"759",yEn:"759",en:"Three Officials and Three Partings (Sanli sanbie)",zh:"三吏三别"},{y:766,yZh:"766",yEn:"766",en:"Autumn Meditations (Qiuxing bashou)",zh:"秋兴八首"}]},
+    {zh:"韩愈",en:"Han Yu",lifeZh:"768–824",lifeEn:"768–824",tags:["guwen"],
+     noteZh:"唐宋古文运动旗手，反对六朝骈文浮靡，主张“文以明道”与“不平则鸣”，并在诗歌中开创奇险硬朗的“以文为诗”一路。",
+     noteEn:"Leader of the guwen revival who rejected ornate parallel prose in favor of moral clarity ('when unbalanced, things cry out') and pioneered discursive, muscular verse.",
+     works:[{y:802,yZh:"802",yEn:"802",en:"On Teachers (Shishuo)",zh:"师说"},{y:805,yZh:"805",yEn:"805",en:"Origin of the Way (Yuandao)",zh:"原道"}]},
+    {zh:"白居易",en:"Bai Juyi",lifeZh:"772–846",lifeEn:"772–846",tags:["guwen"],
+     noteZh:"新乐府运动领袖，自觉将诗作分为讽谕、闲适、感伤、杂律四类；其《长恨歌》与《琵琶行》广传东亚，深刻影响日本《源氏物语》。",
+     noteEn:"Leader of the New Yuefu movement who meticulously edited his own works; 'Song of Everlasting Sorrow' became a pan-East Asian classic shaping The Tale of Genji.",
+     works:[{y:806,yZh:"806",yEn:"806",en:"Song of Everlasting Sorrow (Changhen ge)",zh:"长恨歌"},{y:816,yZh:"816",yEn:"816",en:"Song of the Pipa Player (Pipa xing)",zh:"琵琶行"}]},
+    {zh:"李商隐",en:"Li Shangyin",lifeZh:"约 813–858",lifeEn:"c. 813–858",tags:["chuanqi"],
+     noteZh:"晚唐唯美与象征诗学巅峰，以绵密典故与朦胧意象写《无题》情诗与咏史怀古，在现代主义批评视角下备受推崇。",
+     noteEn:"Late Tang master of dense allusion and enigmatic symbolism whose 'Untitled' lyrics and historical elegies resonate powerfully with modern poetic sensibility.",
+     works:[{y:848,yZh:"约 848",yEn:"c. 848",en:"The Ornamented Zither (Jinse)",zh:"锦瑟"},{y:850,yZh:"约 850",yEn:"c. 850",en:"Untitled Poems (Wuti)",zh:"无题诗"}]},
+    {zh:"唐传奇（元稹、白行简等）",en:"Tang Chuanqi Tales (Yuan Zhen, Bai Xingjian)",lifeZh:"8–9 世纪",lifeEn:"8th–9th c.",tags:["chuanqi"],
+     noteZh:"中晚唐文言短篇小说黄金期，《莺莺传》《李娃传》以曲折情节与细腻心理剖析科举士人的情感与功名矛盾，成为后世戏曲母题库。",
+     noteEn:"Golden age of classical short fiction; 'Story of Yingying' and 'Tale of Li Wa' probed the collision between romantic passion and examination ambition.",
+     works:[{y:804,yZh:"约 804",yEn:"c. 804",en:"Story of Yingying (Yingying zhuan)",zh:"莺莺传"},{y:815,yZh:"约 815",yEn:"c. 815",en:"Tale of Li Wa (Li Wa zhuan)",zh:"李娃传"}]},
+    {zh:"李煜",en:"Li Yu",lifeZh:"937–978",lifeEn:"937–978",tags:["songci"],
+     noteZh:"南唐后主，亡国入宋后将原本局限于歌筵舞席的艳词彻底转化为抒写家国之痛与人生无常的纯抒情艺术。",
+     noteEn:"Last ruler of the Southern Tang whose captivity lyrics transformed banquet ci songs into raw, universal elegies of loss and impermanence.",
+     works:[{y:978,yZh:"978",yEn:"978",en:"To the Tune 'Yu Meiren'",zh:"虞美人·春花秋月何时了"}]},
+    {zh:"欧阳修",en:"Ouyang Xiu",lifeZh:"1007–1072",lifeEn:"1007–1072",tags:["guwen","songci"],
+     noteZh:"北宋文坛领袖，借 1057 年科举确立平易流畅的宋代古文风尚，同时开创“诗话”批评体裁，兼具史家、词人与金石学家身份。",
+     noteEn:"Leader of Northern Song letters who institutionalized lucid guwen prose via the 1057 exams, invented 'remarks on poetry' (shihua), and excelled in ci and history.",
+     works:[{y:1046,yZh:"1046",yEn:"1046",en:"Account of the Old Drunkard's Pavilion (Zuiwengting ji)",zh:"醉翁亭记"},{y:1071,yZh:"1071",yEn:"1071",en:"Liuyi's Remarks on Poetry (Liuyi shihua)",zh:"六一诗话"}]},
+    {zh:"柳永",en:"Liu Yong",lifeZh:"约 987–1053",lifeEn:"c. 987–1053",tags:["songci"],
+     noteZh:"北宋首位专力作词的“职业”词人，大量创作铺叙展衍的慢词，将市民阶层、教坊歌女与羁旅愁思带入词境，“凡有井水饮处，即能歌柳词”。",
+     noteEn:"First specialist writer of long-form ci lyrics (manci), bringing urban commercial life, courtesan culture, and vernacular longing to mass popularity.",
+     works:[{y:1034,yZh:"约 1034",yEn:"c. 1034",en:"To the Tune 'Yulinling'",zh:"雨霖铃·寒蝉凄切"}]},
+    {zh:"苏轼",en:"Su Shi (Su Dongpo)",lifeZh:"1037–1101",lifeEn:"1037–1101",tags:["guwen","songci"],
+     noteZh:"北宋文化通才，在诗、词、散文、书法与绘画上均达顶峰；黄州贬谪期写出《前后赤壁赋》与豪放词，确立“以诗为词”与旷达自适的士人美学。",
+     noteEn:"Polymath giant of poetry, ci, prose, and calligraphy; his Huangzhou exile produced the Red Cliff rhapsodies and elevated ci into a lofty vehicle for philosophy and wit.",
+     works:[{y:1082,yZh:"1082",yEn:"1082",en:"Former Rhapsody on the Red Cliffs (Qian Chibi fu)",zh:"前赤壁赋"},{y:1082,yZh:"1082",yEn:"1082",en:"To the Tune 'Niannujiao: Chibi Huaigu'",zh:"念奴娇·赤壁怀古"}]},
+    {zh:"黄庭坚",en:"Huang Tingjian",lifeZh:"1045–1105",lifeEn:"1045–1105",tags:["guwen"],
+     noteZh:"江西诗派开山祖师，主张“点铁成金”“夺胎换骨”，强调在熟读前人经典（尤其是杜甫）的基础上进行语言炼字与反常规创新，代表宋诗的学问化转向。",
+     noteEn:"Founder of the Jiangxi Poetry School, advocating 'turning iron into gold' through learned allusion and syntactic innovation—epitomizing Song poetry's bookish, print-era turn.",
+     works:[{y:1102,yZh:"1102",yEn:"1102",en:"Climbing the Kuai Pavilion (Deng Kuaige)",zh:"登快阁"}]}
+  ]
+},
+{
+  id: "southern-yuan", roman: "IV", nZh: "第四期 · PERIOD IV", nEn: "Period IV",
+  zh: "南宋至明中叶：理学、城市白话与多民族帝国",
+  en: "Southern Literati, Steppe Empires & Urban Vernacular",
+  shortZh: "南宋至明中叶", shortEn: "Southern Song–Mid Ming",
+  spanZh: "1127 – 1550", spanEn: "1127 – 1550",
+  axisStart: "1127",
+  startYear: 1127, endYear: 1550, c: "--e4",
+  bgZh: "靖康之变后，中国进入南宋、金、元多民族政权并立与融合的复杂格局，直至明初重建汉族王朝。南方士大夫在偏安中发展出朱熹理学与悲壮爱国诗词；而蒙古元代科举中断，反而促成士人与北方城市商业演剧的结合，催生了元杂剧与早期白话章回小说的伟大诞生。",
+  bgEn: "Following the 1127 loss of the North, China navigated multiethnic coexistence under the Southern Song, Jin, and Mongol Yuan before Ming restoration. Southern literati forged Neo-Confucian orthodoxy and poignant loyalist lyrics, while the Yuan suspension of civil exams pushed educated men into urban commercial theaters—birthing Northern zaju drama and the earliest vernacular chapter novels.",
+  mediaZh: "江南与福建建阳书坊林立，宋元“话本”（说书人底本）与元刊杂剧三十种开始进入印刷市场。与此同时，明初科举确立“八股文”与理学程朱注疏标准，促使文人在正统诗文（前后七子复古）之外，将创造力大量倾注于戏曲与白话叙事。",
+  mediaEn: "Commercial bookshops flourished in Jiangnan and Jianyang, printing urban storytelling prompt-books (huaben) and Yuan zaju playscripts. In the early Ming, the institutionalization of the 'eight-legged essay' (baguwen) and Neo-Confucian orthodoxy spurred parallel vitality in archaist poetry and vernacular storytelling.",
+  events: [
+    ["1127", "1127", "南宋定都临安（杭州），南方经济与出版业大盛", "Southern Song capital at Hangzhou; southern print economy booms"],
+    ["1177", "1177", "朱熹完成《四书章句集注》，理学渐成正统", "Zhu Xi completes Four Books commentaries; Neo-Confucian orthodoxy forms"],
+    ["1271–1279", "1271–1279", "元朝建立并统一全国，科举长期中断", "Mongol Yuan established; civil examinations suspended for decades"],
+    ["1315", "1315", "元朝恢复科举，以程朱理学为标准", "Yuan restores examinations based on Zhu Xi's commentaries"],
+    ["1368", "1368", "明朝建立，明初文字狱与八股取士定型", "Ming Dynasty founded; eight-legged examination essay codified"],
+    ["1408", "1408", "《永乐大典》编成", "Yongle Encyclopedia completed"],
+    ["约 1500", "c. 1500", "李梦阳等“前七子”倡导“文必秦汉，诗必盛唐”", "Earlier Seven Masters champion Qin–Han prose and High Tang verse"]
+  ],
+  moves: ["lixue", "songci", "zaju", "novel"],
+  parallelsZh: "同期欧洲为中世纪晚期至文艺复兴盛期：但丁《神曲》（1320）、薄伽丘《十日谈》、乔叟《坎特伯雷故事集》以及古腾堡活字印刷（1450）后的欧洲市民文学，与宋元明话本、元杂剧的市民世俗化潮流高度同频。",
+  parallelsEn: "Paralleled late medieval to High Renaissance Europe: Dante's Divine Comedy (1320), Boccaccio's Decameron, Chaucer's Canterbury Tales, and Gutenberg's press (1450)—mirroring China's urban vernacular turn in huaben and zaju.",
+  authors: [
+    {zh:"李清照",en:"Li Qingzhao",lifeZh:"1084–约 1155",lifeEn:"1084–c. 1155",tags:["songci","women"],
+     noteZh:"中国古代最杰出的女性词人，《词论》提出词“别是一家”；靖康南渡前后词风由明丽清雅转为凄苦沉痛，以白描与叠字臻于极境。",
+     noteEn:"Preeminent woman poet of classical China who defended ci as a distinct musical art; her post-1127 lyrics transformed personal and dynastic ruin into stark, unforgettable beauty.",
+     works:[{y:1135,yZh:"约 1135",yEn:"c. 1135",en:"To the Tune 'Shengshengman'",zh:"声声慢·寻寻觅觅"},{y:1132,yZh:"1132",yEn:"1132",en:"Afterword to Records on Metal and Stone (Jinshilu houxu)",zh:"金石录后序"}]},
+    {zh:"陆游",en:"Lu You",lifeZh:"1125–1210",lifeEn:"1125–1210",tags:["lixue"],
+     noteZh:"现存诗作近万首，是印刷时代多产诗人的典型，一生以收复中原的爱国激情与闲适田园的日常观察构成双重视角。",
+     noteEn:"Prolific Southern Song poet leaving nearly 10,000 poems—a hallmark of the print era—balancing fierce irredentist longing for the North with intimate rural observation.",
+     works:[{y:1192,yZh:"1192",yEn:"1192",en:"Storm on the Fourth Day of the Eleventh Month",zh:"十一月四日风雨大作"},{y:1210,yZh:"1210",yEn:"1210",en:"To My Sons (Shi'er)",zh:"示儿"}]},
+    {zh:"辛弃疾",en:"Xin Qiji",lifeZh:"1140–1207",lifeEn:"1140–1207",tags:["songci","lixue"],
+     noteZh:"生于金占区的抗金将领，南归后壮志难酬，将经史典故、英雄悲慨与农村生活尽数熔铸入词，将豪放词推向艺术巅峰。",
+     noteEn:"Northern-born warrior-poet who crossed to the South; fused historical allusion, military frustration, and rustic wit into the supreme achievement of heroic (haofang) ci.",
+     works:[{y:1205,yZh:"1205",yEn:"1205",en:"To the Tune 'Yongyule: Jingkou Beiguting Huaigu'",zh:"永遇乐·京口北固亭怀古"},{y:1174,yZh:"约 1174",yEn:"c. 1174",en:"To the Tune 'Qingyu'an: Yuanxi'",zh:"青玉案·元夕"}]},
+    {zh:"姜夔",en:"Jiang Kui",lifeZh:"约 1155–1221",lifeEn:"c. 1155–1221",tags:["songci"],
+     noteZh:"布衣江湖词人与音乐家，自度曲谱流传至今，以“清空”“骚雅”的冷隽美学代表南宋后期雅词的精致化转向。",
+     noteEn:"Unemployed literatus and composer whose self-notated melodies survive; championed 'clarity and emptiness' (qingkong), defining late Southern Song refined ci.",
+     works:[{y:1176,yZh:"1176",yEn:"1176",en:"To the Tune 'Yangzhouman'",zh:"扬州慢·淮左名都"}]},
+    {zh:"关汉卿",en:"Guan Hanqing",lifeZh:"约 1230–1300",lifeEn:"c. 1230–1300",tags:["zaju"],
+     noteZh:"元杂剧奠基人，活跃于大都（北京）书会与戏园，以泼辣生动的北方口语塑造窦娥、赵盼儿等刚烈女性，代表中国古典悲剧与喜剧的双重高度。",
+     noteEn:"Founder of Yuan zaju drama in Dadu (Beijing), crafting vibrant vernacular arias and resilient heroines like Dou E in landmark tragedies and social comedies.",
+     works:[{y:1291,yZh:"约 1291",yEn:"c. 1291",en:"The Injustice to Dou E (Dou E yuan)",zh:"窦娥冤"},{y:1285,yZh:"约 1285",yEn:"c. 1285",en:"Rescued by a Coquette (Jiu fengchen)",zh:"救风尘"}]},
+    {zh:"王实甫",en:"Wang Shifu",lifeZh:"约 1260–1336",lifeEn:"c. 1260–1336",tags:["zaju"],
+     noteZh:"将唐传奇《莺莺传》扩写为五本二十折的宏大爱情剧《西厢记》，曲词华美绝伦，喊出“愿天下有情的都成了眷属”的时代强音。",
+     noteEn:"Expanded the Tang 'Story of Yingying' into a five-part romantic masterpiece of dazzling lyrical arias, famously wishing that 'all lovers under heaven be united.'",
+     works:[{y:1300,yZh:"约 1300",yEn:"c. 1300",en:"Romance of the Western Chamber (Xixiang ji)",zh:"西厢记"}]},
+    {zh:"罗贯中与施耐庵",en:"Luo Guanzhong & Shi Naian",lifeZh:"14 世纪",lifeEn:"14th c.",tags:["novel"],
+     noteZh:"汇集数百年民间讲史与戏曲传说，编撰《三国演义》与《水浒传》，确立了中国长篇白话章回小说的叙事体例与英雄史诗传统。",
+     noteEn:"Synthesized centuries of oral storytelling and plays into Romance of the Three Kingdoms and Water Margin, establishing the structural blueprint of the Chinese chapter novel.",
+     works:[{y:1370,yZh:"约 14 世纪（1522 刊）",yEn:"c. 14th c. (pr. 1522)",en:"Romance of the Three Kingdoms (Sanguo yanyi)",zh:"三国演义"},{y:1380,yZh:"约 14 世纪",yEn:"c. 14th c.",en:"Water Margin (Shuihu zhuan)",zh:"水浒传"}]},
+    {zh:"高启",en:"Gao Qi",lifeZh:"1336–1374",lifeEn:"1336–1374",tags:["lixue"],
+     noteZh:"明初最具才华的诗人，兼融唐宋诸家而自出机杼，年仅三十九岁即因朱元璋政治猜忌被腰斩，象征明初文网严酷的悲剧。",
+     noteEn:"Most gifted poet of the early Ming, blending Tang vitality with personal elegance before his execution at thirty-nine under Ming Taizu's political purges.",
+     works:[{y:1370,yZh:"约 1370",yEn:"c. 1370",en:"Collected Poems of Gao Qingqiu",zh:"高青邱诗集"}]},
+    {zh:"前后七子（李梦阳等）",en:"The Archaist Masters (Li Mengyang et al.)",lifeZh:"1473–1529",lifeEn:"1473–1529",tags:["lixue"],
+     noteZh:"反抗明初僵化的台阁体，倡导“文必秦汉，诗必盛唐”的复古运动，虽流于模拟，却极大推动了印刷时代经典诗文的选编与格调意识。",
+     noteEn:"Reacting against bland court poetry, the Earlier Seven Masters championed Qin–Han prose and High Tang verse, spurring print-era canonization and formal consciousness.",
+     works:[{y:1510,yZh:"约 1510",yEn:"c. 1510",en:"Kongtong Collection (Kongtong ji)",zh:"空同集"}]}
+  ]
+},
+{
+  id: "late-imperial", roman: "V", nZh: "第五期 · PERIOD V", nEn: "Period V",
+  zh: "晚明至盛清：商业出版革命、“情”的发现与白话小说巅峰",
+  en: "Late Ming to High Qing: Commercial Print, the Cult of Qing & Vernacular Masterworks",
+  shortZh: "晚明至盛清", shortEn: "Late Ming–High Qing",
+  spanZh: "1550 – 1795", spanEn: "1550 – 1795",
+  axisStart: "1550",
+  startYear: 1550, endYear: 1795, c: "--e5",
+  bgZh: "这是西方汉学界（宇文所安、孙康宜、浦安迪等）最为瞩目的黄金时代。1550 年前后白银流入与江南商业繁荣引爆了雕版出版革命，受王阳明心学与李贽影响，晚明掀起高扬真情与个性的“情教”思潮；明清易代后的历史创伤与康乾盛世的考据学风，最终孕育了《桃花扇》《聊斋志异》《儒林外史》与《红楼梦》等中国古典叙事与戏曲的最高峰。",
+  bgEn: "A focal point of modern Sinology (Owen, Chang, Plaks): around 1550, silver inflows and Jiangnan commerce sparked a woodblock publishing boom. Inspired by Wang Yangming's philosophy of mind, the late Ming celebrated authentic emotion (the 'cult of qing'), while Ming–Qing dynastic trauma and High Qing erudition culminated in China's supreme novels and dramas—from Peony Pavilion to Dream of the Red Chamber.",
+  mediaZh: "商业出版革命彻底改变了文学面貌：书坊大量刊印白话小说、短篇“三言二拍”、昆曲传奇与女性诗集；以李卓吾、金圣叹、黄周星、脂砚斋为代表的“评点本”（夹批、眉批、回前总评）成为读者阅读小说的标准媒介，构建起作者、评点者与读者之间的互动阅读共同体。",
+  mediaEn: "Commercial woodblock publishing reshaped literary life: bookshops mass-produced vernacular novels, story collections, Kunqu plays, and women's verse. Commentary editions (pingdian) by Li Zhuowu, Jin Shengtan, Huang Zhouxing, and Zhiyanzhai became the primary medium for reading fiction, turning novels into interactive dialogues between critic and reader.",
+  events: [
+    ["约 1550", "c. 1550", "江南商业出版爆发，白话小说与戏曲评点本盛行", "Jiangnan commercial woodblock print boom accelerates"],
+    ["1590", "1590", "李贽《焚书》刊行，提出“童心说”", "Li Zhi's A Book to Burn champions the 'childlike mind'"],
+    ["1598", "1598", "汤显祖完成昆曲传奇《牡丹亭》", "Tang Xianzu completes The Peony Pavilion"],
+    ["1644", "1644", "明亡清兴，明遗民文学与历史反思兴起", "Fall of the Ming and Manchu Qing conquest; loyalist literature rises"],
+    ["1699", "1699", "孔尚任《桃花扇》问世，总结南明兴亡", "Kong Shangren's The Peach Blossom Fan reflects on the Ming collapse"],
+    ["1773–1782", "1773–1782", "乾隆朝编纂《四库全书》，考据学与文字狱并存", "Siku Quanshu imperial library compiled amid censorship and evidential scholarship"],
+    ["1791", "1791", "程伟元、高鹗首次活字排印一百二十回本《红楼梦》", "First printed 120-chapter edition of Dream of the Red Chamber"]
+  ],
+  moves: ["print", "qing", "novel", "women"],
+  parallelsZh: "同期欧洲为莎士比亚、塞万提斯《堂吉诃德》（1605，与《金瓶梅》几乎同时）、莫里哀至启蒙时代小说兴起（笛福、理查森、菲尔丁、歌德《少年维特的烦恼》）。晚明“情”的发现与欧洲近代主体性及小说兴起形成惊人的跨文化共振。",
+  parallelsEn: "Paralleled Shakespeare, Cervantes's Don Quixote (1605, contemporaneous with Jin Ping Mei), Molière, and the rise of the European novel (Defoe, Richardson, Fielding, Goethe)—a striking global resonance in print culture and interiority.",
+  authors: [
+    {zh:"吴承恩与《西游记》评点系统",en:"Journey to the West & Commentary Tradition",lifeZh:"约 1500–1582",lifeEn:"c. 1500–1582",tags:["novel","print"],
+     noteZh:"世德堂百回本《西游记》融神魔冒险、禅道心学与滑稽讽刺于一体；明清李卓吾评本与黄周星《西游证道书》的评点系统深刻塑造了后世对其“修心”寓言的解读。",
+     noteEn:"The 100-chapter comic-allegorical quest of Monkey and Tripitaka; its Ming–Qing commentary editions (Li Zhuowu, Huang Zhouxing) deeply shaped generations of allegorical reading.",
+     works:[{y:1592,yZh:"1592（世德堂刊）",yEn:"1592 (Shidetang ed.)",en:"Journey to the West (Xiyou ji)",zh:"西游记"}]},
+    {zh:"汤显祖",en:"Tang Xianzu",lifeZh:"1550–1616",lifeEn:"1550–1616",tags:["qing"],
+     noteZh:"“临川四梦”作者，《牡丹亭》以杜丽娘因梦生情、死而复生宣告“情不知所起，一往而深，生者可以死，死可以生”，成为晚明“情教”的最高宣言。",
+     noteEn:"Master of the Four Dreams of Linchuan; The Peony Pavilion famously proclaimed that passion (qing) can transcend life and death—the supreme manifesto of late Ming sensibility.",
+     works:[{y:1598,yZh:"1598",yEn:"1598",en:"The Peony Pavilion (Mudan ting)",zh:"牡丹亭"}]},
+    {zh:"兰陵笑笑生 / 《金瓶梅》",en:"The Plum in the Golden Vase (Jin Ping Mei)",lifeZh:"约 1610 流传",lifeEn:"circ. c. 1610",tags:["novel","print"],
+     noteZh:"中国第一部由文人独立创作的长篇世情小说，以冷峻写实与反讽笔法剖析晚明商业社会中的金钱、情欲与家族腐朽，直接开启《红楼梦》先河。",
+     noteEn:"China's first individually authored novel of domestic realism, anatomizing late Ming commerce, desire, and moral decay with biting irony—the direct precursor to Dream of the Red Chamber.",
+     works:[{y:1617,yZh:"1617 刊",yEn:"printed 1617",en:"The Plum in the Golden Vase (Jin Ping Mei)",zh:"金瓶梅"}]},
+    {zh:"袁宏道",en:"Yuan Hongdao",lifeZh:"1568–1610",lifeEn:"1568–1610",tags:["qing"],
+     noteZh:"公安派领袖，提出“独抒性灵，不拘格套”，以清新活泼的晚明小品文写山水游记、插花品茗与市井日常，彻底打破复古派垄断。",
+     noteEn:"Leader of the Gong'an School who advocated 'expressing native sensibility without rigid rules,' perfecting the intimate late Ming informal essay (xiaopin).",
+     works:[{y:1597,yZh:"约 1597",yEn:"c. 1597",en:"Collected Essays of Yuan Zhonglang",zh:"袁中郎全集"}]},
+    {zh:"冯梦龙",en:"Feng Menglong",lifeZh:"1574–1646",lifeEn:"1574–1646",tags:["qing","print","novel"],
+     noteZh:"晚明商业出版家、戏曲家与白话短篇小说集大成者，编撰“三言”与《情史》，将民间山歌与市民伦理提升至文人审美视野。",
+     noteEn:"Prolific late Ming editor and publisher whose 'Three Words' (Sanyan) vernacular story collections and Anatomy of Love elevated urban folklore into high literary art.",
+     works:[{y:1620,yZh:"1620–1627",yEn:"1620–1627",en:"Stories Old and New / Three Words (Sanyan)",zh:"三言（喻世明言、警世通言、醒世恒言）"}]},
+    {zh:"金圣叹",en:"Jin Shengtan",lifeZh:"1608–1661",lifeEn:"1608–1661",tags:["print"],
+     noteZh:"明末清初最具颠覆性的文学批评家，将《水浒传》《西厢记》与《庄子》《离骚》《史记》《杜诗》并列为“六才子书”，开创了精细入微的小说叙事学评点。",
+     noteEn:"Revolutionary critic who ranked Water Margin and Western Chamber alongside Zhuangzi, Shiji, and Du Fu as the 'Six Works of Genius,' pioneering close narratological commentary.",
+     works:[{y:1641,yZh:"1641",yEn:"1641",en:"Commentary Edition of Water Margin",zh:"第五才子书施耐庵水浒传评点"}]},
+    {zh:"洪昇与孔尚任",en:"Hong Sheng & Kong Shangren",lifeZh:"1645–1718",lifeEn:"1645–1718",tags:["qing"],
+     noteZh:"清初昆曲双璧，“南洪北孔”分别以《长生殿》写安史之乱中的帝妃之情，以《桃花扇》“借离合之情，写兴亡之感”，为明清鼎革谱下绝响。",
+     noteEn:"Twin masters of early Qing Kunqu drama: Hong Sheng's Palace of Eternal Life and Kong Shangren's Peach Blossom Fan wove romantic longing into elegies of dynastic collapse.",
+     works:[{y:1688,yZh:"1688",yEn:"1688",en:"The Palace of Eternal Life (Changsheng dian)",zh:"长生殿"},{y:1699,yZh:"1699",yEn:"1699",en:"The Peach Blossom Fan (Taohua shan)",zh:"桃花扇"}]},
+    {zh:"蒲松龄",en:"Pu Songling",lifeZh:"1640–1715",lifeEn:"1640–1715",tags:["qing","novel"],
+     noteZh:"屡试不第的山东塾师，以精雅文言写狐鬼花妖与科场世态，《聊斋志异》将六朝志怪与唐传奇传统推向最后的高峰。",
+     noteEn:"Lifelong examination candidate who transformed fox spirits, ghosts, and scholar-official satire into Strange Tales from a Chinese Studio, crowning the classical tale tradition.",
+     works:[{y:1766,yZh:"1766 刊",yEn:"printed 1766",en:"Strange Tales from a Chinese Studio (Liaozhai zhiyi)",zh:"聊斋志异"}]},
+    {zh:"吴敬梓",en:"Wu Jingzi",lifeZh:"1701–1754",lifeEn:"1701–1754",tags:["novel"],
+     noteZh:"以冷静克制的白描与讽刺笔法解剖八股科举制度对士人灵魂的异化，《儒林外史》成为中国古典讽刺小说的巅峰。",
+     noteEn:"With restrained, devastating irony, he anatomized how the civil examination system deformed literati morality in The Scholars, China's supreme satiric novel.",
+     works:[{y:1750,yZh:"约 1750 成书",yEn:"c. 1750",en:"The Scholars (Rulin waishi)",zh:"儒林外史"}]},
+    {zh:"曹雪芹",en:"Cao Xueqin",lifeZh:"约 1715–1763",lifeEn:"c. 1715–1763",tags:["novel","qing","print"],
+     noteZh:"出身江南织造世家，《红楼梦》以抄本及脂砚斋评点本流传，通过贾宝玉与大观园女儿们的悲剧，集中国古典诗词、哲学与白话写实艺术之大成。",
+     noteEn:"Scion of an imperial textile-commissioner family whose Dream of the Red Chamber—circulating first in annotated manuscripts—synthesizes Chinese poetics, philosophy, and tragic realism.",
+     works:[{y:1791,yZh:"1791 首次排印",yEn:"first printed 1791",en:"Dream of the Red Chamber (Honglou meng)",zh:"红楼梦（石头记）"}]},
+    {zh:"袁枚与清代闺秀诗人",en:"Yuan Mei & Qing Women Poets",lifeZh:"1716–1798",lifeEn:"1716–1798",tags:["women","qing"],
+     noteZh:"袁枚倡导“性灵说”并广收女弟子刊刻《随园女弟子诗选》；同期江南涌现大批女性诗社与闺秀诗集，构成《剑桥中国文学史》重点书写的女性文学网络。",
+     noteEn:"Yuan Mei championed 'native sensibility' and published his women disciples' verse alongside thriving Jiangnan women's poetry clubs—a centerpiece of Kang-i Sun Chang's literary history.",
+     works:[{y:1790,yZh:"1790",yEn:"1790",en:"Suiyuan Remarks on Poetry (Suiyuan shihua)",zh:"随园诗话"},{y:1796,yZh:"1796",yEn:"1796",en:"Anthology of the Women Disciples of Suiyuan",zh:"随园女弟子诗选"}]}
+  ]
+},
+{
+  id: "modernity", roman: "VI", nZh: "第六期 · PERIOD VI", nEn: "Period VI",
+  zh: "晚清至民国：被压抑的现代性、白话革命与世界文学",
+  en: "Late Qing to Republican Era: Repressed Modernities & Vernacular Revolution",
+  shortZh: "晚清至民国", shortEn: "Late Qing–Republican",
+  spanZh: "1795 – 1949", spanEn: "1795 – 1949",
+  axisStart: "1795",
+  startYear: 1795, endYear: 1949, c: "--e6",
+  bgZh: "参照王德威《被压抑的现代性》与《哈佛新编中国现代文学史》，中国文学的现代转型并非始于 1919 年的骤然断裂，而是从嘉庆、道光年间的危机意识（龚自珍）与晚清通商口岸报刊、翻译文学起步。随后五四白话革命确立了现代汉语书面语，1930–40 年代则呈现出左翼写实、海派现代主义、京派乡土与抗战文学并流竞逐的壮阔图景。",
+  bgEn: "Following David Der-wei Wang's scholarship, Chinese literary modernity began not with a sudden 1919 rupture, but in late Qing crisis consciousness (Gong Zizhen), treaty-port journalism, and mass translation. The May Fourth vernacular revolution then established modern baihua, opening onto the vibrant 1930s–40s pluralism of left-wing realism, Shanghai modernism, lyric regionalism, and wartime writing.",
+  mediaZh: "石印与铅活字印刷技术传入上海租界，现代报刊（《申报》《新青年》《小说月报》）与连载制度彻底改变了写作节奏与读者结构。职业作家、现代出版商、翻译家与文学社团取代了传统科举士人，世界文学通过大规模翻译深度介入中国现代文学的生成。",
+  mediaEn: "Lithography and movable-type presses in Shanghai treaty ports—alongside periodicals like Shenbao, New Youth, and Short Story Monthly—instituted serialization and professional authorship. Translators, modern publishers, and literary societies replaced examination literati, weaving world literature directly into Chinese letters.",
+  events: [
+    ["1840–1842", "1840–1842", "鸦片战争，通商口岸与现代报刊传入", "Opium War; treaty ports and modern printing presses arrive"],
+    ["1872", "1872", "《申报》在上海创刊，现代报刊连载体制成型", "Shenbao founded in Shanghai, launching modern print serialization"],
+    ["1902", "1902", "梁启超发表《论小说与群治之关系》", "Liang Qichao elevates fiction as the engine of national renewal"],
+    ["1905", "1905", "废除科举制度，千年士人制度终结", "Abolition of the civil service examination system"],
+    ["1917–1919", "1917–1919", "文学革命与五四运动，鲁迅发表《狂人日记》", "Literary Revolution & May Fourth; Lu Xun's 'Diary of a Madman' (1918)"],
+    ["1930", "1930", "中国左翼作家联盟在上海成立", "League of Left-Wing Writers founded in Shanghai"],
+    ["1937–1945", "1937–1945", "抗日战争，文学重心西迁与沦陷区书写并存", "Second Sino-Japanese War; wartime migration and occupied-city writing"]
+  ],
+  moves: ["lateqing", "mayfourth", "shanghai", "realism"],
+  parallelsZh: "同期欧美历经 19 世纪现实主义（巴尔扎克、狄更斯、托尔斯泰、易卜生）至 20 世纪现代主义高峰（乔伊斯、艾略特、卡夫卡、福克纳）。西方作家通过林纾、鲁迅、周作人、穆旦等人的译介，成为中国现代文学的直接对话者。",
+  parallelsEn: "Paralleled European 19th-century Realism (Balzac, Dickens, Tolstoy, Ibsen) through High Modernism (Joyce, Eliot, Kafka, Faulkner)—all actively translated and assimilated by Chinese writers from Lin Shu and Lu Xun to Mu Dan.",
+  authors: [
+    {zh:"龚自珍",en:"Gong Zizhen",lifeZh:"1792–1841",lifeEn:"1792–1841",tags:["lateqing"],
+     noteZh:"晚清思想与诗风转折的先声，以奇诡瑰丽的浪漫意象预言帝国衰世的暴雨将至，呼唤“不拘一格降人才”。",
+     noteEn:"Prophetic voice on the eve of the Opium War whose incandescent, eccentric lyrics sensed imperial crisis and summoned a storm of renewal.",
+     works:[{y:1839,yZh:"1839",yEn:"1839",en:"Miscellaneous Poems of the Year Jihai (Jihai zashi)",zh:"己亥杂诗"}]},
+    {zh:"韩邦庆与刘鹗",en:"Han Bangqing & Liu E",lifeZh:"1856–1909",lifeEn:"1856–1909",tags:["lateqing","novel"],
+     noteZh:"韩邦庆以吴语写上海租界青楼日常的《海上花列传》极具现代写实技巧（张爱玲译为国语与英语）；刘鹗《老残游记》则以游记串联晚清政治与精神危机。",
+     noteEn:"Han Bangqing's Wu-dialect The Sing-Song Girls of Shanghai pioneered understated urban realism (later translated by Eileen Chang); Liu E's Travels of Lao Can diagnosed late Qing crisis.",
+     works:[{y:1892,yZh:"1892–1894 连载",yEn:"serialized 1892–94",en:"The Sing-Song Girls of Shanghai (Haishanghua liezhuan)",zh:"海上花列传"},{y:1903,yZh:"1903 连载",yEn:"serialized 1903",en:"The Travels of Lao Can (Laocan youji)",zh:"老残游记"}]},
+    {zh:"梁启超与林纾",en:"Liang Qichao & Lin Shu",lifeZh:"1852–1929",lifeEn:"1852–1929",tags:["lateqing"],
+     noteZh:"梁启超以“新文体”与“小说界革命”将小说推向政治启蒙中心；林纾以古文翻译一百八十余部欧美小说（《茶花女》《黑奴吁天录》），开启近代中西文学大汇流。",
+     noteEn:"Liang Qichao's 'Fiction Revolution' placed novels at the heart of political modernity, while Lin Shu's classical-prose translations of 180+ Western novels sparked a cross-cultural awakening.",
+     works:[{y:1902,yZh:"1902",yEn:"1902",en:"On the Relationship Between Fiction and the Government of the People",zh:"论小说与群治之关系"},{y:1899,yZh:"1899",yEn:"1899",en:"La Dame aux Camélias (Lin Shu translation)",zh:"巴黎茶花女遗事（林译）"}]},
+    {zh:"鲁迅",en:"Lu Xun",lifeZh:"1881–1936",lifeEn:"1881–1936",tags:["mayfourth"],
+     noteZh:"中国现代文学奠基人，《狂人日记》与《阿Q正传》以冷峻反讽解剖“吃人”礼教与国民性创伤，《野草》则展现出深邃的存在主义现代诗性。",
+     noteEn:"Founder of modern Chinese literature: 'Diary of a Madman' and 'The True Story of Ah Q' anatomized cultural cannibalism and national trauma, while Wild Grass achieved dark modernist poetry.",
+     works:[{y:1918,yZh:"1918",yEn:"1918",en:"Diary of a Madman (Kuangren riji)",zh:"狂人日记"},{y:1923,yZh:"1923",yEn:"1923",en:"Call to Arms (Nahan)",zh:"呐喊"},{y:1927,yZh:"1927",yEn:"1927",en:"Wild Grass (Yecao)",zh:"野草"}]},
+    {zh:"周作人与胡适",en:"Zhou Zuoren & Hu Shi",lifeZh:"1885–1967",lifeEn:"1885–1967",tags:["mayfourth"],
+     noteZh:"胡适《文学改良刍议》吹响白话文革命号角并出版首部白话诗集《尝试集》；周作人提出“人的文学”，并融汇晚明小品与欧洲随笔开创现代美文传统。",
+     noteEn:"Hu Shi launched the vernacular revolution with 'A Modest Proposal for Literary Reform'; Zhou Zuoren championed 'Humane Literature' and forged the modern lyric essay.",
+     works:[{y:1917,yZh:"1917",yEn:"1917",en:"A Modest Proposal for Literary Reform",zh:"文学改良刍议"},{y:1918,yZh:"1918",yEn:"1918",en:"Humane Literature (Ren de wenxue)",zh:"人的文学"}]},
+    {zh:"茅盾",en:"Mao Dun",lifeZh:"1896–1981",lifeEn:"1896–1981",tags:["realism"],
+     noteZh:"中国现代社会剖析派写实小说的代表，《子夜》以 1930 年上海金融与实业危机为全景，展现左翼文学宏大的历史视野。",
+     noteEn:"Architect of Chinese social realism whose Midnight (1933) offered a sweeping Marxist panorama of 1930 Shanghai finance, industry, and class conflict.",
+     works:[{y:1933,yZh:"1933",yEn:"1933",en:"Midnight (Ziye)",zh:"子夜"},{y:1932,yZh:"1932",yEn:"1932",en:"Spring Silkworms (Chuncan)",zh:"春蚕"}]},
+    {zh:"老舍",en:"Lao She",lifeZh:"1899–1966",lifeEn:"1899–1966",tags:["shanghai","realism"],
+     noteZh:"满族出身的北京市民文学大师，以地道京味口语与悲悯幽默书写人力车夫祥子与旧北京茶馆的沧桑兴衰。",
+     noteEn:"Manchu-born chronicler of Beijing's urban poor, blending crisp colloquial humor with tragic pathos in Rickshaw Boy and the landmark drama Teahouse.",
+     works:[{y:1936,yZh:"1936–1937 连载",yEn:"1936–1937",en:"Rickshaw Boy (Luotuo Xiangzi)",zh:"骆驼祥子"},{y:1957,yZh:"1957",yEn:"1957",en:"Teahouse (Chaguan)",zh:"茶馆"}]},
+    {zh:"巴金",en:"Ba Jin",lifeZh:"1904–2005",lifeEn:"1904–2005",tags:["realism","mayfourth"],
+     noteZh:"以炽热的青春激情控诉封建大家庭对年轻生命的窒息，《激流三部曲》（《家》）影响了几代中国青年；晚年《随想录》则成为反思文革的良知文献。",
+     noteEn:"Passionate chronicler of generational revolt against the patriarchal clan in Family; decades later, his Random Thoughts stood as a fearless moral reckoning with the Cultural Revolution.",
+     works:[{y:1931,yZh:"1931",yEn:"1931",en:"Family (Jia)",zh:"家"},{y:1947,yZh:"1947",yEn:"1947",en:"Cold Nights (Hanye)",zh:"寒夜"}]},
+    {zh:"沈从文",en:"Shen Congwen",lifeZh:"1902–1988",lifeEn:"1902–1988",tags:["shanghai"],
+     noteZh:"“京派”抒情乡土文学高峰，以湘西边城为精神原乡，在现代都市文明的对照下写下质朴、哀婉而充满生命力的田园牧歌。",
+     noteEn:"Master of lyrical regionalism who turned his native West Hunan into a haunting pastoral counterpoint to urban modernity in Border Town.",
+     works:[{y:1934,yZh:"1934",yEn:"1934",en:"Border Town (Biancheng)",zh:"边城"}]},
+    {zh:"曹禺",en:"Cao Yu",lifeZh:"1910–1996",lifeEn:"1910–1996",tags:["realism"],
+     noteZh:"中国现代话剧成熟的标志，融合易卜生、奥尼尔与希腊悲剧结构，《雷雨》以高度浓缩的戏剧冲突揭示封建与资本主义交织的家庭原罪。",
+     noteEn:"Pioneered mature modern Chinese spoken drama, fusing Ibsen, O'Neill, and Greek tragedy in Thunderstorm's taut anatomy of family secrets and class guilt.",
+     works:[{y:1934,yZh:"1934",yEn:"1934",en:"Thunderstorm (Leiyu)",zh:"雷雨"},{y:1936,yZh:"1936",yEn:"1936",en:"Sunrise (Richu)",zh:"日出"}]},
+    {zh:"钱锺书",en:"Qian Zhongshu",lifeZh:"1910–1998",lifeEn:"1910–1998",tags:["shanghai"],
+     noteZh:"学贯中西的学者型作家，《围城》以犀利机智的比喻讽刺抗战时期留洋知识分子的精神困局与婚姻围城。",
+     noteEn:"Erudite scholar-novelist whose Fortress Besieged lampooned wartime intellectuals and the ironies of marriage with dazzling, aphoristic wit.",
+     works:[{y:1947,yZh:"1947",yEn:"1947",en:"Fortress Besieged (Weicheng)",zh:"围城"}]},
+    {zh:"张爱玲",en:"Eileen Chang (Zhang Ailing)",lifeZh:"1920–1995",lifeEn:"1920–1995",tags:["shanghai","women"],
+     noteZh:"1940 年代沦陷区上海最耀眼的现代主义作家，融《红楼梦》世情底色与电影蒙太奇感官于一体，在宏大战争的缝隙中书写苍凉的都市男女。",
+     noteEn:"Luminous modernist of 1940s occupied Shanghai who fused Dream of the Red Chamber's domestic irony with cinematic sensory detail in desolate tales of love amid war.",
+     works:[{y:1943,yZh:"1943",yEn:"1943",en:"Love in a Fallen City (Qingcheng zhi lian)",zh:"倾城之恋"},{y:1944,yZh:"1944",yEn:"1944",en:"Romances (Chuanqi)",zh:"传奇"}]},
+    {zh:"穆旦",en:"Mu Dan (Zha Liangzheng)",lifeZh:"1918–1977",lifeEn:"1918–1977",tags:["shanghai"],
+     noteZh:"西南联大与“九叶诗派”最具现代性的诗人，吸收奥登、艾略特诗学，在滇缅战场的肉身体验与撕裂的自我中锻造出极具张力的汉语现代诗。",
+     noteEn:"Most incisive modernist poet of the Wartime Southwest Associated University, channeling Auden and Eliot to forge taut, anguished verse from combat and modern selfhood.",
+     works:[{y:1945,yZh:"1945",yEn:"1945",en:"Praise (Zanmei)",zh:"赞美"},{y:1948,yZh:"1948",yEn:"1948",en:"Flag (Qi)",zh:"旗"}]}
+  ]
+},
+{
+  id: "contemporary", roman: "VII", nZh: "第七期 · PERIOD VII", nEn: "Period VII",
+  zh: "当代与华语语系：体制书写、寻根先锋与全球视野",
+  en: "Contemporary & Sinophone Literatures: From Socialist Realism to Global Plurality",
+  shortZh: "当代与华语", shortEn: "Contemporary",
+  spanZh: "1949 – 至今", spanEn: "1949 – Present",
+  axisStart: "1949",
+  startYear: 1949, endYear: 2026, c: "--e7",
+  bgZh: "1949 年后，中国文学呈现出多元并行的格局：大陆先是经历了高度体制化的社会主义现实主义（1949–1976），1978 年改革开放后则迎来朦胧诗、寻根文学、先锋小说与新写实主义的井喷；与此同时，台湾现代主义与乡土文学、香港武侠与都市文学以及海外华语语系（Sinophone）写作共同拓展了汉语文学的全球疆界，莫言获诺贝尔文学奖与刘慈欣《三体》的世界影响标志着当代中国文学深度融入世界文学版图。",
+  bgEn: "Since 1949, Chinese letters have unfolded across plural trajectories: Mainland China moved from institutionalized Socialist Realism (1949–1976) into post-1978 explosions of Misty Poetry, Roots-Seeking, and Avant-Garde fiction, while Taiwanese modernism, Hong Kong wuxia, and global Sinophone writing expanded the boundaries of Chinese literature—culminating in Mo Yan's Nobel Prize and Liu Cixin's global science fiction.",
+  mediaZh: "当代媒介经历了从国家主导的文学期刊体系（《人民文学》《收获》）、1980 年代“文学热”的百万印数，到 1990 年代市场化图书出版，再到 21 世纪网络文学、跨媒体影视改编与全球同步译介的剧烈变迁。",
+  mediaEn: "Literary media shifted from state-sponsored journals (People's Literature, Harvest) and the million-copy 'literature fever' of the 1980s to 1990s commercial publishing, twenty-first-century internet fiction, and rapid global translation.",
+  events: [
+    ["1949", "1949", "中华人民共和国成立，确立社会主义现实主义文学体制", "PRC founded; Socialist Realism institutionalized in Mainland letters"],
+    ["1960", "1960", "白先勇等在台湾创办《现代文学》，推动台湾现代主义", "Bai Xianyong co-founds Modern Literature in Taiwan"],
+    ["1978–1980", "1978–1980", "改革开放与伤痕文学、《今天》朦胧诗兴起", "Reform and Opening; Scar Literature and Today Misty Poetry emerge"],
+    ["1985", "1985", "寻根文学与先锋小说浪潮席卷文坛", "Roots-Seeking and Avant-Garde fiction transform Mainland literature"],
+    ["2000", "2000", "高行健获诺贝尔文学奖", "Gao Xingjian wins the Nobel Prize in Literature"],
+    ["2012", "2012", "莫言获诺贝尔文学奖", "Mo Yan awarded the Nobel Prize in Literature"],
+    ["2015", "2015", "刘慈欣《三体》获雨果奖，中国科幻走向世界", "Liu Cixin's The Three-Body Problem wins the Hugo Award"]
+  ],
+  moves: ["realism", "avantgarde", "sinophone"],
+  parallelsZh: "同期世界文学为战后存在主义、拉美魔幻现实主义（马尔克斯、博尔赫斯深刻影响了 1980 年代中国寻根与先锋作家）、欧美后现代主义以及全球化时代的多元族裔与科幻文学。",
+  parallelsEn: "Engaged intensely with Latin American magical realism (García Márquez and Borges deeply inspired 1980s Chinese avant-gardists), Euro-American postmodernism, and global postcolonial and speculative fiction.",
+  authors: [
+    {zh:"赵树理与浩然",en:"Zhao Shuli & Hao Ran",lifeZh:"1906–2008",lifeEn:"1906–2008",tags:["realism"],
+     noteZh:"代表 1940–70 年代“大众化”农村书写与社会主义现实主义体制下的文学实践，以民间评书语调与阶级叙事塑造新中国乡土图景。",
+     noteEn:"Exemplified 1940s–70s rural 'popularization' and Socialist Realism, deploying folk storytelling cadences to dramatize land reform and collectivization.",
+     works:[{y:1943,yZh:"1943",yEn:"1943",en:"Little Erhei's Marriage (Xiao Erhei jiehun)",zh:"小二黑结婚"},{y:1964,yZh:"1964–1966",yEn:"1964–1966",en:"Bright Sunny Skies (Yanyang tian)",zh:"艳阳天"}]},
+    {zh:"白先勇",en:"Bai Xianyong (Pai Hsien-yung)",lifeZh:"1937–",lifeEn:"1937–",tags:["sinophone"],
+     noteZh:"台湾现代主义文学旗手，《台北人》以精致的时空对照与古典挽歌情调书写 1949 年渡海流亡者的集体乡愁与时代沧桑。",
+     noteEn:"Pillar of Taiwanese modernism whose Taipei People wove modernist montage and classical elegy into unforgettable portraits of post-1949 exiles.",
+     works:[{y:1971,yZh:"1971",yEn:"1971",en:"Taipei People (Taibeiren)",zh:"台北人"},{y:1983,yZh:"1983",yEn:"1983",en:"Crystal Boys (Niezi)",zh:"孽子"}]},
+    {zh:"金庸",en:"Jin Yong (Louis Cha)",lifeZh:"1924–2018",lifeEn:"1924–2018",tags:["sinophone","novel"],
+     noteZh:"香港新派武侠小说宗师，将传统章回体、历史文化记忆与现代人性洞察融为一体，缔造了跨越全球华语世界的最大公约数文化神话。",
+     noteEn:"Hong Kong grandmaster of modern wuxia fiction who fused classical chapter-novel craft with historical imagination into a shared mythos across the global Sinophone world.",
+     works:[{y:1957,yZh:"1957–1959 连载",yEn:"1957–1959",en:"The Legend of the Condor Heroes (Shediao yingxiong zhuan)",zh:"射雕英雄传"},{y:1969,yZh:"1969–1972 连载",yEn:"1969–1972",en:"The Deer and the Cauldron (Luding ji)",zh:"鹿鼎记"}]},
+    {zh:"北岛与顾城",en:"Bei Dao & Gu Cheng",lifeZh:"1949–",lifeEn:"1949–",tags:["avantgarde"],
+     noteZh:"“朦胧诗”代表诗人，以冷峻的质疑（“我不相信！”）与童话般的奇异意象（“黑夜给了我黑色的眼睛”）重启当代汉语诗歌的独立主体性。",
+     noteEn:"Leading Misty Poets who reclaimed autonomous lyric subjectivity in the late 1970s through stark skepticism ('I do not believe!') and haunting visionary imagery.",
+     works:[{y:1978,yZh:"1978",yEn:"1978",en:"The Answer (Huida)",zh:"回答"},{y:1979,yZh:"1979",yEn:"1979",en:"A Generation (Yidairen)",zh:"一代人"}]},
+    {zh:"汪曾祺",en:"Wang Zengqi",lifeZh:"1920–1997",lifeEn:"1920–1997",tags:["avantgarde","shanghai"],
+     noteZh:"沈从文弟子，1980 年代以《受戒》重新接续中国抒情散文化小说与明清笔记传统，以冲淡从容之笔写寻常人情与风物之美。",
+     noteEn:"Disciple of Shen Congwen whose 1980 story 'The Ordination' reconnected contemporary fiction to lyrical regionalism and Ming–Qing informal prose.",
+     works:[{y:1980,yZh:"1980",yEn:"1980",en:"The Ordination (Shoujie)",zh:"受戒"}]},
+    {zh:"阿城与韩少功",en:"Ah Cheng & Han Shaogong",lifeZh:"1949–",lifeEn:"1949–",tags:["avantgarde"],
+     noteZh:"1985 年“寻根文学”核心人物：阿城《棋王》以道家禅意与极简白描重写知青岁月；韩少功《爸爸爸》则以寓言笔法反思古老乡土文化的深层结构。",
+     noteEn:"Key figures of 1985 Roots-Seeking fiction: Ah Cheng brought Daoist poise to sent-down youth memory in The King of Chess, while Han Shaogong probed archaic cultural myths in Pa Pa Pa.",
+     works:[{y:1984,yZh:"1984",yEn:"1984",en:"The King of Chess (Qiwang)",zh:"棋王"},{y:1985,yZh:"1985",yEn:"1985",en:"Pa Pa Pa (Bababa)",zh:"爸爸爸"}]},
+    {zh:"莫言",en:"Mo Yan",lifeZh:"1955–",lifeEn:"1955–",tags:["avantgarde"],
+     noteZh:"以“高密东北乡”为虚构原乡，融合胶东民间说唱、狂欢化感官语言与拉美魔幻现实主义书写百年乡土中国的创伤与野性。2012 年获诺贝尔文学奖。",
+     noteEn:"Built his mythic 'Northeast Gaomi Township' by fusing folk oral traditions, sensory carnivalesque prose, and hallucinatory realism. Nobel Prize in Literature, 2012.",
+     works:[{y:1986,yZh:"1986",yEn:"1986",en:"Red Sorghum (Hong gaoliang jiazu)",zh:"红高粱家族"},{y:2006,yZh:"2006",yEn:"2006",en:"Life and Death Are Wearing Me Out (Shengsi pilao)",zh:"生死疲劳"}]},
+    {zh:"余华",en:"Yu Hua",lifeZh:"1960–",lifeEn:"1960–",tags:["avantgarde"],
+     noteZh:"从 1980 年代冷酷暴烈的先锋实验转向深沉克制的苦难叙事，《活着》以福贵一生的命运成为当代最具国际影响力的中国长篇之一。",
+     noteEn:"Evolved from stark 1980s avant-garde experiments to austere, deeply moving chronicles of survival; To Live stands among the most widely read contemporary Chinese novels worldwide.",
+     works:[{y:1992,yZh:"1992",yEn:"1992",en:"To Live (Huozhe)",zh:"活着"},{y:1995,yZh:"1995",yEn:"1995",en:"Chronicle of a Blood Merchant (Xu Sanguan maixue ji)",zh:"许三观卖血记"}]},
+    {zh:"王小波",en:"Wang Xiaobo",lifeZh:"1952–1997",lifeEn:"1952–1997",tags:["avantgarde"],
+     noteZh:"以黑色幽默、自由主义理性与荒诞反讽解构极左年代的意识形态话语，《黄金时代》与杂文集成为当代青年独立思考的文化符号。",
+     noteEn:"Dismantled Mao-era ideological solemnity with libertarian wit, black humor, and playful irony in The Golden Age and his beloved essays.",
+     works:[{y:1991,yZh:"1991",yEn:"1991",en:"The Golden Age (Huangjin shidai)",zh:"黄金时代"},{y:1997,yZh:"1997",yEn:"1997",en:"The Silent Majority (Chenmo de daduoshu)",zh:"沉默的大多数"}]},
+    {zh:"陈忠实与贾平凹",en:"Chen Zhongshi & Jia Pingwa",lifeZh:"1942–2016",lifeEn:"1942–2016",tags:["realism","avantgarde"],
+     noteZh:"陕军东征代表作家：《白鹿原》以宗族史诗总结关中半世纪历史变迁；贾平凹《废都》与《秦腔》则以笔记笔法记录乡土中国的现代化阵痛。",
+     noteEn:"Pillars of Shaanxi realism: Chen Zhongshi's White Deer Plain chronicled half a century of rural clan history, while Jia Pingwa captured the disorienting transition of modernizing villages.",
+     works:[{y:1993,yZh:"1993",yEn:"1993",en:"White Deer Plain (Bailuyuan)",zh:"白鹿原"},{y:2005,yZh:"2005",yEn:"2005",en:"Qin Opera (Qinqiang)",zh:"秦腔"}]},
+    {zh:"王安忆",en:"Wang Anyi",lifeZh:"1954–",lifeEn:"1954–",tags:["women","sinophone"],
+     noteZh:"当代海派文学领军人物，《长恨歌》以细密绵长的日常织体为上海弄堂与王琦瑶的一生立传，接续了现代都市女性书写的深厚谱系。",
+     noteEn:"Preeminent chronicler of contemporary Shanghai whose The Song of Everlasting Sorrow weaves alleyways, fashion, and quiet endurance into a sweeping biography of the city.",
+     works:[{y:1995,yZh:"1995",yEn:"1995",en:"The Song of Everlasting Sorrow (Changhen ge)",zh:"长恨歌"}]},
+    {zh:"刘慈欣",en:"Liu Cixin",lifeZh:"1963–",lifeEn:"1963–",tags:["sinophone"],
+     noteZh:"中国当代硬科幻代表作家，《三体》三部曲将文革历史记忆、冷战科学想象与宏大的“黑暗森林”宇宙社会学熔于一炉，2015 年获雨果奖，重塑世界对中国当代文学的认知。",
+     noteEn:"Leading Chinese hard science fiction author whose Three-Body trilogy fuses Cultural Revolution history with cosmic sociology ('Dark Forest'), winning the 2015 Hugo Award.",
+     works:[{y:2006,yZh:"2006–2010",yEn:"2006–2010",en:"The Three-Body Problem Trilogy (Santi)",zh:"三体三部曲"}]}
+  ]
+}
+];
+
+/* ==========================================================================
+   Application State & Utility Functions
+   ========================================================================== */
+const BAND_WIDTH = 1000 / ERAS.length;
+
+let appState = {
+  lang: "zh",
+  tag: null,
+  query: "",
+  compact: false
+};
+
+try {
+  const savedLang = localStorage.getItem("cn_lit_lang");
+  if (savedLang === "zh" || savedLang === "en") appState.lang = savedLang;
+  const savedTheme = localStorage.getItem("cn_lit_theme");
+  if (savedTheme === "dark" || savedTheme === "light") {
+    document.documentElement.dataset.theme = savedTheme;
+  }
+} catch (err) {
+  // Ignore storage restrictions in sandboxed environments
+}
+
+const colorOf = era => `var(${era.c})`;
+const eraColorByIndex = idx => colorOf(ERAS[idx - 1]);
+
+const escapeHtml = s => String(s).replace(/[&<>"']/g, ch => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+}[ch]));
+
+function escapeRegExp(str) {
+  if (typeof RegExp.escape === "function") return RegExp.escape(str);
+  return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function highlightText(raw, query) {
+  if (!query) return escapeHtml(raw);
+  const re = new RegExp(`(${escapeRegExp(query)})`, "gi");
+  return raw.split(re).map((part, idx) =>
+    idx % 2 === 1 ? `<mark>${escapeHtml(part)}</mark>` : escapeHtml(part)
+  ).join("");
+}
+
+/* Compute balanced X coordinate within an era's dedicated band */
+function workXPos(eraIdx, yearVal) {
+  const era = ERAS[eraIdx];
+  const ratio = Math.max(0.04, Math.min(0.96, (yearVal - era.startYear) / (era.endYear - era.startYear)));
+  return eraIdx * BAND_WIDTH + ratio * (BAND_WIDTH - 4) + 2;
+}
+
+/* ==========================================================================
+   Theme Toggle
+   ========================================================================== */
+function syncThemeUI() {
+  const root = document.documentElement;
+  const ui = UI_STRINGS[appState.lang];
+  const isDark = root.dataset.theme === "dark" ||
+    (!root.dataset.theme && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  document.getElementById("themeIcon").textContent = isDark ? "☀" : "☾";
+  document.getElementById("themeLabel").textContent = isDark ? ui.themeLight : ui.themeDark;
+  document.getElementById("navThemeBtn").textContent = isDark ? "☀" : "☾";
+}
+
+function toggleTheme() {
+  const root = document.documentElement;
+  const isDark = root.dataset.theme === "dark" ||
+    (!root.dataset.theme && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  const next = isDark ? "light" : "dark";
+  root.dataset.theme = next;
+  try { localStorage.setItem("cn_lit_theme", next); } catch (err) {}
+  syncThemeUI();
+}
+
+document.getElementById("themeBtn").addEventListener("click", toggleTheme);
+document.getElementById("navThemeBtn").addEventListener("click", toggleTheme);
+
+/* ==========================================================================
+   Render Functions (Full Bilingual Support)
+   ========================================================================== */
+let sectionObserver = null;
+
+function renderStaticChrome() {
+  const lang = appState.lang;
+  const ui = UI_STRINGS[lang];
+  document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+  document.title = ui.docTitle;
+
+  document.getElementById("portalLink").textContent = ui.portalLink;
+  document.getElementById("currentVolumeBadge").textContent = ui.currentBadge;
+  document.getElementById("siblingUsLink").textContent = ui.siblingUs;
+
+  document.getElementById("heroTitle").textContent = ui.heroTitle;
+  document.getElementById("heroSub").textContent = ui.heroSub;
+  document.getElementById("heroLede").textContent = ui.heroLede;
+  document.getElementById("stripCap").textContent = ui.stripCap;
+  document.getElementById("stripInfo").textContent = ui.stripDefault;
+
+  document.getElementById("toolsTitle").textContent = ui.toolsTitle;
+  document.getElementById("toolsHint").textContent = ui.toolsHint;
+  document.getElementById("q").placeholder = ui.searchPlaceholder;
+  document.getElementById("clear").textContent = ui.clearBtn;
+
+  document.getElementById("readingTitle").textContent = ui.readingTitle;
+  document.getElementById("colophon").textContent = ui.colophon;
+  document.getElementById("booksGrid").innerHTML = BIBLIOGRAPHY.map(b =>
+    `<div><b>${escapeHtml(b.title)}</b><p>${escapeHtml(lang === "zh" ? b.zh : b.en)}</p></div>`
+  ).join("");
+
+  document.querySelectorAll(".lang-btn").forEach(btn => {
+    btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang));
+  });
+
+  syncCompactUI();
+  syncThemeUI();
+}
+
+function renderTimelineStrip() {
+  const lang = appState.lang;
+  const ui = UI_STRINGS[lang];
+  const svg = document.getElementById("stripSvg");
+  const info = document.getElementById("stripInfo");
+  let markup = "";
+
+  ERAS.forEach((era, eraIdx) => {
+    const bandX = eraIdx * BAND_WIDTH;
+    // Subtle vertical divider between era bands
+    if (eraIdx > 0) {
+      markup += `<line x1="${bandX}" x2="${bandX}" y1="4" y2="76" stroke="var(--rule)" stroke-width="1" stroke-dasharray="2 3" opacity=".6" vector-effect="non-scaling-stroke"/>`;
+    }
+    era.authors.forEach(author => {
+      author.works.forEach(work => {
+        const x = workXPos(eraIdx, work.y);
+        const tip = ui.stripWorkTip(work, author);
+        markup += `<line class="work-line" data-tip="${escapeHtml(tip)}" data-era="${era.id}" x1="${x.toFixed(2)}" x2="${x.toFixed(2)}" y1="6" y2="72" stroke="${colorOf(era)}" stroke-width="1.9" opacity=".8" vector-effect="non-scaling-stroke"><title>${escapeHtml(tip)}</title></line>`;
+      });
+    });
+    const eraTip = ui.stripEraTip(era);
+    markup += `<rect class="seg" tabindex="0" role="link" aria-label="${escapeHtml(eraTip)}" data-id="${era.id}" data-tip="${escapeHtml(eraTip)}" x="${(bandX + 1).toFixed(2)}" y="82" width="${(BAND_WIDTH - 3).toFixed(2)}" height="26" rx="2" fill="${colorOf(era)}"><title>${escapeHtml(eraTip)}</title></rect>`;
+  });
+
+  svg.innerHTML = markup;
+  info.textContent = ui.stripDefault;
+
+  // Render era-boundary watershed dates along axis
+  const axis = document.getElementById("axis");
+  const ticks = ERAS.map((e, i) => ({ label: e.axisStart, pct: (i * BAND_WIDTH) / 10 }));
+  ticks.push({ label: "2026", pct: 100 });
+  axis.innerHTML = ticks.map(t => `<span style="left:${t.pct.toFixed(2)}%">${escapeHtml(t.label)}</span>`).join("");
+
+  document.getElementById("legend").innerHTML = ERAS.map(era => {
+    const label = lang === "zh" ? era.shortZh : era.shortEn;
+    const span = lang === "zh" ? era.spanZh : era.spanEn;
+    return `<a href="#${era.id}" style="--c:${colorOf(era)}"><span class="leg-roman">${era.roman}</span><b>${escapeHtml(label)}</b><small>${escapeHtml(span)}</small></a>`;
+  }).join("");
+
+  document.getElementById("topnav").innerHTML = ERAS.map(era => {
+    const label = lang === "zh" ? era.shortZh : era.shortEn;
+    return `<a href="#${era.id}" data-id="${era.id}" style="--c:${colorOf(era)}"><span class="nav-roman">${era.roman}.</span>${escapeHtml(label)}</a>`;
+  }).join("");
+}
+
+function renderChips() {
+  const lang = appState.lang;
+  document.getElementById("chips").innerHTML = MOVE_ORDER.map(m => {
+    const label = lang === "zh" ? MOVES[m].zh : MOVES[m].en;
+    return `<button type="button" class="chip" aria-pressed="${String(appState.tag === m)}" data-tag="${m}" style="--c:${eraColorByIndex(MOVE_HOME[m])}">${escapeHtml(label)}</button>`;
+  }).join("");
+}
+
+function renderEras() {
+  const lang = appState.lang;
+  const ui = UI_STRINGS[lang];
+  const mainEl = document.getElementById("eras");
+
+  mainEl.innerHTML = ERAS.map(era => {
+    const workCount = era.authors.reduce((sum, a) => sum + a.works.length, 0);
+    const titlePrimary = lang === "zh" ? era.zh : era.en;
+    const titleAlt = lang === "zh" ? era.en : era.zh;
+    const bgText = lang === "zh" ? era.bgZh : era.bgEn;
+    const mediaText = lang === "zh" ? era.mediaZh : era.mediaEn;
+    const parallelsText = lang === "zh" ? era.parallelsZh : era.parallelsEn;
+    const periodLabel = lang === "zh" ? era.nZh : `${era.nEn} · ${era.roman}`;
+    const spanLabel = lang === "zh" ? era.spanZh : era.spanEn;
+
+    return `
+<section class="era" id="${era.id}" style="--c:${colorOf(era)}" aria-labelledby="h-${era.id}">
+  <div class="era-head"><div class="stick">
+    <div class="era-roman">${escapeHtml(periodLabel)}</div>
+    <div class="era-years">${escapeHtml(era.axisStart)}<small>${escapeHtml(spanLabel)}</small></div>
+    <h2 id="h-${era.id}">${escapeHtml(titlePrimary)}</h2>
+    <span class="alt-title">${escapeHtml(titleAlt)}</span>
+    <div class="era-stat">${escapeHtml(ui.eraStat(era.authors.length, workCount))}</div>
+  </div></div>
+  <div class="era-body">
+    <div class="era-block">
+      <h3>${escapeHtml(ui.secContext)}</h3>
+      <p class="era-bg">${escapeHtml(bgText)}</p>
+    </div>
+
+    <div class="media-card">
+      <div class="media-label">✦ ${escapeHtml(ui.secMedia)}</div>
+      <p>${escapeHtml(mediaText)}</p>
+    </div>
+
+    <div class="context-grid">
+      <div>
+        <h3>${escapeHtml(ui.secEvents)}</h3>
+        <ul class="events">${era.events.map(ev => {
+          const yLabel = lang === "zh" ? ev[0] : ev[1];
+          const evText = lang === "zh" ? ev[2] : ev[3];
+          return `<li><span class="y">${escapeHtml(yLabel)}</span><span>${escapeHtml(evText)}</span></li>`;
+        }).join("")}</ul>
+      </div>
+      <div class="parallels">
+        <span class="parallels-label">${escapeHtml(ui.secParallels)}</span>
+        ${escapeHtml(parallelsText)}
+      </div>
+    </div>
+
+    <div class="era-block">
+      <h3>${escapeHtml(ui.secMoves)}</h3>
+      <div class="moves">${era.moves.map(m => {
+        const mv = MOVES[m];
+        const mPrimary = lang === "zh" ? mv.zh : mv.en;
+        const mAlt = lang === "zh" ? mv.en : mv.zh;
+        const mDesc = lang === "zh" ? mv.descZh : mv.descEn;
+        return `<div class="move"><b>${escapeHtml(mPrimary)}</b><span class="alt-move">${escapeHtml(mAlt)}</span><p>${escapeHtml(mDesc)}</p></div>`;
+      }).join("")}</div>
+    </div>
+
+    <div class="era-block">
+      <h3>${escapeHtml(ui.secAuthors)}</h3>
+      <div class="authors">${era.authors.map(author => {
+        const searchIndex = [
+          author.zh, author.en, author.lifeZh, author.lifeEn,
+          author.noteZh, author.noteEn,
+          ...author.works.map(w => `${w.y} ${w.yZh} ${w.yEn} ${w.en} ${w.zh}`)
+        ].join(" ").toLowerCase();
+
+        const namePrimary = lang === "zh" ? author.zh : author.en;
+        const nameSub = lang === "zh" ? author.en : author.zh;
+        const life = lang === "zh" ? author.lifeZh : author.lifeEn;
+        const note = lang === "zh" ? author.noteZh : author.noteEn;
+
+        return `
+        <article class="author" data-tags="${author.tags.join(" ")}" data-text="${escapeHtml(searchIndex)}">
+          <div class="author-top">
+            <div class="author-id">
+              <span class="nm" data-raw="${escapeHtml(namePrimary)}">${escapeHtml(namePrimary)}</span>
+              <span class="nm-sub" data-raw="${escapeHtml(nameSub)}">${escapeHtml(nameSub)}</span>
+              ${life ? `<span class="life">${escapeHtml(life)}</span>` : ""}
+            </div>
+            <span class="tags">${author.tags.map(t => `<button type="button" class="tag" data-tag="${t}">${escapeHtml(lang === "zh" ? MOVES[t].zh : MOVES[t].en)}</button>`).join("")}</span>
+          </div>
+          <p class="note" data-raw="${escapeHtml(note)}">${escapeHtml(note)}</p>
+          <ul class="works">${author.works.map(w => {
+            const yr = lang === "zh" ? w.yZh : w.yEn;
+            const titleHtml = lang === "zh"
+              ? `<span class="zh-title" style="margin-left:0;color:var(--ink)" data-raw="《${escapeHtml(w.zh)}》">《${escapeHtml(w.zh)}》</span>`
+              : `<i class="wt" data-raw="${escapeHtml(w.en)}">${escapeHtml(w.en)}</i>`;
+            return `<li><span class="y" data-raw="${escapeHtml(yr)}">${escapeHtml(yr)}</span><span>${titleHtml}</span></li>`;
+          }).join("")}</ul>
+        </article>`;
+      }).join("")}
+        <p class="empty" hidden>${escapeHtml(ui.emptyPeriod)}</p>
+      </div>
+    </div>
+  </div>
+</section>`;
+  }).join("");
+
+  bindSectionObserver();
+}
+
+function applyFilters() {
+  const lang = appState.lang;
+  const ui = UI_STRINGS[lang];
+  const q = appState.query.trim();
+  const qLower = q.toLowerCase();
+  const allAuthors = [...document.querySelectorAll(".author")];
+  const totalWorks = allAuthors.reduce((n, a) => n + a.querySelectorAll(".works li").length, 0);
+  let visibleCount = 0;
+
+  allAuthors.forEach(card => {
+    const matchesTag = !appState.tag || card.dataset.tags.split(" ").includes(appState.tag);
+    const matchesQuery = !qLower || card.dataset.text.includes(qLower);
+    card.hidden = !(matchesTag && matchesQuery);
+    if (!card.hidden) {
+      visibleCount++;
+      card.querySelectorAll("[data-raw]").forEach(el => {
+        el.innerHTML = highlightText(el.dataset.raw, q);
+      });
+    }
+  });
+
+  document.querySelectorAll(".authors").forEach(group => {
+    const hasVisible = [...group.querySelectorAll(".author")].some(a => !a.hidden);
+    group.querySelector(".empty").hidden = hasVisible;
+  });
+
+  document.querySelectorAll("#chips .chip").forEach(chip => {
+    chip.setAttribute("aria-pressed", String(chip.dataset.tag === appState.tag));
+  });
+
+  const movePanelEl = document.getElementById("movepanel");
+  if (appState.tag) {
+    const mv = MOVES[appState.tag];
+    const mPrimary = lang === "zh" ? mv.zh : mv.en;
+    const mAlt = lang === "zh" ? mv.en : mv.zh;
+    const mDesc = lang === "zh" ? mv.descZh : mv.descEn;
+    movePanelEl.style.setProperty("--c", eraColorByIndex(MOVE_HOME[appState.tag]));
+    movePanelEl.innerHTML = `<h3>${escapeHtml(mPrimary)} <span class="sub-name">${escapeHtml(mAlt)}</span></h3><p>${escapeHtml(mDesc)}</p>`;
+    movePanelEl.hidden = false;
+  } else {
+    movePanelEl.hidden = true;
+  }
+
+  document.getElementById("count").textContent = (appState.tag || qLower)
+    ? ui.countFiltered(visibleCount, allAuthors.length)
+    : ui.countAll(allAuthors.length, totalWorks);
+}
+
+function syncCompactUI() {
+  const ui = UI_STRINGS[appState.lang];
+  document.body.classList.toggle("compact", appState.compact);
+  const navBtn = document.getElementById("compactBtn");
+  const linkBtn = document.getElementById("compactLink");
+  navBtn.setAttribute("aria-pressed", String(appState.compact));
+  navBtn.textContent = appState.compact ? ui.compactOn : ui.compactOff;
+  linkBtn.textContent = appState.compact ? ui.compactLinkOn : ui.compactLinkOff;
+}
+
+function bindSectionObserver() {
+  if (sectionObserver) sectionObserver.disconnect();
+  const navLinks = [...document.querySelectorAll("#topnav a")];
+  sectionObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => {
+          const isActive = link.dataset.id === entry.target.id;
+          link.classList.toggle("on", isActive);
+          if (isActive) {
+            const container = link.parentElement;
+            container.scrollLeft = link.offsetLeft - container.clientWidth / 2 + link.offsetWidth / 2;
+          }
+        });
+      }
+    });
+  }, { rootMargin: "-35% 0px -58% 0px" });
+
+  document.querySelectorAll("section.era").forEach(sec => sectionObserver.observe(sec));
+}
+
+function renderAll() {
+  renderStaticChrome();
+  renderTimelineStrip();
+  renderChips();
+  renderEras();
+  applyFilters();
+}
+
+/* ==========================================================================
+   Event Delegation & Interactions
+   ========================================================================== */
+document.addEventListener("click", ev => {
+  const langBtn = ev.target.closest(".lang-btn");
+  if (!langBtn) return;
+  const nextLang = langBtn.dataset.lang;
+  if (nextLang !== appState.lang) {
+    appState.lang = nextLang;
+    try { localStorage.setItem("cn_lit_lang", nextLang); } catch (err) {}
+    renderAll();
+  }
+});
+
+const stripSvg = document.getElementById("stripSvg");
+stripSvg.addEventListener("mouseover", ev => {
+  const target = ev.target.closest("[data-tip]");
+  if (target) document.getElementById("stripInfo").textContent = target.dataset.tip;
+});
+stripSvg.addEventListener("mouseout", ev => {
+  if (!ev.relatedTarget || !stripSvg.contains(ev.relatedTarget)) {
+    document.getElementById("stripInfo").textContent = UI_STRINGS[appState.lang].stripDefault;
+  }
+});
+stripSvg.addEventListener("click", ev => {
+  const seg = ev.target.closest(".seg");
+  if (seg) { window.location.hash = seg.dataset.id; return; }
+  const line = ev.target.closest(".work-line");
+  if (line) { window.location.hash = line.dataset.era; }
+});
+stripSvg.addEventListener("keydown", ev => {
+  const seg = ev.target.closest(".seg");
+  if (seg && (ev.key === "Enter" || ev.key === " ")) {
+    ev.preventDefault();
+    window.location.hash = seg.dataset.id;
+  }
+});
+
+document.getElementById("chips").addEventListener("click", ev => {
+  const btn = ev.target.closest(".chip");
+  if (!btn) return;
+  appState.tag = appState.tag === btn.dataset.tag ? null : btn.dataset.tag;
+  applyFilters();
+});
+
+document.getElementById("eras").addEventListener("click", ev => {
+  const btn = ev.target.closest(".tag");
+  if (!btn) return;
+  appState.tag = btn.dataset.tag;
+  applyFilters();
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelector(".tools").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+});
+
+document.getElementById("q").addEventListener("input", ev => {
+  appState.query = ev.target.value;
+  applyFilters();
+});
+document.getElementById("clear").addEventListener("click", () => {
+  appState.tag = null;
+  appState.query = "";
+  document.getElementById("q").value = "";
+  applyFilters();
+});
+
+function handleCompactToggle() {
+  appState.compact = !appState.compact;
+  syncCompactUI();
+}
+document.getElementById("compactBtn").addEventListener("click", handleCompactToggle);
+document.getElementById("compactLink").addEventListener("click", handleCompactToggle);
+
+const backToTopBtn = document.getElementById("btt");
+window.addEventListener("scroll", () => {
+  backToTopBtn.classList.toggle("show", window.scrollY > 600);
+}, { passive: true });
+backToTopBtn.addEventListener("click", () => {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+});
+
+// Initial render
+renderAll();
+</script>
+</body>
+</html>
