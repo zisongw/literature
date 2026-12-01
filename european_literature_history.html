@@ -1,0 +1,2210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>欧洲文学史 | A Literary History of Europe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Serif+SC:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   Design Tokens: University Press Editorial & Archival Parchment Palette
+   ========================================================================== */
+:root {
+  --paper: #F6F2E9;
+  --surface: #FCFBF7;
+  --elevated: #FFFFFF;
+  --ink: #1B202C;
+  --muted: #5A6275;
+  --subtle: #838A9A;
+  --rule: #D6D0C4;
+  --rule-light: #E7E2D7;
+  --accent: #822626;
+  --nav: rgba(246, 242, 233, 0.94);
+  --shadow: 0 3px 16px rgba(27, 32, 44, 0.045);
+  --shadow-hover: 0 10px 28px rgba(27, 32, 44, 0.085);
+
+  /* Seven scholarly era pigments (Light Mode) */
+  --e1: #8A5A2B; /* Classical Bronze */
+  --e2: #334E7B; /* Medieval Sapphire */
+  --e3: #8E2A2A; /* Renaissance Crimson */
+  --e4: #396348; /* Enlightenment Forest */
+  --e5: #6B3E6E; /* Romantic Plum */
+  --e6: #9A6B19; /* Realist Ochre */
+  --e7: #2C5D63; /* Modern Slate */
+
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Leather-Bound Study Dark Mode */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #12151E;
+    --surface: #181C27;
+    --elevated: #1F2433;
+    --ink: #E8E3D9;
+    --muted: #9FA6B5;
+    --subtle: #737B8C;
+    --rule: #2D3446;
+    --rule-light: #232938;
+    --accent: #D67676;
+    --nav: rgba(18, 21, 30, 0.94);
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.34);
+    --shadow-hover: 0 12px 32px rgba(0, 0, 0, 0.5);
+
+    --e1: #D4A373;
+    --e2: #8CA9DE;
+    --e3: #E08282;
+    --e4: #8AC49E;
+    --e5: #C897CC;
+    --e6: #E3BA66;
+    --e7: #7AC4CC;
+
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --paper: #12151E;
+  --surface: #181C27;
+  --elevated: #1F2433;
+  --ink: #E8E3D9;
+  --muted: #9FA6B5;
+  --subtle: #737B8C;
+  --rule: #2D3446;
+  --rule-light: #232938;
+  --accent: #D67676;
+  --nav: rgba(18, 21, 30, 0.94);
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.34);
+  --shadow-hover: 0 12px 32px rgba(0, 0, 0, 0.5);
+
+  --e1: #D4A373;
+  --e2: #8CA9DE;
+  --e3: #E08282;
+  --e4: #8AC49E;
+  --e5: #C897CC;
+  --e6: #E3BA66;
+  --e7: #7AC4CC;
+
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: inherit; }
+html { scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 68px); scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "EB Garamond", "Noto Serif SC", "Songti SC", Georgia, serif;
+  font-size: 17px;
+  line-height: 1.84;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+html[lang="en"] body {
+  font-size: 18px;
+  line-height: 1.72;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 30;
+  background: var(--nav);
+}
+
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+i, .italic { font-style: italic; }
+
+/* ==========================================================================
+   Top Masthead Bar (Double Hairline Rules)
+   ========================================================================== */
+.masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 16px 0 14px;
+  border-bottom: 3px double var(--rule);
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.masthead-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+}
+
+.portal-back-link {
+  text-decoration: none;
+  font-weight: 600;
+  color: var(--accent);
+  transition: opacity 0.15s ease;
+}
+.portal-back-link:hover { opacity: 0.78; text-decoration: underline; text-underline-offset: 3px; }
+
+.masthead-sep { color: var(--rule); user-select: none; }
+
+.volume-badge {
+  font-variant: small-caps;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  font-size: 12.5px;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  padding: 2px 9px;
+  border-radius: 3px;
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+.masthead-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Segmented Bilingual Switch [ 中文 | EN ] */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  border-radius: 4px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.lang-btn {
+  font-family: "EB Garamond", "Noto Serif SC", serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 3px 10px;
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  line-height: 1.35;
+}
+.lang-btn:hover { color: var(--ink); }
+.lang-btn[aria-pressed="true"] { background: var(--accent); color: #FCFBF7; }
+
+.pill-btn {
+  font-family: "EB Garamond", "Noto Serif SC", serif;
+  font-size: 13.5px;
+  padding: 4px 12px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 4px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.18s ease;
+}
+.pill-btn:hover { border-color: var(--ink); background: var(--elevated); }
+
+/* ==========================================================================
+   Monograph Title Page Hero
+   ========================================================================== */
+header.hero { padding: 40px 0 34px; }
+.hero-ornament { color: var(--accent); font-size: 20px; line-height: 1; margin-bottom: 10px; }
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.18fr 0.82fr;
+  gap: 40px;
+  align-items: end;
+}
+
+.hero h1 {
+  font-family: "Cormorant Garamond", "Noto Serif SC", serif;
+  font-weight: 700;
+  font-size: clamp(40px, 6.4vw, 76px);
+  line-height: 1.06;
+  margin: 0;
+  letter-spacing: 0.01em;
+}
+html[lang="zh-CN"] .hero h1 {
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+}
+
+.hero .sub {
+  font-family: "Cormorant Garamond", "EB Garamond", serif;
+  font-style: italic;
+  font-size: clamp(19px, 2.3vw, 25px);
+  color: var(--muted);
+  margin: 12px 0 0;
+  line-height: 1.35;
+}
+
+.hero .lede {
+  margin: 0;
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.8;
+  border-left: 2px solid var(--accent);
+  padding-left: 22px;
+}
+
+@media (max-width: 860px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 20px; }
+  .hero .lede { border-left: none; padding-left: 0; border-top: 1px solid var(--rule); padding-top: 16px; }
+}
+
+/* ==========================================================================
+   Era-Balanced 2,800-Year SVG Chronology Strip
+   ========================================================================== */
+.strip {
+  margin: 38px 0 8px;
+  padding: 22px 26px 20px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-top: 3px double var(--rule);
+  border-radius: 4px;
+  box-shadow: var(--shadow);
+}
+
+.strip-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.strip-cap { font-size: 14.5px; color: var(--muted); margin: 0; }
+.strip-hover-info {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--accent);
+  min-height: 22px;
+  font-family: "EB Garamond", "Noto Serif SC", serif;
+}
+
+.strip svg { display: block; width: 100%; height: 112px; overflow: visible; }
+.strip .work-line { transition: opacity 0.15s ease, stroke-width 0.15s ease; cursor: pointer; }
+.strip .work-line:hover { opacity: 1 !important; stroke-width: 3 !important; }
+.strip .seg { cursor: pointer; transition: opacity 0.15s ease; }
+.strip .seg:hover, .strip .seg:focus { opacity: 0.82; }
+
+.axis {
+  position: relative;
+  height: 24px;
+  font-size: 12.5px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  margin-top: 4px;
+}
+.axis span { position: absolute; transform: translateX(-50%); top: 2px; white-space: nowrap; }
+.axis span:first-child { transform: none; }
+.axis span:last-child { transform: translateX(-100%); }
+
+.era-legend {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px 12px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule-light);
+}
+.era-legend a {
+  text-decoration: none;
+  font-size: 13.5px;
+  line-height: 1.38;
+  padding: 7px 8px 6px;
+  border-top: 3px solid var(--c);
+  border-radius: 0 0 3px 3px;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+.era-legend a:hover { background: var(--elevated); transform: translateY(-1px); }
+.era-legend a .leg-roman {
+  display: block;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--c);
+}
+.era-legend a b { display: block; font-weight: 700; margin-top: 1px; }
+.era-legend a small { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 11.8px; }
+@media (max-width: 960px) { .era-legend { grid-template-columns: repeat(2, 1fr); } }
+
+/* ==========================================================================
+   Sticky Navigation Bar
+   ========================================================================== */
+nav.sticky-nav {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 20;
+  background: var(--nav);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+nav.sticky-nav .wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-links::-webkit-scrollbar { display: none; }
+
+nav.sticky-nav a {
+  flex: 0 0 auto;
+  text-decoration: none;
+  font-size: 14.5px;
+  padding: 12px 11px 10px;
+  color: var(--muted);
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+nav.sticky-nav a .nav-roman {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 700;
+  color: var(--c);
+  margin-right: 5px;
+  font-size: 13px;
+}
+nav.sticky-nav a:hover { color: var(--ink); }
+nav.sticky-nav a.active { color: var(--ink); font-weight: 700; border-bottom-color: var(--c); }
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.nav-mini-btn {
+  font-family: "EB Garamond", "Noto Serif SC", serif;
+  font-size: 13px;
+  padding: 4px 10px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--muted);
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.nav-mini-btn:hover { color: var(--ink); border-color: var(--ink); }
+@media (max-width: 820px) { .nav-mini-btn { display: none; } }
+
+/* ==========================================================================
+   Filter Panel: Search, Language Traditions & Literary Movements
+   ========================================================================== */
+.filter-panel {
+  margin: 36px 0 12px;
+  padding: 24px 26px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  box-shadow: var(--shadow);
+}
+
+.filter-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.filter-panel h2 {
+  font-family: "Cormorant Garamond", "Noto Serif SC", serif;
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0 0 3px;
+}
+.filter-hint { color: var(--muted); margin: 0; font-size: 15px; }
+
+.search-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.search-box { position: relative; display: flex; align-items: center; }
+.search-box svg { position: absolute; left: 11px; width: 15px; height: 15px; color: var(--muted); pointer-events: none; }
+
+.search-row input {
+  font: inherit;
+  font-size: 15.5px;
+  padding: 7px 12px 7px 34px;
+  border: 1px solid var(--rule);
+  background: var(--elevated);
+  color: var(--ink);
+  border-radius: 4px;
+  min-width: min(300px, 100%);
+  transition: border-color 0.15s ease;
+}
+.search-row input:focus { outline: none; border-color: var(--accent); }
+
+.search-row button {
+  font: inherit;
+  font-size: 14.5px;
+  padding: 7px 14px;
+  border: 1px solid var(--rule);
+  background: var(--elevated);
+  color: var(--ink);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.search-row button:hover { border-color: var(--ink); }
+
+.filter-group-label {
+  font-variant: small-caps;
+  letter-spacing: 0.08em;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  margin: 14px 0 8px;
+}
+
+.tradition-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tradition-pill {
+  font-family: "EB Garamond", "Noto Serif SC", serif;
+  font-size: 13.5px;
+  padding: 4px 11px;
+  border: 1px solid var(--rule);
+  background: var(--elevated);
+  color: var(--ink);
+  border-radius: 99px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.tradition-pill:hover { border-color: var(--accent); }
+.tradition-pill[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FCFBF7;
+  font-weight: 600;
+}
+
+.movement-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.chip {
+  font-family: "EB Garamond", "Noto Serif SC", serif;
+  font-size: 13.8px;
+  line-height: 1.3;
+  padding: 5px 11px 5px 9px;
+  border: 1px solid var(--rule);
+  border-left: 3.5px solid var(--c);
+  background: var(--elevated);
+  color: var(--ink);
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.chip:hover { transform: translateY(-1px); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06); }
+.chip[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+  border-left-color: var(--c);
+  font-weight: 600;
+}
+
+.movement-panel {
+  margin: 16px 0 0;
+  padding: 16px 20px;
+  border-left: 4px solid var(--c);
+  background: var(--elevated);
+  border-top: 1px solid var(--rule-light);
+  border-right: 1px solid var(--rule-light);
+  border-bottom: 1px solid var(--rule-light);
+  border-radius: 0 4px 4px 0;
+}
+.movement-panel[hidden] { display: none; }
+.movement-panel h3 {
+  margin: 0;
+  font-family: "Cormorant Garamond", "Noto Serif SC", serif;
+  font-size: 20px;
+  color: var(--c);
+}
+.movement-panel .sub-name { color: var(--muted); font-size: 15px; font-weight: 400; font-style: italic; margin-left: 8px; }
+.movement-panel p { margin: 6px 0 0; font-size: 16px; }
+
+.count-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule-light);
+  font-size: 14.5px;
+  color: var(--muted);
+}
+
+.text-link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  font-size: 14px;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.text-link-btn:hover { color: var(--ink); }
+
+/* ==========================================================================
+   Seven Period Chapters
+   ========================================================================== */
+section.era {
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  gap: 46px;
+  padding: 64px 0;
+  border-top: 3px double var(--rule);
+}
+section.era:first-child { border-top: none; padding-top: 40px; }
+
+.era-head { position: relative; }
+.era-head .stick { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 74px); }
+
+.era-roman {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 15px;
+  font-weight: 700;
+  font-variant: small-caps;
+  letter-spacing: 0.14em;
+  color: var(--c);
+}
+
+.era-years {
+  font-family: "Cormorant Garamond", "EB Garamond", serif;
+  font-size: clamp(34px, 4vw, 48px);
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--c);
+  font-variant-numeric: lining-nums;
+  margin: 8px 0 12px;
+  letter-spacing: -0.01em;
+}
+.era-years small {
+  display: block;
+  font-family: "EB Garamond", "Noto Serif SC", serif;
+  font-size: 0.38em;
+  font-weight: 400;
+  color: var(--muted);
+  margin-top: 6px;
+  letter-spacing: 0.03em;
+}
+
+.era-head h2 {
+  font-family: "Cormorant Garamond", "Noto Serif SC", serif;
+  font-weight: 700;
+  font-size: 27px;
+  line-height: 1.24;
+  margin: 0;
+}
+html[lang="zh-CN"] .era-head h2 {
+  font-family: "Noto Serif SC", serif;
+  font-weight: 900;
+  font-size: 24px;
+}
+
+.era-head .alt-title {
+  display: block;
+  color: var(--muted);
+  font-size: 15px;
+  font-style: italic;
+  line-height: 1.45;
+  margin-top: 6px;
+}
+
+.era-stat {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule-light);
+  font-size: 13.5px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.era-body { min-width: 0; }
+.era-block { margin-bottom: 32px; }
+
+.era-body h3 {
+  font-family: "Cormorant Garamond", "Noto Serif SC", serif;
+  font-size: 17px;
+  font-variant: small-caps;
+  letter-spacing: 0.08em;
+  color: var(--c);
+  margin: 0 0 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.era-body h3::after { content: ""; flex: 1; height: 1px; background: var(--rule-light); }
+.era-body p { margin: 0 0 10px; }
+
+/* Editorial Drop-Cap in English Mode */
+html[lang="en"] .era-bg::first-letter {
+  float: left;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 3.4em;
+  line-height: 0.82;
+  padding: 4px 9px 0 0;
+  color: var(--c);
+  font-weight: 600;
+}
+
+/* Material Transmission & Global Synchronization Callout */
+.sync-card {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--c);
+  border-radius: 4px;
+  padding: 16px 20px;
+  margin-bottom: 32px;
+  box-shadow: var(--shadow);
+}
+.sync-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Cormorant Garamond", "Noto Serif SC", serif;
+  font-variant: small-caps;
+  letter-spacing: 0.08em;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--c);
+  margin-bottom: 6px;
+}
+.sync-card p { margin: 0; font-size: 15.5px; line-height: 1.75; }
+
+/* Chronology & Movements Grid */
+.context-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 26px;
+  margin-bottom: 34px;
+  align-items: start;
+}
+@media (max-width: 960px) { .context-grid { grid-template-columns: 1fr; gap: 24px; } }
+
+.events { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--c); }
+.events li {
+  display: grid;
+  grid-template-columns: 102px 1fr;
+  gap: 10px;
+  padding: 4px 0 4px 14px;
+  line-height: 1.58;
+  font-size: 15.5px;
+}
+.events .y { font-variant-numeric: tabular-nums; color: var(--c); font-weight: 700; font-size: 14.2px; }
+
+.moves { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.move {
+  background: var(--surface);
+  padding: 14px 16px;
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--c);
+  border-radius: 4px;
+}
+.move b { font-family: "Cormorant Garamond", "Noto Serif SC", serif; font-size: 17px; }
+.move .alt-move { color: var(--muted); font-size: 14px; font-style: italic; margin-left: 6px; }
+.move p { margin: 5px 0 0; font-size: 14.8px; line-height: 1.66; }
+
+/* Author Folio Cards */
+.authors { display: grid; gap: 14px; }
+.author {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 18px 22px;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.author:hover { box-shadow: var(--shadow-hover); border-color: var(--c); }
+.author[hidden] { display: none; }
+
+.author-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.author-id { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 8px; }
+.author .nm { font-family: "Cormorant Garamond", "Noto Serif SC", serif; font-weight: 700; font-size: 21px; }
+html[lang="zh-CN"] .author .nm { font-size: 19.5px; }
+.author .nm-sub { font-size: 15.5px; color: var(--muted); font-style: italic; }
+.author .life { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+
+.lang-badge {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 2px 7px;
+  border-radius: 3px;
+  color: var(--c);
+  background: color-mix(in srgb, var(--c) 11%, transparent);
+  border: 1px solid color-mix(in srgb, var(--c) 28%, transparent);
+  vertical-align: 1px;
+}
+
+.author .tags { display: inline-flex; flex-wrap: wrap; gap: 5px; }
+.author .tag {
+  font-size: 12.2px;
+  line-height: 1.25;
+  padding: 3px 8px;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  color: var(--muted);
+  font-family: "EB Garamond", "Noto Serif SC", serif;
+  background: var(--elevated);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.author .tag:hover { color: var(--ink); border-color: var(--c); }
+.author .note { margin: 8px 0 12px; color: var(--ink); font-size: 16px; line-height: 1.75; }
+
+.works {
+  list-style: none;
+  margin: 0;
+  padding: 10px 0 0;
+  border-top: 1px dashed var(--rule);
+  display: grid;
+  gap: 4px;
+}
+.works li {
+  display: grid;
+  grid-template-columns: 104px 1fr;
+  gap: 8px;
+  line-height: 1.58;
+  padding: 2px 0;
+  font-size: 15.8px;
+}
+.works .y { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 14px; }
+.works .wt { font-style: italic; }
+.works .zh-title { font-family: "Noto Serif SC", serif; color: var(--muted); margin-left: 6px; font-size: 15px; }
+.works .orig-title { color: var(--muted); font-style: italic; margin-left: 5px; font-size: 15px; }
+
+.empty {
+  color: var(--muted);
+  font-size: 15.5px;
+  padding: 18px;
+  text-align: center;
+  background: var(--surface);
+  border: 1px dashed var(--rule);
+  border-radius: 4px;
+}
+.empty[hidden] { display: none; }
+
+mark {
+  background: rgba(154, 107, 25, 0.22);
+  background: color-mix(in srgb, var(--c, #9A6B19) 26%, transparent);
+  color: inherit;
+  padding: 0 2px;
+  border-radius: 2px;
+}
+
+/* Compact Roster Mode */
+body.compact .author .note,
+body.compact .works { display: none; }
+body.compact .author { padding: 12px 18px; }
+body.compact .authors { grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 10px; }
+
+@media (max-width: 820px) {
+  section.era { grid-template-columns: 1fr; gap: 18px; padding: 42px 0; }
+  .era-head .stick { position: static; }
+  .events li { grid-template-columns: 84px 1fr; }
+  .works li { grid-template-columns: 84px 1fr; }
+  .author { padding: 15px 16px; }
+}
+
+/* ==========================================================================
+   Footer: Bibliographical Apparatus & Cross-Volume Bar
+   ========================================================================== */
+footer.reading {
+  border-top: 3px double var(--rule);
+  padding: 56px 0 76px;
+  margin-top: 24px;
+}
+footer.reading h2 {
+  font-family: "Cormorant Garamond", "Noto Serif SC", serif;
+  font-size: 27px;
+  margin: 0 0 20px;
+}
+
+.books { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; }
+.books div {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 16px 20px;
+}
+.books b { font-style: italic; font-weight: 700; font-size: 17px; display: block; margin-bottom: 4px; }
+.books p { margin: 0; font-size: 15px; color: var(--muted); line-height: 1.7; }
+@media (max-width: 820px) { .books { grid-template-columns: 1fr; } }
+
+.cross-volume-bar {
+  margin-top: 40px;
+  padding: 20px 24px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--accent);
+  border-radius: 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.cross-volume-bar a {
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 15.5px;
+  color: var(--ink);
+  padding: 6px 14px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--elevated);
+  transition: all 0.16s ease;
+}
+.cross-volume-bar a:hover { border-color: var(--accent); color: var(--accent); }
+.cross-volume-bar a.portal-center { background: var(--accent); color: #FCFBF7; border-color: var(--accent); }
+.cross-volume-bar a.portal-center:hover { filter: brightness(1.08); color: #FCFBF7; }
+
+.fine { margin-top: 28px; color: var(--muted); font-size: 14px; max-width: 56em; line-height: 1.7; }
+
+/* Back-to-Top Floating Button */
+.btt {
+  position: fixed;
+  right: 22px;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 22px);
+  z-index: 25;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--rule);
+  background: var(--elevated);
+  color: var(--ink);
+  box-shadow: var(--shadow-hover);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: all 0.2s ease;
+}
+.btt.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+.btt:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Print Stylesheet */
+@media print {
+  nav.sticky-nav, .filter-panel, .masthead, .btt, .cross-volume-bar { display: none !important; }
+  body { background: #fff; color: #000; font-size: 11.5pt; }
+  .author, .strip, .sync-card, .move, .books div { box-shadow: none; break-inside: avoid; }
+  section.era { grid-template-columns: 180px 1fr; padding: 24px 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <!-- Masthead Bar -->
+  <div class="masthead">
+    <div class="masthead-left">
+      <a href="index.html" class="portal-back-link" id="portalBackLink"></a>
+      <span class="masthead-sep" aria-hidden="true">/</span>
+      <span class="volume-badge" id="volumeBadge"></span>
+    </div>
+    <div class="masthead-controls">
+      <div class="lang-switch" role="group" aria-label="Language Switch">
+        <button type="button" class="lang-btn" data-lang="zh" aria-pressed="true">中文</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button id="themeBtn" class="pill-btn" type="button" aria-label="Toggle color theme">
+        <span id="themeIcon">☾</span><span id="themeLabel"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Monograph Title Page Hero -->
+  <header class="hero">
+    <div class="hero-ornament" aria-hidden="true">❧</div>
+    <div class="hero-grid">
+      <div>
+        <h1 id="heroTitle"></h1>
+        <p class="sub" id="heroSub"></p>
+      </div>
+      <p class="lede" id="heroLede"></p>
+    </div>
+
+    <!-- Era-Balanced 2,800-Year SVG Chronology Strip -->
+    <div class="strip" aria-label="Chronological distribution of European literary works">
+      <div class="strip-head">
+        <p class="strip-cap" id="stripCap"></p>
+        <div class="strip-hover-info" id="stripInfo"></div>
+      </div>
+      <svg id="stripSvg" viewBox="0 0 1000 112" preserveAspectRatio="none" role="img" aria-label="Canonical European literary works plotted across seven periods"></svg>
+      <div class="axis" id="axis"></div>
+      <div class="era-legend" id="legend"></div>
+    </div>
+  </header>
+</div>
+
+<!-- Sticky Period Navigation -->
+<nav class="sticky-nav" aria-label="Period navigation">
+  <div class="wrap">
+    <div class="nav-links" id="topnav"></div>
+    <div class="nav-actions">
+      <button id="compactBtn" class="nav-mini-btn" type="button" aria-pressed="false"></button>
+      <div class="lang-switch" role="group" aria-label="Language Switch">
+        <button type="button" class="lang-btn" data-lang="zh" aria-pressed="true">中文</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+  <!-- Interactive Search, Language Tradition & Movement Index -->
+  <div class="filter-panel">
+    <div class="filter-top">
+      <div>
+        <h2 id="toolsTitle"></h2>
+        <p class="filter-hint" id="toolsHint"></p>
+      </div>
+      <div class="search-row">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="searchInput" type="search" aria-label="Search authors, works, traditions, or years">
+        </div>
+        <button id="clearFiltersBtn" type="button"></button>
+      </div>
+    </div>
+
+    <div class="filter-group-label" id="traditionLabel"></div>
+    <div class="tradition-pills" id="traditionPills"></div>
+
+    <div class="filter-group-label" id="movementLabel"></div>
+    <div class="movement-chips" id="movementChips"></div>
+    <div class="movement-panel" id="movementPanel" hidden></div>
+
+    <div class="count-bar">
+      <span id="countReadout" aria-live="polite"></span>
+      <button id="compactLink" class="text-link-btn" type="button"></button>
+    </div>
+  </div>
+
+  <!-- Seven Period Chapters -->
+  <main id="erasContainer"></main>
+
+  <!-- Bibliographical Apparatus & Cross-Volume Navigation -->
+  <footer class="reading">
+    <h2 id="readingTitle"></h2>
+    <div class="books" id="booksGrid"></div>
+    <nav class="cross-volume-bar" id="crossVolumeBar" aria-label="Cross-volume navigation"></nav>
+    <p class="fine" id="colophonNote"></p>
+  </footer>
+</div>
+
+<button id="backToTopBtn" class="btt" type="button" aria-label="Back to top" title="Back to top">↑</button>
+
+<script>
+/* ==========================================================================
+   Bilingual UI Dictionary
+   ========================================================================== */
+const UI_TEXT = {
+  zh: {
+    docTitle: "欧洲文学史 | A Literary History of Europe",
+    portalBack: "← 返回总览",
+    volumeBadge: "VOLUME II · 欧洲文学史",
+    heroTitle: "欧洲文学史",
+    heroSub: "A Literary History of Europe: From Classical Antiquity to the Present",
+    heroLede: "作为三卷本比较文学史的第二卷，本页参照《诺顿西方文学选集》《剑桥文学史》系列及奥尔巴赫《摹仿论》等欧美主流编史框架，贯通古希腊罗马、中世纪、文艺复兴、启蒙、浪漫、现实与现当代七大时期，呈现跨语种（希腊、拉丁、意、法、英、德、俄、西、北欧及中东欧）的欧洲文学全景。",
+    stripCap: "七大时期采用均衡分段，每道竖线代表一部经典作品的年代坐标；悬停查看作家、语种与书名，点击色带跳转对应章节。",
+    stripDefault: "约公元前 800 — 2026 · 两千八百年欧洲文学星图",
+    toolsTitle: "语种传统、文学思潮与作家索引",
+    toolsHint: "支持按语种传统与文学思潮双重筛选，或输入中英文/原语作家名、书名与年代实时检索高亮。",
+    searchPlaceholder: "如：Dante、卡夫卡、1605、Russian…",
+    clearBtn: "清除筛选",
+    traditionLabel: "按语种与地域传统筛选 · LANGUAGE TRADITION",
+    movementLabel: "按文学思潮与文体筛选 · LITERARY MOVEMENTS",
+    compactOn: "展开作品详情",
+    compactOff: "仅看作家名录",
+    compactLinkOn: "展开作品详情",
+    compactLinkOff: "切换紧凑名录",
+    themeLight: "浅色模式",
+    themeDark: "深色模式",
+    secContext: "历史与文化脉络",
+    secSync: "物质传播与中欧美同期坐标",
+    secEvents: "大事年表",
+    secMoves: "核心思潮与文体",
+    secAuthors: "主要作家与经典作品",
+    emptyPeriod: "当前筛选条件下，本时期没有匹配的作家或作品。",
+    readingTitle: "延伸阅读与欧美编史参考书目",
+    colophon: "体例说明：作品年份一般取首次刊印、首演或成书约数；中文模式显示“原语/英文名 《中文通行译名》”，英文模式显示英文通行译名并附非英语原题。本页与第一卷《中国文学史》、第三卷《美国文学史》共享语言与深浅色偏好。",
+    eraStat: (a, w) => `收录 ${a} 位作家 · ${w} 部经典作品`,
+    stripEraTip: e => `${e.title.zh}（${e.span.zh}）· 收录 ${e.authors.length} 位作家`,
+    stripWorkTip: (w, a, tr) => `${w.yZh} · ${a.name.zh} [${tr.zh}] — ${w.en}《${w.zh}》`,
+    countFiltered: (shown, total) => `筛选结果：显示 ${shown} 位作家（共 ${total} 位）`,
+    countAll: (authors, works) => `全览统计：共收录 ${authors} 位代表作家、${works} 部经典作品`,
+    navVol1: "← 第一卷：中国文学史",
+    navPortal: "返回三卷本总览",
+    navVol3: "第三卷：美国文学史 →"
+  },
+  en: {
+    docTitle: "A Literary History of Europe | Volume II",
+    portalBack: "← Index",
+    volumeBadge: "VOLUME II · EUROPEAN LITERATURE",
+    heroTitle: "A Literary History of Europe",
+    heroSub: "Chronology, Material Transmission, Movements & Canonical Authors, c. 800 BCE to the Present",
+    heroLede: "Volume II of the Comparative Literary History series. Modeled on The Norton Anthology of Western Literature, The Cambridge Histories, and Auerbach's Mimesis, this monograph traces European letters across seven epochs and nine linguistic traditions—from Homeric papyri and medieval codices to print humanism, realist serialization, and contemporary European voices.",
+    stripCap: "Seven balanced horizontal bands span 2,800 years; each vertical tick marks a canonical work. Hover to inspect or click any band to jump.",
+    stripDefault: "c. 800 BCE — 2026 · Twenty-Eight Centuries of European Letters",
+    toolsTitle: "Index of Traditions, Movements & Authors",
+    toolsHint: "Filter by linguistic tradition and literary movement, or search across English, original-language, and Chinese names, titles, and dates.",
+    searchPlaceholder: "e.g., Dante, Kafka, 1605, Russian…",
+    clearBtn: "Reset Filters",
+    traditionLabel: "Filter by Language / Regional Tradition",
+    movementLabel: "Filter by Literary Movement & Genre",
+    compactOn: "Full View",
+    compactOff: "Compact Roster",
+    compactLinkOn: "Expand Full Entries",
+    compactLinkOff: "Compact Roster View",
+    themeLight: "Light Paper",
+    themeDark: "Leather Study",
+    secContext: "Historical & Cultural Context",
+    secSync: "Material Transmission & Global Synchronization",
+    secEvents: "Chronology",
+    secMoves: "Key Movements & Poetics",
+    secAuthors: "Major Authors & Canonical Works",
+    emptyPeriod: "No authors in this period match the current filter criteria.",
+    readingTitle: "Bibliographical Apparatus & Further Reading",
+    colophon: "Editorial Note: Dates reflect first publication, performance, or approximate composition. Period boundaries follow standard Western literary historiography. Language and theme preferences synchronize across all three volumes.",
+    eraStat: (a, w) => `${a} Authors · ${w} Canonical Works`,
+    stripEraTip: e => `${e.title.en} (${e.span.en}) · ${e.authors.length} Authors`,
+    stripWorkTip: (w, a, tr) => `${w.yEn} · ${a.name.en} [${tr.en}] — ${w.en}`,
+    countFiltered: (shown, total) => `Showing ${shown} of ${total} authors`,
+    countAll: (authors, works) => `Catalogued: ${authors} major authors · ${works} canonical works`,
+    navVol1: "← Vol. I: Chinese Literature",
+    navPortal: "Comparative Portal (Index)",
+    navVol3: "Vol. III: American Literature →"
+  }
+};
+
+/* ==========================================================================
+   Language / Regional Traditions
+   ========================================================================== */
+const TRADITIONS = {
+  all:    { zh: "全部语种", en: "All Traditions" },
+  greek:  { zh: "古希腊", en: "Ancient Greek" },
+  latin:  { zh: "拉丁语", en: "Latin" },
+  it:     { zh: "意大利", en: "Italian" },
+  fr:     { zh: "法语", en: "French" },
+  en:     { zh: "英国与爱尔兰", en: "English & Irish" },
+  de:     { zh: "德语与奥地利", en: "German & Austrian" },
+  ru:     { zh: "俄语", en: "Russian" },
+  es:     { zh: "西班牙", en: "Spanish" },
+  nordic: { zh: "北欧与中东欧", en: "Nordic & Central/Eastern Europe" }
+};
+const TRADITION_ORDER = ["all","greek","latin","it","fr","en","de","ru","es","nordic"];
+
+/* ==========================================================================
+   Literary Movements & Genres
+   ========================================================================== */
+const MOVEMENTS = {
+  epic:        { era:1, zh:"古典史诗与悲剧", en:"Classical Epic & Tragedy", descZh:"以荷马史诗与雅典三大悲剧家为核心，确立了英雄命运、城邦伦理与“净化”（katharsis）的西方文学原型。", descEn:"Anchored by Homeric epic and Athenian tragedy, establishing Western archetypes of heroic fate, civic ethics, and tragic catharsis." },
+  philosophy:  { era:1, zh:"古典诗学与史学", en:"Classical Poetics & History", descZh:"希罗多德、修昔底德奠定西方史学叙事，柏拉图与亚里士多德《诗学》则开启了关于“摹仿”（mimesis）的两千年论争。", descEn:"Herodotus and Thucydides founded Western historical narrative, while Plato and Aristotle's Poetics launched two millennia of debate over mimesis." },
+  latin_gold:  { era:1, zh:"罗马古典与教父传统", en:"Roman Classicism & Patristics", descZh:"维吉尔、贺拉斯与奥维德将希腊形式转化为帝国拉丁经典；奥古斯丁则以《忏悔录》开启基督教内省自传传统。", descEn:"Virgil, Horace, and Ovid forged imperial Latin classics, while Augustine's Confessions inaugurated Christian introspective autobiography." },
+  chivalry:    { era:2, zh:"中世纪史诗与骑士传奇", en:"Medieval Epic & Chivalric Romance", descZh:"从《贝奥武夫》《罗兰之歌》的封建武功歌，演进至克雷蒂安与玛丽·德·法兰西的宫廷爱情与亚瑟王传奇。", descEn:"Evolving from feudal heroic epics (Beowulf, Song of Roland) into Arthurian chivalric romance and courtly love." },
+  vernacular:  { era:2, zh:"中世纪方言崛起", en:"Rise of Vernaculars", descZh:"但丁、薄伽丘与乔叟打破拉丁语垄断，以意大利语和中古英语写就《神曲》《十日谈》与《坎特伯雷故事集》。", descEn:"Dante, Boccaccio, and Chaucer broke Latin's monopoly, elevating Italian and Middle English into supreme literary languages." },
+  humanism:    { era:3, zh:"人文主义与十四行诗", en:"Renaissance Humanism", descZh:"以彼特拉克、伊拉斯谟与蒙田为代表，复兴古典学术，高扬人的尊严、怀疑精神与世俗自我意识。", descEn:"Led by Petrarch, Erasmus, and Montaigne, reviving classical learning while celebrating human dignity, skepticism, and the essayistic self." },
+  reformation: { era:3, zh:"宗教改革与巴洛克", en:"Reformation & Baroque", descZh:"马丁·路德的德语圣经重塑现代德语；塞万提斯、卡尔德隆、多恩与弥尔顿在宗教分裂中探索幻觉、信仰与宏大史诗。", descEn:"Luther's vernacular Bible reshaped German prose; Cervantes, Calderón, Donne, and Milton probed illusion, faith, and epic grandeur." },
+  elizabethan: { era:3, zh:"伊丽莎白与黄金世纪戏剧", en:"Elizabethan & Golden Age Drama", descZh:"莎士比亚、马洛与西班牙洛佩·德·维加将商业剧场推向艺术巅峰，融悲剧深度、历史剧与喜剧机智于一体。", descEn:"Shakespeare, Marlowe, and Lope de Vega transformed commercial urban theaters into engines of tragic, historical, and comic genius." },
+  neoclassic:  { era:4, zh:"法国古典主义", en:"French Neoclassicism", descZh:"高乃依、拉辛与莫里哀遵循“三一律”与理性节制，在路易十四宫廷文化中将悲剧与讽刺喜剧推至典范。", descEn:"Corneille, Racine, and Molière perfected the classical unities, psychological restraint, and biting social comedy under Louis XIV." },
+  enlighten:   { era:4, zh:"启蒙哲学与讽刺", en:"Enlightenment Satire & Philosophy", descZh:"伏尔泰、卢梭、狄德罗、斯威夫特与莱辛以理性、百科全书与犀利讽刺批判宗教狂热与专制制度。", descEn:"Voltaire, Rousseau, Diderot, Swift, and Lessing wielded reason, encyclopedism, and fierce satire against fanaticism and absolutism." },
+  novel_rise:  { era:4, zh:"现代长篇小说兴起", en:"Rise of the Modern Novel", descZh:"笛福、菲尔丁与斯特恩借助印刷资本主义与中产读者群，确立了写实叙事与元小说实验的现代长篇体例。", descEn:"Defoe, Fielding, and Sterne harnessed print capitalism and bourgeois readerships to forge both realist narrative and metafictional play." },
+  romantic:    { era:5, zh:"浪漫主义与狂飙突进", en:"Romanticism & Sturm und Drang", descZh:"歌德、华兹华斯、拜伦、雪莱、雨果与普希金高扬个体情感、自然崇高、民族历史与反叛精神。", descEn:"Goethe, Wordsworth, Byron, Shelley, Hugo, and Pushkin exalted individual subjectivity, the natural sublime, and revolutionary freedom." },
+  gothic:      { era:5, zh:"哥特与世态小说", en:"Gothic & Novel of Manners", descZh:"玛丽·雪莱以《弗兰肯斯坦》开创现代科幻与哥特反思，奥斯汀则以精微反讽解剖乡村绅士婚姻与阶层。", descEn:"Mary Shelley launched gothic science fiction with Frankenstein, while Jane Austen perfected the ironic novel of social manners." },
+  realism:     { era:6, zh:"现实主义与自然主义", en:"Realism & Naturalism", descZh:"巴尔扎克、福楼拜、狄更斯、乔治·艾略特、托尔斯泰与左拉以解剖刀般的客观冷静描绘资本主义社会与人性深渊。", descEn:"Balzac, Flaubert, Dickens, George Eliot, Tolstoy, and Zola dissected industrial capitalism, class mobility, and psychological truth." },
+  symbolism:   { era:6, zh:"象征主义与唯美主义", en:"Symbolism & Aestheticism", descZh:"波德莱尔、兰波与王尔德反叛中产庸俗，在都市“恶之花”与“为艺术而艺术”中开启现代诗学大门。", descEn:"Baudelaire, Rimbaud, and Wilde revolted against bourgeois utility, inaugurating modern poetics through urban symbolism and aestheticism." },
+  mod_drama:   { era:6, zh:"现代戏剧革命", en:"Modernist Drama Revolution", descZh:"易卜生、斯特林堡、契诃夫、皮兰德娄与布莱希特打破传统情节剧，引入社会问题、心理潜台词与间离效果。", descEn:"Ibsen, Strindberg, Chekhov, Pirandello, and Brecht dismantled melodrama through social critique, subtext, and epic alienation." },
+  modernism:   { era:7, zh:"现代主义与意识流", en:"High Modernism", descZh:"普鲁斯特、乔伊斯、伍尔夫、卡夫卡、里尔克与托马斯·曼以意识流、时间记忆与荒诞寓言重构 20 世纪叙事形式。", descEn:"Proust, Joyce, Woolf, Kafka, Rilke, and Thomas Mann reinvented twentieth-century form through interior monologue, memory, and parable." },
+  existential: { era:7, zh:"存在主义与荒诞派", en:"Existentialism & Absurdism", descZh:"萨特、加缪与贝克特直面二战后的价值虚无，探讨荒诞世界中的自由选择、反抗与语言沉默。", descEn:"Sartre, Camus, and Beckett confronted postwar meaninglessness through radical freedom, revolt, and the theater of the absurd." },
+  postwar_eu:  { era:7, zh:"战后反乌托邦与当代欧洲", en:"Postwar, Postmodern & Contemporary", descZh:"奥威尔、布尔加科夫、卡尔维诺、昆德拉、埃科、塞巴尔德、石黑一雄与埃尔诺书写极权记忆、元小说与跨国创伤。", descEn:"Orwell, Bulgakov, Calvino, Kundera, Eco, Sebald, Ishiguro, and Ernaux confront totalitarian memory, metafiction, and transnational trauma." }
+};
+
+const MOVEMENT_ORDER = [
+  "epic","philosophy","latin_gold","chivalry","vernacular","humanism","reformation","elizabethan",
+  "neoclassic","enlighten","novel_rise","romantic","gothic","realism","symbolism","mod_drama",
+  "modernism","existential","postwar_eu"
+];
+
+/* ==========================================================================
+   Bibliographical Apparatus & Further Reading
+   ========================================================================== */
+const BIBLIOGRAPHY = [
+  {
+    title: "The Norton Anthology of Western Literature (9th/10th ed.)",
+    zh: "欧美高校最通用的西方文学“史+选”教材，每卷附长篇断代导论，完整呈现从古希腊到当代的跨语种脉络。",
+    en: "The flagship university anthology pairing canonical Western texts with comprehensive period introductions across all major European traditions."
+  },
+  {
+    title: "The Cambridge History of Classical / French / German / Russian / English Literature",
+    zh: "剑桥大学出版社权威断代与国别通史系列，代表英语学界对欧洲各语种文学史的最高学术水准。",
+    en: "Cambridge University Press's authoritative multi-volume histories, providing deep scholarly coverage of Europe's individual linguistic canons."
+  },
+  {
+    title: "Erich Auerbach, Mimesis: The Representation of Reality in Western Literature (1946)",
+    zh: "奥尔巴赫《摹仿论》：在伊斯坦布尔流亡期间写就的比较文学巅峰，从荷马、圣经一直细读到伍尔夫。",
+    en: "Written in wartime Istanbul exile, Auerbach's landmark study of realism traces Western representation from Homer and Genesis to Virginia Woolf."
+  },
+  {
+    title: "Ernst Robert Curtius, European Literature and the Latin Middle Ages (1948)",
+    zh: "库尔提乌斯《欧洲文学与拉丁中世纪》：揭示拉丁修辞传统与“母题”（topoi）如何将古代欧洲与现代文学连成一体。",
+    en: "Curtius's monumental philological demonstration of how Latin rhetoric and literary topoi unified European culture from antiquity to Goethe."
+  },
+  {
+    title: "Harold Bloom, The Western Canon (1994)",
+    zh: "哈罗德·布鲁姆《西方正典》：以莎士比亚为核心，围绕二十六位巨匠探讨“影响的焦虑”与审美自主性。",
+    en: "Bloom's influential defense of aesthetic autonomy, centering the European canon on Shakespeare across twenty-six foundational writers."
+  },
+  {
+    title: "李赋宁总主编《欧洲文学史》（三卷本） & 郑克鲁主编《外国文学史》",
+    zh: "中国大陆高校最具权威性的欧洲/外国文学史教材，脉络清晰、史料扎实，适合与本页的欧美学术视角互参。",
+    en: "The premier Chinese university surveys of European and world literature (ed. Li Funing; Zheng Kelu), ideal counterparts to Western historiography."
+  }
+];
+
+/* ==========================================================================
+   Seven Periods & 88 Canonical Authors (Bilingual)
+   ========================================================================== */
+const ERAS = [
+{
+  id: "classical", roman: "I", axisStart: "800 BCE", startYear: -800, endYear: 476, c: "--e1",
+  title: { zh: "古典时代：古希腊与古罗马", en: "Classical Antiquity: Greece & Rome" },
+  short: { zh: "古典时代", en: "Classical" },
+  span: { zh: "约前 800 – 公元 476", en: "c. 800 BCE – 476 CE" },
+  bg: {
+    zh: "欧洲文学的源头植根于爱琴海城邦的口头史诗、雅典酒神节悲剧与罗马帝国的拉丁经典。古希腊人确立了史诗、抒情诗、悲剧、喜剧、史学与哲学的全部核心文类；罗马作家则将希腊形式转化为普世帝国的修辞与法政语言，并在帝国晚期与基督教神学交汇。",
+    en: "European literature begins in Aegean oral epic, Athenian Dionysian theater, and imperial Roman letters. Ancient Greece invented the foundational genres—epic, lyric, tragedy, comedy, historiography, and poetics—which Rome adapted into a cosmopolitan Latin canon that converged with Christianity in late antiquity."
+  },
+  sync: {
+    zh: "【媒介传播】从口头吟诵演进至莎草纸卷轴（papyrus scroll），公元 2–4 世纪逐渐转向羊皮纸册页（codex），亚历山大图书馆确立了校勘与经典化传统。【同期坐标】对应中国先秦诸子、《诗经》《楚辞》、两汉《史记》与魏晋建安文学；北美为原住民口述神话传统。",
+    en: "[Material Media] Transitioned from oral performance to papyrus scrolls and, by the 2nd–4th c. CE, parchment codices; the Library of Alexandria pioneered textual criticism. [Global Sync] Contemporaneous with China's Pre-Qin Classics, Shiji, and Jian'an poetry, and pre-contact Indigenous oral traditions in North America."
+  },
+  events: [
+    ["约前 8 世纪", "c. 8th c. BCE", "荷马史诗定型，希腊字母普及", "Homeric epics take form; Greek alphabet spreads"],
+    ["前 5 世纪", "5th c. BCE", "雅典民主黄金时代与酒神节悲剧竞赛", "Athenian Golden Age and Dionysian dramatic festivals"],
+    ["前 399", "399 BCE", "苏格拉底受审饮鸩，柏拉图开创哲学对话", "Trial of Socrates; Plato's philosophical dialogues"],
+    ["前 335", "335 BCE", "亚里士多德创立吕克昂学园，著《诗学》", "Aristotle founds the Lyceum and composes Poetics"],
+    ["前 27", "27 BCE", "奥古斯都建立罗马帝国，拉丁文学黄金时代", "Augustus establishes the Roman Empire; Latin Golden Age"],
+    ["313 / 397", "313 / 397 CE", "米兰敕令基督教合法化；奥古斯丁著《忏悔录》", "Edict of Milan; Augustine writes Confessions"],
+    ["476", "476 CE", "西罗马帝国灭亡，古典时代终结", "Fall of the Western Roman Empire"]
+  ],
+  moves: ["epic", "philosophy", "latin_gold"],
+  authors: [
+    { name:{zh:"荷马",en:"Homer"}, lang:"greek", life:"c. 8th c. BCE", tags:["epic"],
+      note:{zh:"欧洲文学的开山祖师，《伊利亚特》写特洛伊战争中的英雄愤怒与命运，《奥德赛》写归乡与智谋。", en:"Founding voice of Western letters; the Iliad probes heroic wrath and mortality, the Odyssey homecoming and craft."},
+      works:[{y:-750,yZh:"约前 8 世纪",yEn:"c. 750 BCE",en:"The Iliad",zh:"伊利亚特"},{y:-720,yZh:"约前 8 世纪",yEn:"c. 720 BCE",en:"The Odyssey",zh:"奥德赛"}]},
+    { name:{zh:"赫西俄德",en:"Hesiod"}, lang:"greek", life:"c. 700 BCE", tags:["epic"],
+      note:{zh:"以《神谱》系统整理希腊神话谱系，以《工作与时日》开启田园教谕诗传统。", en:"Systematized Greek myth in Theogony and inaugurated didactic agrarian verse in Works and Days."},
+      works:[{y:-700,yZh:"约前 700",yEn:"c. 700 BCE",en:"Theogony",zh:"神谱"},{y:-690,yZh:"约前 700",yEn:"c. 700 BCE",en:"Works and Days",zh:"工作与时日"}]},
+    { name:{zh:"萨福",en:"Sappho"}, lang:"greek", life:"c. 630–570 BCE", tags:["epic"],
+      note:{zh:"莱斯沃斯岛女诗人，被柏拉图誉为“第十位缪斯”，以炽烈而精微的残篇奠定西方个人抒情诗传统。", en:"Lyric poet of Lesbos hailed as the 'Tenth Muse,' whose luminous fragments defined intimate Western lyricism."},
+      works:[{y:-600,yZh:"约前 600",yEn:"c. 600 BCE",en:"Hymn to Aphrodite & Fragments",zh:"致阿芙洛狄忒及残篇"}]},
+    { name:{zh:"埃斯库罗斯",en:"Aeschylus"}, lang:"greek", life:"c. 525–456 BCE", tags:["epic"],
+      note:{zh:"“悲剧之父”，引入第二位演员，在《俄瑞斯忒亚》三部曲中探讨血亲复仇向城邦法治的演进。", en:"'Father of Tragedy' who introduced the second actor and dramatized the shift from blood feud to civic justice."},
+      works:[{y:-458,yZh:"前 458",yEn:"458 BCE",en:"The Oresteia",zh:"俄瑞斯忒亚"},{y:-450,yZh:"约前 450",yEn:"c. 450 BCE",en:"Prometheus Bound",zh:"被缚的普罗米修斯"}]},
+    { name:{zh:"索福克勒斯",en:"Sophocles"}, lang:"greek", life:"c. 497–406 BCE", tags:["epic"],
+      note:{zh:"将希腊悲剧结构推至完美，《俄狄浦斯王》被亚里士多德奉为悲剧典范，探讨自由意志与神谕宿命。", en:"Perfected Attic tragic form; Oedipus Rex served as Aristotle's model for tragic reversal and recognition."},
+      works:[{y:-441,yZh:"前 441",yEn:"441 BCE",en:"Antigone",zh:"安提戈涅"},{y:-429,yZh:"约前 429",yEn:"c. 429 BCE",en:"Oedipus Rex",zh:"俄狄浦斯王"}]},
+    { name:{zh:"欧里庇得斯",en:"Euripides"}, lang:"greek", life:"c. 480–406 BCE", tags:["epic"],
+      note:{zh:"雅典最具心理写实与质疑精神的悲剧家，聚焦女性、战俘与非理性激情。", en:"Most psychologically penetrating of the Attic tragedians, centering marginalized women, captives, and irrational passion."},
+      works:[{y:-431,yZh:"前 431",yEn:"431 BCE",en:"Medea",zh:"美狄亚"},{y:-405,yZh:"前 405",yEn:"405 BCE",en:"The Bacchae",zh:"酒神的伴侣"}]},
+    { name:{zh:"阿里斯托芬",en:"Aristophanes"}, lang:"greek", life:"c. 446–386 BCE", tags:["epic"],
+      note:{zh:"古希腊旧喜剧大师，以狂欢幻想与辛辣政治讽刺批判伯罗奔尼撒战争与诡辩学派。", en:"Master of Old Comedy who deployed fantastical satire against the Peloponnesian War and Athenian demagogues."},
+      works:[{y:-411,yZh:"前 411",yEn:"411 BCE",en:"Lysistrata",zh:"吕西斯特拉忒"},{y:-405,yZh:"前 405",yEn:"405 BCE",en:"The Frogs",zh:"蛙"}]},
+    { name:{zh:"希罗多德与修昔底德",en:"Herodotus & Thucydides"}, lang:"greek", life:"5th c. BCE", tags:["philosophy"],
+      note:{zh:"希罗多德以多元文化视野写希波战争，修昔底德以冷峻政治现实主义剖析伯罗奔尼撒战争。", en:"Herodotus pioneered cross-cultural inquiry in Histories; Thucydides forged unsentimental political realism."},
+      works:[{y:-430,yZh:"约前 430",yEn:"c. 430 BCE",en:"The Histories",zh:"历史"},{y:-400,yZh:"约前 400",yEn:"c. 400 BCE",en:"History of the Peloponnesian War",zh:"伯罗奔尼撒战争史"}]},
+    { name:{zh:"柏拉图",en:"Plato"}, lang:"greek", life:"c. 428–348 BCE", tags:["philosophy"],
+      note:{zh:"以极具戏剧张力的哲学对话录奠定西方唯心主义，《理想国》将诗人逐出城邦引发千古诗学之争。", en:"Cast philosophy as dramatic dialogue; The Republic's critique of poetic mimesis sparked an enduring aesthetic debate."},
+      works:[{y:-385,yZh:"约前 385",yEn:"c. 385 BCE",en:"Symposium",zh:"会饮篇"},{y:-375,yZh:"约前 375",yEn:"c. 375 BCE",en:"The Republic",zh:"理想国"}]},
+    { name:{zh:"亚里士多德",en:"Aristotle"}, lang:"greek", life:"384–322 BCE", tags:["philosophy"],
+      note:{zh:"《诗学》系统剖析悲剧结构、情节整一性与“净化”效应，成为西方文学批评的奠基文献。", en:"His Poetics systematically analyzed plot unity, tragic flaw, and catharsis, founding Western literary criticism."},
+      works:[{y:-335,yZh:"约前 335",yEn:"c. 335 BCE",en:"Poetics",zh:"诗学"}]},
+    { name:{zh:"维吉尔",en:"Virgil"}, lang:"latin", life:"70–19 BCE", tags:["latin_gold","epic"],
+      note:{zh:"罗马最伟大的史诗诗人，《埃涅阿斯纪》将荷马传统转化为罗马建国史诗，深远影响但丁与弥尔顿。", en:"Rome's supreme poet; the Aeneid fused Homeric form with imperial destiny, guiding Dante and Milton."},
+      works:[{y:-37,yZh:"前 37",yEn:"37 BCE",en:"Eclogues",zh:"牧歌"},{y:-19,yZh:"前 19",yEn:"19 BCE",en:"The Aeneid",zh:"埃涅阿斯纪"}]},
+    { name:{zh:"贺拉斯",en:"Horace"}, lang:"latin", life:"65–8 BCE", tags:["latin_gold","philosophy"],
+      note:{zh:"拉丁抒情诗与讽刺诗大师，《诗艺》提出“寓教于乐”与“及时行乐”（carpe diem）的经典格言。", en:"Master of Latin odes and satire whose Ars Poetica coined 'to delight and instruct' and 'carpe diem.'"},
+      works:[{y:-23,yZh:"前 23",yEn:"23 BCE",en:"Odes",zh:"歌集"},{y:-19,yZh:"约前 19",yEn:"c. 19 BCE",en:"Ars Poetica",zh:"诗艺"}]},
+    { name:{zh:"奥维德",en:"Ovid"}, lang:"latin", life:"43 BCE–17 CE", tags:["latin_gold"],
+      note:{zh:"以灵动戏谑的笔法写就《变形记》，成为文艺复兴以来西方文学与绘画最重要的神话宝库。", en:"Master of witty metamorphosis whose Metamorphoses became Europe's richest quarry of classical myth."},
+      works:[{y:8,yZh:"公元 8",yEn:"8 CE",en:"Metamorphoses",zh:"变形记"}]},
+    { name:{zh:"塞涅卡",en:"Seneca the Younger"}, lang:"latin", life:"c. 4 BCE–65 CE", tags:["latin_gold"],
+      note:{zh:"斯多葛派哲学家与悲剧作家，其复仇悲剧与修辞独白直接影响了莎士比亚等文艺复兴剧作家。", en:"Stoic essayist and tragedian whose blood-soaked revenge plays directly shaped Shakespearean drama."},
+      works:[{y:65,yZh:"约 65",yEn:"c. 65 CE",en:"Moral Letters to Lucilius",zh:"致卢西利乌斯的道德书简"},{y:55,yZh:"约 55",yEn:"c. 55 CE",en:"Thyestes",zh:"提厄斯忒斯"}]},
+    { name:{zh:"奥古斯丁",en:"Augustine of Hippo"}, lang:"latin", life:"354–430", tags:["latin_gold"],
+      note:{zh:"基督教拉丁教父，《忏悔录》以极具现代感的心理内省书写灵魂皈依，开创西方自传传统。", en:"Latin Church Father whose Confessions invented introspective psychological autobiography in the West."},
+      works:[{y:397,yZh:"397–400",yEn:"397–400",en:"Confessions",orig:"Confessiones",zh:"忏悔录"},{y:426,yZh:"426",yEn:"426",en:"The City of God",orig:"De Civitate Dei",zh:"上帝之城"}]}
+  ]
+},
+{
+  id: "medieval", roman: "II", axisStart: "476", startYear: 476, endYear: 1350, c: "--e2",
+  title: { zh: "中世纪文学", en: "The Middle Ages" },
+  short: { zh: "中世纪", en: "Medieval" },
+  span: { zh: "476 – 1350", en: "476 – 1350" },
+  bg: {
+    zh: "西罗马帝国解体后，基督教修道院保存了拉丁古典遗产，而日耳曼、凯尔特与罗曼各族的口头英雄史诗、宫廷骑士传奇与游吟诗人抒情诗在欧洲各地竞相绽放。13 至 14 世纪，随着城市与大学兴起，但丁、薄伽丘与乔叟以方言写作，将中世纪文化推向辉煌顶点。",
+    en: "After Rome's fall, monastic scriptoria preserved Latin learning while Germanic epics, Old French chansons de geste, courtly romances, and Icelandic sagas blossomed across Europe. By the thirteenth and fourteenth centuries, urban universities and vernacular masters—Dante, Boccaccio, and Chaucer—crowned the medieval synthesis."
+  },
+  sync: {
+    zh: "【媒介传播】以修道院羊皮纸手抄本（illuminated manuscripts）与吟游诗人（jongleurs / scops）口头传唱为核心，12 世纪欧洲大学兴起催生了世俗抄本工坊。【同期坐标】对应中国六朝、盛唐诗歌、755 年唐宋变革与雕版印刷普及，以及宋词与元杂剧。",
+    en: "[Material Media] Centered on monastic illuminated manuscripts and oral performance by scops and troubadours, later expanded by urban university stationers. [Global Sync] Contemporaneous with China's Six Dynasties, High Tang poetry, the 755 Tang–Song woodblock print revolution, Song ci, and Yuan zaju."
+  },
+  events: [
+    ["约 700–1000", "c. 700–1000", "古英语史诗《贝奥武夫》流传并抄录定本", "Old English epic Beowulf composed and copied"],
+    ["800", "800", "查理曼加冕，加洛林文艺复兴推动拉丁抄本复兴", "Charlemagne crowned; Carolingian manuscript revival"],
+    ["1095", "1095", "第一次十字军东征，东西方文化与阿拉伯学术交汇", "First Crusade; Mediterranean and Arabic intellectual exchange"],
+    ["1150–1200", "1150–1200", "巴黎、牛津等欧洲大学兴起；亚瑟王骑士传奇盛行", "Rise of European universities; Arthurian romance flourishes"],
+    ["1265–1274", "1265–1274", "托马斯·阿奎那撰《神学大全》，经院哲学巅峰", "Thomas Aquinas writes Summa Theologiae"],
+    ["1320", "1320", "但丁完成意大利语史诗《神曲》", "Dante completes the Divine Comedy in Tuscan vernacular"],
+    ["1347–1351", "1347–1351", "黑死病席卷欧洲，成为《十日谈》叙事背景", "Black Death sweeps Europe; frames Boccaccio's Decameron"]
+  ],
+  moves: ["chivalry", "vernacular"],
+  authors: [
+    { name:{zh:"《贝奥武夫》诗人",en:"The Beowulf Poet"}, lang:"en", life:"c. 8th–10th c.", tags:["chivalry"],
+      note:{zh:"古英语现存最宏大的头韵英雄史诗，以贝奥武夫斩杀格伦德尔与火龙书写日耳曼英雄伦理与无常哀歌。", en:"Monumental Old English alliterative epic weaving Germanic heroic code with elegiac awareness of mortality."},
+      works:[{y:975,yZh:"约 8–10 世纪",yEn:"c. 8th–10th c.",en:"Beowulf",zh:"贝奥武夫"}]},
+    { name:{zh:"《罗兰之歌》",en:"The Song of Roland"}, lang:"fr", life:"c. 1100", tags:["chivalry"],
+      note:{zh:"法兰西武功歌（chanson de geste）的巅峰，以隆塞斯瓦列斯山口之战歌颂封建效忠与基督教骑士精神。", en:"Summit of the Old French chanson de geste, immortalizing feudal loyalty and sacrifice at Roncevaux Pass."},
+      works:[{y:1100,yZh:"约 1100",yEn:"c. 1100",en:"The Song of Roland",orig:"La Chanson de Roland",zh:"罗兰之歌"}]},
+    { name:{zh:"克雷蒂安·德·特鲁瓦",en:"Chrétien de Troyes"}, lang:"fr", life:"fl. 1160–1190", tags:["chivalry"],
+      note:{zh:"亚瑟王骑士传奇的奠基人，引入兰斯洛特与圣杯母题，将宫廷爱情与骑士道德试炼融为一体。", en:"Architect of Arthurian romance who introduced Lancelot and the Holy Grail, blending courtly love with ethical quest."},
+      works:[{y:1177,yZh:"约 1177",yEn:"c. 1177",en:"Lancelot, the Knight of the Cart",orig:"Lancelot, le Chevalier de la Charrette",zh:"大车骑士兰斯洛特"},{y:1185,yZh:"约 1185",yEn:"c. 1185",en:"Perceval, the Story of the Grail",orig:"Perceval, le Conte du Graal",zh:"圣杯的故事"}]},
+    { name:{zh:"玛丽·德·法兰西",en:"Marie de France"}, lang:"fr", life:"fl. 1160–1215", tags:["chivalry"],
+      note:{zh:"最早具名的法语女诗人，以精巧短小的“布列塔尼抒情故事诗”（lais）书写秘密爱情与凯尔特奇幻。", en:"Earliest named female French poet, crafting concise Breton lais of secret love, wit, and Celtic marvels."},
+      works:[{y:1175,yZh:"约 1175",yEn:"c. 1175",en:"Lais of Marie de France",orig:"Lais",zh:"玛丽·德·法兰西叙事诗集"}]},
+    { name:{zh:"《尼伯龙根之歌》",en:"The Nibelungenlied"}, lang:"de", life:"c. 1200", tags:["chivalry"],
+      note:{zh:"中古高地德语英雄史诗，通过齐格弗里德之死与克里姆希尔特的惨烈复仇展现宫廷表象下的宿命悲剧。", en:"Middle High German epic contrasting chivalric splendor with the ruthless vengeance of Kriemhild."},
+      works:[{y:1200,yZh:"约 1200",yEn:"c. 1200",en:"The Nibelungenlied",orig:"Das Nibelungenlied",zh:"尼伯龙根之歌"}]},
+    { name:{zh:"斯诺里·斯图卢松",en:"Snorri Sturluson"}, lang:"nordic", life:"1179–1241", tags:["chivalry"],
+      note:{zh:"冰岛史学家与诗人，撰《散文埃达》保存了北欧创世神话、众神黄昏与古诺尔斯诗学。", en:"Icelandic historian and skald whose Prose Edda preserved Norse mythology and Old Norse poetic craft."},
+      works:[{y:1220,yZh:"约 1220",yEn:"c. 1220",en:"Prose Edda",orig:"Snorra Edda",zh:"散文埃达"}]},
+    { name:{zh:"托马斯·阿奎那",en:"Thomas Aquinas"}, lang:"latin", life:"1225–1274", tags:["latin_gold"],
+      note:{zh:"经院哲学集大成者，融汇亚里士多德理性与基督教神学，为但丁《神曲》提供了严密的宇宙与伦理架构。", en:"Summit of Scholasticism, synthesizing Aristotelian reason with Christian theology and underpinning Dante's cosmos."},
+      works:[{y:1273,yZh:"1265–1274",yEn:"1265–1274",en:"Summa Theologiae",zh:"神学大全"}]},
+    { name:{zh:"但丁·阿利吉耶里",en:"Dante Alighieri"}, lang:"it", life:"1265–1321", tags:["vernacular","epic"],
+      note:{zh:"“中世纪最后一位诗人，新时代最初一位诗人”，以托斯卡纳方言与三韵句写就《神曲》，总括中世纪神学与政治激情。", en:"Bridged medieval theology and modern subjectivity in the Divine Comedy, elevating Tuscan Italian to epic majesty."},
+      works:[{y:1294,yZh:"1294",yEn:"1294",en:"The New Life",orig:"La Vita Nuova",zh:"新生"},{y:1320,yZh:"1308–1320",yEn:"1308–1320",en:"The Divine Comedy",orig:"La Divina Commedia",zh:"神曲"}]},
+    { name:{zh:"乔瓦尼·薄伽丘",en:"Giovanni Boccaccio"}, lang:"it", life:"1313–1375", tags:["vernacular","humanism"],
+      note:{zh:"以黑死病避难框架串联百则世俗故事，《十日谈》以机智与人情打破中世纪禁欲主义，开创欧洲近代短篇小说。", en:"Framed 100 witty, earthy tales against the Black Death in The Decameron, founding modern European prose fiction."},
+      works:[{y:1353,yZh:"1349–1353",yEn:"1349–1353",en:"The Decameron",orig:"Il Decamerone",zh:"十日谈"}]},
+    { name:{zh:"杰弗里·乔叟",en:"Geoffrey Chaucer"}, lang:"en", life:"c. 1343–1400", tags:["vernacular"],
+      note:{zh:"“英国诗歌之父”，以朝圣旅途汇聚骑士、磨坊主与巴斯妇等各阶层声音，《坎特伯雷故事集》展现鲜活的多声部社会众生相。", en:"'Father of English Poetry' whose Canterbury Tales assembled a polyphonic cross-section of medieval English society."},
+      works:[{y:1387,yZh:"约 1387–1400",yEn:"c. 1387–1400",en:"The Canterbury Tales",zh:"坎特伯雷故事集"}]}
+  ]
+},
+{
+  id: "renaissance", roman: "III", axisStart: "1350", startYear: 1350, endYear: 1660, c: "--e3",
+  title: { zh: "文艺复兴与宗教改革", en: "Renaissance & Reformation" },
+  short: { zh: "文艺复兴", en: "Renaissance" },
+  span: { zh: "1350 – 1660", en: "1350 – 1660" },
+  bg: {
+    zh: "从意大利城邦的人文主义复兴起步，经古腾堡印刷术与地理大发现扩散至全欧。宗教改革打破了罗马教廷的垄断，推动了各民族方言圣经与散文的成熟；莎士比亚、塞万提斯、蒙田与弥尔顿则以空前的深度探索了现代自我、怀疑精神与悲剧崇高。",
+    en: "Ignited by Italian humanism and accelerated by Gutenberg's press and oceanic voyages, the Renaissance reinvented classical form across Europe. The Reformation forged vernacular prose, while Montaigne, Shakespeare, Cervantes, and Milton probed modern interiority, skepticism, and epic ambition."
+  },
+  sync: {
+    zh: "【媒介传播】1450 年古腾堡金属活字印刷术彻底改写欧洲知识生产，促成方言圣经、人文主义廉价本与商业剧场剧本的广泛流通。【同期坐标】对应中国明代至晚明商业出版革命（汤显祖与莎士比亚同卒于 1616 年，《金瓶梅》与《堂吉诃德》同期问世）及北美早期清教殖民书写（1607 起）。",
+    en: "[Material Media] Gutenberg's movable-type press (c. 1450) revolutionized literacy, vernacular Bibles, and printed drama. [Global Sync] Synchronized with Ming China's commercial woodblock boom (Tang Xianzu and Shakespeare both died in 1616; Jin Ping Mei paralleled Don Quixote) and early Colonial Puritan writing in America (from 1607)."
+  },
+  events: [
+    ["1341", "1341", "彼特拉克在罗马加冕桂冠诗人", "Petrarch crowned Poet Laureate in Rome"],
+    ["约 1450", "c. 1450", "古腾堡在美因茨发明金属活字印刷术", "Johannes Gutenberg develops movable-type printing in Mainz"],
+    ["1492", "1492", "哥伦布抵达美洲，大西洋视野开启", "Columbus reaches the Americas; transatlantic era opens"],
+    ["1517", "1517", "马丁·路德发表《九十五条论纲》，宗教改革爆发", "Martin Luther's 95 Theses spark the Protestant Reformation"],
+    ["1599", "1599", "伦敦环球剧场落成，莎士比亚四大悲剧时期开启", "Globe Theatre opens in London; Shakespeare's great tragedies"],
+    ["1605", "1605", "塞万提斯《堂吉诃德》第一部出版", "Cervantes publishes Part I of Don Quixote"],
+    ["1616", "1616", "莎士比亚与塞万提斯同年逝世（中国汤显祖亦卒于此年）", "Deaths of Shakespeare and Cervantes (and Tang Xianzu in China)"]
+  ],
+  moves: ["humanism", "reformation", "elizabethan"],
+  authors: [
+    { name:{zh:"弗朗切斯科·彼特拉克",en:"Petrarch"}, lang:"it", life:"1304–1374", tags:["humanism"],
+      note:{zh:"“人文主义之父”，以致劳拉的《歌集》确立意大利十四行诗体，塑造了全欧文艺复兴爱情诗范式。", en:"'Father of Humanism' whose Canzoniere to Laura perfected the sonnet and shaped European love poetry for centuries."},
+      works:[{y:1374,yZh:"1374 定稿",yEn:"1374",en:"Canzoniere (Songbook)",orig:"Il Canzoniere",zh:"歌集"}]},
+    { name:{zh:"尼科洛·马基雅维利",en:"Niccolò Machiavelli"}, lang:"it", life:"1469–1527", tags:["humanism"],
+      note:{zh:"以冷峻犀利的散文将政治学从神学道德中剥离，《君主论》成为近代现实政治思想的奠基文本。", en:"Separated political realism from moral theology in The Prince, inaugurating modern political prose."},
+      works:[{y:1513,yZh:"1513 著（1532 刊）",yEn:"1513 (pub. 1532)",en:"The Prince",orig:"Il Principe",zh:"君主论"}]},
+    { name:{zh:"阿里奥斯托",en:"Ludovico Ariosto"}, lang:"it", life:"1474–1533", tags:["humanism"],
+      note:{zh:"以华丽反讽的八行诗体写就《疯狂的罗兰》，将中世纪骑士传奇转化为文艺复兴的瑰丽幻想史诗。", en:"Transformed medieval chivalric romance into dazzling, ironic Renaissance fantasy in Orlando Furioso."},
+      works:[{y:1516,yZh:"1516（1532 增订）",yEn:"1516 (rev. 1532)",en:"Orlando Furioso",zh:"疯狂的罗兰"}]},
+    { name:{zh:"伊拉斯谟",en:"Desiderius Erasmus"}, lang:"latin", life:"1466–1536", tags:["humanism","reformation"],
+      note:{zh:"北方人文主义领袖，《愚人颂》以优雅的拉丁语反讽教会腐败与经院学究，倡导宽容与学术复兴。", en:"Prince of Northern Humanists whose In Praise of Folly satirized ecclesiastical corruption with sparkling Latin irony."},
+      works:[{y:1511,yZh:"1511",yEn:"1511",en:"In Praise of Folly",orig:"Moriae Encomium",zh:"愚人颂"}]},
+    { name:{zh:"马丁·路德",en:"Martin Luther"}, lang:"de", life:"1483–1546", tags:["reformation"],
+      note:{zh:"宗教改革领袖，其德语《圣经》译本以鲜活口语确立了现代标准德语的书面根基。", en:"Reformation leader whose vivid German translation of the Bible forged the foundation of modern literary German."},
+      works:[{y:1522,yZh:"1522 / 1534",yEn:"1522 / 1534",en:"Luther Bible",orig:"Lutherbibel",zh:"路德德语圣经"}]},
+    { name:{zh:"弗朗索瓦·拉伯雷",en:"François Rabelais"}, lang:"fr", life:"c. 1494–1553", tags:["humanism"],
+      note:{zh:"以狂欢化、百科全书式的巨人喜剧《巨人传》嘲讽中世纪禁欲与教条，歌颂德廉美修道院“做你所愿”。", en:"Unleashed carnivalesque exuberance and humanist erudition in Gargantua and Pantagruel."},
+      works:[{y:1532,yZh:"1532–1564",yEn:"1532–1564",en:"Gargantua and Pantagruel",orig:"Gargantua et Pantagruel",zh:"巨人传"}]},
+    { name:{zh:"米歇尔·德·蒙田",en:"Michel de Montaigne"}, lang:"fr", life:"1533–1592", tags:["humanism"],
+      note:{zh:"现代随笔（essais）体裁的开创者，以“我知道什么？”的温和怀疑精神探索自我、死亡与文化相对主义。", en:"Invented the modern essay, probing selfhood, mortality, and cultural relativism with humane skepticism ('Que sais-je?')."},
+      works:[{y:1580,yZh:"1580（1588 增订）",yEn:"1580 (rev. 1588)",en:"Essays",orig:"Essais",zh:"随笔集"}]},
+    { name:{zh:"埃德蒙·斯宾塞",en:"Edmund Spenser"}, lang:"en", life:"c. 1552–1599", tags:["humanism","reformation"],
+      note:{zh:"以独创的斯宾塞诗节写就新教骑士寓言史诗《仙后》，将英国诗歌的音乐性推向新高度。", en:"Crafted the Protestant chivalric allegory The Faerie Queene in his lush, musical Spenserian stanza."},
+      works:[{y:1590,yZh:"1590–1596",yEn:"1590–1596",en:"The Faerie Queene",zh:"仙后"}]},
+    { name:{zh:"克里斯托弗·马洛",en:"Christopher Marlowe"}, lang:"en", life:"1564–1593", tags:["elizabethan"],
+      note:{zh:"以磅礴的无韵诗塑造浮士德博士与帖木儿等“逾越者”悲剧，直接为莎士比亚开辟道路。", en:"Pioneered thunderous blank-verse tragedy of overreachers in Doctor Faustus, paving the way for Shakespeare."},
+      works:[{y:1592,yZh:"约 1592",yEn:"c. 1592",en:"Doctor Faustus",zh:"浮士德博士的悲剧"}]},
+    { name:{zh:"威廉·莎士比亚",en:"William Shakespeare"}, lang:"en", life:"1564–1616", tags:["elizabethan","humanism"],
+      note:{zh:"西方正典的中心，在三十七部戏剧与一百五十四首十四行诗中穷尽了人性的深渊、喜剧的欢愉与语言的潜能。", en:"Center of the Western canon; his 37 plays and 154 sonnets plumbed human interiority, history, and linguistic invention."},
+      works:[{y:1601,yZh:"约 1601",yEn:"c. 1601",en:"Hamlet",zh:"哈姆雷特"},{y:1605,yZh:"约 1605",yEn:"c. 1605",en:"King Lear",zh:"李尔王"},{y:1611,yZh:"约 1611",yEn:"c. 1611",en:"The Tempest",zh:"暴风雨"}]},
+    { name:{zh:"米格尔·德·塞万提斯",en:"Miguel de Cervantes"}, lang:"es", life:"1547–1616", tags:["humanism","reformation"],
+      note:{zh:"《堂吉诃德》以戏仿骑士传奇的方式开创了现代欧洲长篇小说与元小说，展现理想主义与现实的永恒张力。", en:"Invented the modern European novel and metafiction in Don Quixote, balancing comic parody with tragic idealism."},
+      works:[{y:1605,yZh:"1605 / 1615",yEn:"1605 / 1615",en:"Don Quixote",orig:"Don Quijote de la Mancha",zh:"堂吉诃德"}]},
+    { name:{zh:"洛佩·德·维加",en:"Lope de Vega"}, lang:"es", life:"1562–1635", tags:["elizabethan"],
+      note:{zh:"西班牙黄金世纪多产剧作家，打破古典三一律，融合悲喜元素，《羊泉村》歌颂民众反抗暴政的集体尊严。", en:"Prolific architect of Spanish Golden Age drama who fused tragic and comic modes in Fuenteovejuna."},
+      works:[{y:1619,yZh:"1619 刊",yEn:"1619",en:"Fuenteovejuna",zh:"羊泉村"}]},
+    { name:{zh:"卡尔德隆·德·拉·巴尔卡",en:"Pedro Calderón de la Barca"}, lang:"es", life:"1600–1681", tags:["reformation","elizabethan"],
+      note:{zh:"西班牙巴洛克戏剧巅峰，《人生如梦》以深邃哲思探讨自由意志、幻觉与命运。", en:"Master of Spanish Baroque drama whose Life Is a Dream meditates on free will, illusion, and sovereignty."},
+      works:[{y:1635,yZh:"1635",yEn:"1635",en:"Life Is a Dream",orig:"La vida es sueño",zh:"人生如梦"}]},
+    { name:{zh:"约翰·多恩",en:"John Donne"}, lang:"en", life:"1572–1631", tags:["reformation"],
+      note:{zh:"英国玄学派诗歌领袖，以奇崛理智的“奇喻”（conceit）将情欲与宗教虔诚熔于一炉，深远影响艾略特。", en:"Leader of the Metaphysical poets, fusing intellectual wit, erotic immediacy, and devotional urgency."},
+      works:[{y:1633,yZh:"1633 遗作刊",yEn:"1633",en:"Songs and Sonnets & Holy Sonnets",zh:"歌与十四行诗 / 神圣十四行诗"}]},
+    { name:{zh:"约翰·弥尔顿",en:"John Milton"}, lang:"en", life:"1608–1674", tags:["reformation","epic"],
+      note:{zh:"失明后口述完成基督教史诗《失乐园》，以宏伟拉丁化句式“为上帝对人的作为辩护”，并写就出版自由名篇《论出版自由》。", en:"Composed Paradise Lost in blindness to 'justify the ways of God to men,' crowning the Renaissance epic tradition."},
+      works:[{y:1644,yZh:"1644",yEn:"1644",en:"Areopagitica",zh:"论出版自由"},{y:1667,yZh:"1667",yEn:"1667",en:"Paradise Lost",zh:"失乐园"}]}
+  ]
+},
+{
+  id: "enlightenment", roman: "IV", axisStart: "1660", startYear: 1660, endYear: 1789, c: "--e4",
+  title: { zh: "新古典主义与启蒙时代", en: "Neoclassicism & the Enlightenment" },
+  short: { zh: "启蒙时代", en: "Enlightenment" },
+  span: { zh: "1660 – 1789", en: "1660 – 1789" },
+  bg: {
+    zh: "从英国复辟与路易十四宫廷古典主义出发，18 世纪的欧洲进入高扬理性、科学、宽容与社会契约的启蒙时代。法国启蒙哲人以百科全书与哲理小说撼动旧制度，而英国则在咖啡馆报刊与商业出版的土壤中催生了现代长篇小说的全面兴起。",
+    en: "Moving from French courtly Neoclassicism to the eighteenth-century Age of Reason, European writers championed empirical science, religious toleration, and civic critique. French philosophes challenged the Ancien Régime through encyclopedias and satire, while Britain's expanding print public birthed the modern realist novel."
+  },
+  sync: {
+    zh: "【媒介传播】巴黎沙龙、伦敦咖啡馆、定期期刊（《旁观者》）与《百科全书》构建起哈贝马斯所称的“资产阶级公共领域”。【同期坐标】对应中国康乾盛世《桃花扇》《聊斋志异》《儒林外史》《红楼梦》，以及北美理性与革命时期（富兰克林、潘恩、杰斐逊）。",
+    en: "[Material Media] Parisian salons, London coffeehouses, periodicals (The Spectator), and the Encyclopédie forged the modern public sphere. [Global Sync] Contemporaneous with High Qing masterpieces (Dream of the Red Chamber, The Scholars) and the American Age of Reason & Revolution (Franklin, Paine, Jefferson)."
+  },
+  events: [
+    ["1660", "1660", "英国王政复辟，路易十四亲政，法国古典主义盛期", "English Restoration; Louis XIV's personal rule begins"],
+    ["1687", "1687", "牛顿发表《自然哲学的数学原理》", "Isaac Newton publishes Principia Mathematica"],
+    ["1719", "1719", "笛福出版《鲁滨逊漂流记》，现代英语小说兴起", "Defoe publishes Robinson Crusoe"],
+    ["1751–1772", "1751–1772", "狄德罗主编《百科全书》陆续出版", "Diderot & d'Alembert publish the Encyclopédie"],
+    ["1755", "1755", "里斯本大地震动摇乐观主义；约翰逊出版《英语词典》", "Lisbon Earthquake; Samuel Johnson's Dictionary"],
+    ["1762", "1762", "卢梭出版《社会契约论》与《爱弥儿》", "Rousseau publishes The Social Contract and Émile"],
+    ["1789", "1789", "法国大革命爆发，启蒙时代转入浪漫主义", "French Revolution begins; transition to Romanticism"]
+  ],
+  moves: ["neoclassic", "enlighten", "novel_rise"],
+  authors: [
+    { name:{zh:"皮埃尔·高乃依",en:"Pierre Corneille"}, lang:"fr", life:"1606–1684", tags:["neoclassic"],
+      note:{zh:"法国古典主义悲剧奠基人，《熙德》以荣誉与爱情的激烈冲突确立理性战胜激情的英雄范式。", en:"Founder of French neoclassical tragedy, dramatizing the heroic clash between aristocratic honor and love in Le Cid."},
+      works:[{y:1637,yZh:"1637",yEn:"1637",en:"Le Cid",zh:"熙德"}]},
+    { name:{zh:"让·拉辛",en:"Jean Racine"}, lang:"fr", life:"1639–1699", tags:["neoclassic"],
+      note:{zh:"以极致精炼的亚历山大诗行与三一律剖析毁灭性的情欲，《费德尔》代表法国古典悲剧的最高艺术纯净度。", en:"Achieved austere tragic perfection in Alexandrine verse, dissecting consuming passion in Phèdre."},
+      works:[{y:1677,yZh:"1677",yEn:"1677",en:"Phèdre",zh:"费德尔"}]},
+    { name:{zh:"莫里哀",en:"Molière"}, lang:"fr", life:"1622–1673", tags:["neoclassic"],
+      note:{zh:"欧洲古典喜剧大师，以《伪君子》《悭吝人》《恨世者》犀利讽刺宗教虚伪、贪婪与贵族矫饰。", en:"Supreme comic dramatist whose Tartuffe and The Misanthrope exposed religious hypocrisy and social affectation."},
+      works:[{y:1664,yZh:"1664",yEn:"1664",en:"Tartuffe",zh:"伪君子"},{y:1666,yZh:"1666",yEn:"1666",en:"The Misanthrope",orig:"Le Misanthrope",zh:"恨世者"}]},
+    { name:{zh:"约翰·班扬",en:"John Bunyan"}, lang:"en", life:"1628–1688", tags:["reformation","novel_rise"],
+      note:{zh:"清教徒补锅匠在狱中写成宗教寓言《天路历程》，以质朴圣经英语塑造了影响英美数代读者的朝圣叙事。", en:"Puritan tinker who wrote The Pilgrim's Progress in prison, shaping plain-style prose across Britain and America."},
+      works:[{y:1678,yZh:"1678",yEn:"1678",en:"The Pilgrim's Progress",zh:"天路历程"}]},
+    { name:{zh:"丹尼尔·笛福",en:"Daniel Defoe"}, lang:"en", life:"1660–1731", tags:["novel_rise"],
+      note:{zh:"新闻记者出身，《鲁滨逊漂流记》以账簿般的写实细节塑造了现代经济个人主义与殖民冒险原型。", en:"Journalist who forged modern circumstantial realism and economic individualism in Robinson Crusoe."},
+      works:[{y:1719,yZh:"1719",yEn:"1719",en:"Robinson Crusoe",zh:"鲁滨逊漂流记"},{y:1722,yZh:"1722",yEn:"1722",en:"Moll Flanders",zh:"摩尔·弗兰德斯"}]},
+    { name:{zh:"乔纳森·斯威夫特",en:"Jonathan Swift"}, lang:"en", life:"1667–1745", tags:["enlighten"],
+      note:{zh:"英语世界最辛辣的讽刺大师，《格列佛游记》与《一个温和的建议》无情揭露人性傲慢与殖民剥削。", en:"Fiercest satirist in English; Gulliver's Travels and A Modest Proposal indicted human pride and colonial cruelty."},
+      works:[{y:1726,yZh:"1726",yEn:"1726",en:"Gulliver's Travels",zh:"格列佛游记"},{y:1729,yZh:"1729",yEn:"1729",en:"A Modest Proposal",zh:"一个温和的建议"}]},
+    { name:{zh:"亚历山大·蒲柏",en:"Alexander Pope"}, lang:"en", life:"1688–1744", tags:["neoclassic","enlighten"],
+      note:{zh:"英国新古典主义诗歌领袖，以精警的英雄双韵体写就《夺发记》与《论人》，将讽刺与哲理熔于一炉。", en:"Master of the heroic couplet whose mock-epic The Rape of the Lock epitomized Augustan wit and balance."},
+      works:[{y:1712,yZh:"1712（1714 增订）",yEn:"1712 (rev. 1714)",en:"The Rape of the Lock",zh:"夺发记"},{y:1733,yZh:"1733–1734",yEn:"1733–1734",en:"An Essay on Man",zh:"论人"}]},
+    { name:{zh:"塞缪尔·约翰逊",en:"Samuel Johnson"}, lang:"en", life:"1709–1784", tags:["neoclassic","enlighten"],
+      note:{zh:"18 世纪英国文坛泰斗，编撰里程碑式的《英语词典》并著《诗人传》，奠定现代英语文学批评传统。", en:"Towering lexicographer and critic whose Dictionary and Lives of the Poets anchored English literary criticism."},
+      works:[{y:1755,yZh:"1755",yEn:"1755",en:"A Dictionary of the English Language",zh:"英语词典"},{y:1759,yZh:"1759",yEn:"1759",en:"Rasselas",zh:"拉塞拉斯"}]},
+    { name:{zh:"伏尔泰",en:"Voltaire"}, lang:"fr", life:"1694–1778", tags:["enlighten"],
+      note:{zh:"法国启蒙运动的旗手，《老实人》以轻快犀利的讽刺粉碎盲目乐观主义，终生为理性与宗教宽容奔走。", en:"Champion of Enlightenment reason and toleration; Candide demolished complacent optimism with razor-sharp wit."},
+      works:[{y:1759,yZh:"1759",yEn:"1759",en:"Candide",zh:"老实人"}]},
+    { name:{zh:"让-雅克·卢梭",en:"Jean-Jacques Rousseau"}, lang:"fr", life:"1712–1778", tags:["enlighten","romantic"],
+      note:{zh:"启蒙思想家却又开启了浪漫主义：《社会契约论》重塑现代民主，《忏悔录》则高扬自然情感与个体独特性。", en:"Bridged Enlightenment and Romanticism: The Social Contract reshaped politics while Confessions elevated authentic feeling."},
+      works:[{y:1762,yZh:"1762",yEn:"1762",en:"The Social Contract",orig:"Du contrat social",zh:"社会契约论"},{y:1782,yZh:"1782 遗作刊",yEn:"1782",en:"Confessions",orig:"Les Confessions",zh:"忏悔录"}]},
+    { name:{zh:"德尼·狄德罗",en:"Denis Diderot"}, lang:"fr", life:"1713–1784", tags:["enlighten","novel_rise"],
+      note:{zh:"《百科全书》主编，其对话体杰作《拉摩的侄儿》以惊人的现代性探讨道德犬儒与艺术天才的分裂。", en:"Chief editor of the Encyclopédie whose dazzling dialogue Rameau's Nephew anticipated modern ironic consciousness."},
+      works:[{y:1761,yZh:"1761 著（1805 刊）",yEn:"1761 (pub. 1805)",en:"Rameau's Nephew",orig:"Le Neveu de Rameau",zh:"拉摩的侄儿"}]},
+    { name:{zh:"亨利·菲尔丁",en:"Henry Fielding"}, lang:"en", life:"1707–1754", tags:["novel_rise"],
+      note:{zh:"将长篇小说定义为“散文滑稽史诗”，《汤姆·琼斯》以宏阔的全知视角与喜剧结构展现 18 世纪英国社会全景。", en:"Defined the novel as a 'comic epic poem in prose,' crafting a panoramic social comedy in Tom Jones."},
+      works:[{y:1749,yZh:"1749",yEn:"1749",en:"The History of Tom Jones",zh:"汤姆·琼斯"}]},
+    { name:{zh:"劳伦斯·斯特恩",en:"Laurence Sterne"}, lang:"en", life:"1713–1768", tags:["novel_rise"],
+      note:{zh:"《项狄传》以时空错置、空白页与滔滔离题戏弄叙事成规，比现代主义与后现代元小说早了近两百年。", en:"Subverted linear narrative with digressions and typographic play in Tristram Shandy, anticipating postmodern metafiction."},
+      works:[{y:1759,yZh:"1759–1767",yEn:"1759–1767",en:"Tristram Shandy",zh:"项狄传"}]},
+    { name:{zh:"戈特霍尔德·莱辛",en:"Gotthold Ephraim Lessing"}, lang:"de", life:"1729–1781", tags:["enlighten"],
+      note:{zh:"德国启蒙美学与市民悲剧奠基人，《拉奥孔》辨析诗画界限，《智者纳坦》谱写宗教宽容赞歌。", en:"Founder of German Enlightenment criticism; Laocoön distinguished poetry from visual art, and Nathan the Wise pleaded for toleration."},
+      works:[{y:1766,yZh:"1766",yEn:"1766",en:"Laocoön",orig:"Laokoon",zh:"拉奥孔"},{y:1779,yZh:"1779",yEn:"1779",en:"Nathan the Wise",orig:"Nathan der Weise",zh:"智者纳坦"}]}
+  ]
+},
+{
+  id: "romanticism", roman: "V", axisStart: "1789", startYear: 1789, endYear: 1848, c: "--e5",
+  title: { zh: "浪漫主义时期", en: "Romanticism" },
+  short: { zh: "浪漫主义", en: "Romanticism" },
+  span: { zh: "1789 – 1848", en: "1789 – 1848" },
+  bg: {
+    zh: "法国大革命、拿破仑战争与工业革命剧烈重塑了欧洲。浪漫主义反叛启蒙机械理性，高扬想象力、自然崇高、个体激情与民族民间传统。从德意志狂飙突进、英国湖畔与积极浪漫派，到法国雨果、俄国普希金与波兰密茨凯维奇，浪漫主义成为席卷全欧的文化革命。",
+    en: "Forged amid the French Revolution, Napoleonic upheavals, and industrialization, Romanticism rebelled against mechanistic rationalism to exalt imagination, the natural sublime, individual passion, and national folklore—sweeping from Germany and Britain across France, Italy, Poland, and Russia."
+  },
+  sync: {
+    zh: "【媒介传播】蒸汽印刷机与廉价平装书催生了大众阅读市场，抒情诗集、历史小说与哥特畅销书使“天才作家”成为现代文化明星。【同期坐标】对应中国晚清嘉道危机（龚自珍《己亥杂诗》）与美国浪漫主义及超验主义（爱默生、梭罗、坡、霍桑）。",
+    en: "[Material Media] Steam-powered presses and circulating libraries created mass readerships, turning poets and historical novelists into modern celebrities. [Global Sync] Contemporaneous with Late Qing crisis poetics (Gong Zizhen) and American Romanticism & Transcendentalism (Emerson, Thoreau, Poe, Hawthorne)."
+  },
+  events: [
+    ["1774", "1774", "歌德《少年维特的烦恼》出版，引发全欧狂飙突进热潮", "Goethe's Sorrows of Young Werther sparks Sturm und Drang"],
+    ["1789", "1789", "攻占巴士底狱，法国大革命爆发", "Storming of the Bastille; French Revolution"],
+    ["1798", "1798", "华兹华斯与柯勒律治合出《抒情歌谣集》", "Wordsworth & Coleridge publish Lyrical Ballads"],
+    ["1808", "1808", "歌德《浮士德》第一部出版", "Goethe publishes Faust, Part I"],
+    ["1818", "1818", "玛丽·雪莱出版《弗兰肯斯坦》", "Mary Shelley publishes Frankenstein"],
+    ["1830", "1830", "雨果《欧那尼》首演，法国浪漫派战胜古典派", "Premiere of Hugo's Hernani; Romantic triumph in Paris"],
+    ["1848", "1848", "欧洲 1848 年革命，浪漫理想转向现实主义", "Revolutions of 1848 across Europe; turn toward Realism"]
+  ],
+  moves: ["romantic", "gothic"],
+  authors: [
+    { name:{zh:"约翰·沃尔夫冈·冯·歌德",en:"Johann Wolfgang von Goethe"}, lang:"de", life:"1749–1832", tags:["romantic"],
+      note:{zh:"德语文学的最高峰，兼具狂飙突进激情与魏玛古典气象，《浮士德》总结了现代人永不止息的求索，并提出“世界文学”概念。", en:"Titan of German letters who coined 'World Literature' (Weltliteratur) and synthesized modern striving in Faust."},
+      works:[{y:1774,yZh:"1774",yEn:"1774",en:"The Sorrows of Young Werther",orig:"Die Leiden des jungen Werthers",zh:"少年维特的烦恼"},{y:1808,yZh:"1808 / 1832",yEn:"1808 / 1832",en:"Faust",zh:"浮士德"}]},
+    { name:{zh:"弗里德里希·席勒",en:"Friedrich Schiller"}, lang:"de", life:"1759–1805", tags:["romantic"],
+      note:{zh:"歌德挚友，以《强盗》《威廉·退尔》歌颂自由反抗，并以《审美教育书简》奠定现代美育哲学。", en:"Dramatist of liberty (The Robbers, William Tell) and aesthetic philosopher of human freedom."},
+      works:[{y:1781,yZh:"1781",yEn:"1781",en:"The Robbers",orig:"Die Räuber",zh:"强盗"},{y:1804,yZh:"1804",yEn:"1804",en:"William Tell",orig:"Wilhelm Tell",zh:"威廉·退尔"}]},
+    { name:{zh:"威廉·布莱克",en:"William Blake"}, lang:"en", life:"1757–1827", tags:["romantic"],
+      note:{zh:"版画家与先知诗人，自刻彩印《天真与经验之歌》，以炽热的神秘象征批判“黑暗的撒旦磨坊”。", en:"Visionary engraver-poet who illuminated Songs of Innocence and of Experience to indict industrial conformity."},
+      works:[{y:1794,yZh:"1789 / 1794",yEn:"1789 / 1794",en:"Songs of Innocence and of Experience",zh:"天真与经验之歌"}]},
+    { name:{zh:"威廉·华兹华斯",en:"William Wordsworth"}, lang:"en", life:"1770–1850", tags:["romantic"],
+      note:{zh:"英国浪漫主义奠基人，主张以普通人日常语言抒写自然中的沉思与记忆，《序曲》开创现代自传长诗。", en:"Co-founder of English Romanticism who elevated ordinary speech and nature's moral memory in The Prelude."},
+      works:[{y:1798,yZh:"1798",yEn:"1798",en:"Lyrical Ballads",zh:"抒情歌谣集"},{y:1850,yZh:"1850 遗作刊",yEn:"1850",en:"The Prelude",zh:"序曲"}]},
+    { name:{zh:"塞缪尔·泰勒·柯勒律治",en:"Samuel Taylor Coleridge"}, lang:"en", life:"1772–1834", tags:["romantic"],
+      note:{zh:"以《老水手行》《忽必烈汗》展现超自然奇幻想象，其《文学传记》奠定浪漫主义想象力批评理论。", en:"Master of the supernatural sublime (Rime of the Ancient Mariner) and theorist of the poetic imagination."},
+      works:[{y:1798,yZh:"1798",yEn:"1798",en:"The Rime of the Ancient Mariner",zh:"老水手行"},{y:1817,yZh:"1817",yEn:"1817",en:"Biographia Literaria",zh:"文学传记"}]},
+    { name:{zh:"乔治·戈登·拜伦",en:"Lord Byron"}, lang:"en", life:"1788–1824", tags:["romantic"],
+      note:{zh:"塑造了忧郁反叛的“拜伦式英雄”，《唐璜》以辛辣机智的八行诗体讽刺欧洲权贵，最终献身希腊独立战争。", en:"Created the brooding 'Byronic hero,' satirized Europe in Don Juan, and died supporting Greek independence."},
+      works:[{y:1812,yZh:"1812–1818",yEn:"1812–1818",en:"Childe Harold's Pilgrimage",zh:"恰尔德·哈罗尔德游记"},{y:1819,yZh:"1819–1824",yEn:"1819–1824",en:"Don Juan",zh:"唐璜"}]},
+    { name:{zh:"珀西·比希·雪莱",en:"Percy Bysshe Shelley"}, lang:"en", life:"1792–1822", tags:["romantic"],
+      note:{zh:"激进理想主义诗人，称诗人为“世界未经公认的立法者”，以《西风颂》与《解放了的普罗米修斯》歌颂革命再生。", en:"Radical lyricist who called poets 'the unacknowledged legislators of the world' in transcendent odes of renewal."},
+      works:[{y:1819,yZh:"1819",yEn:"1819",en:"Ode to the West Wind",zh:"西风颂"},{y:1820,yZh:"1820",yEn:"1820",en:"Prometheus Unbound",zh:"解放了的普罗米修斯"}]},
+    { name:{zh:"约翰·济慈",en:"John Keats"}, lang:"en", life:"1795–1821", tags:["romantic"],
+      note:{zh:"年仅二十五岁早逝，却以《夜莺颂》《希腊古瓮颂》及“消极能力”书信留下英语世界最丰饶感性的颂诗。", en:"Died at twenty-five after composing the supreme English odes of sensuous beauty, mortality, and 'negative capability.'"},
+      works:[{y:1819,yZh:"1819",yEn:"1819",en:"Ode to a Nightingale & Ode on a Grecian Urn",zh:"夜莺颂 / 希腊古瓮颂"}]},
+    { name:{zh:"简·奥斯汀",en:"Jane Austen"}, lang:"en", life:"1775–1817", tags:["gothic"],
+      note:{zh:"与浪漫主义同期却保持古典节制与精微反讽，《傲慢与偏见》以自由间接引语将世态小说推向完美。", en:"Perfected free indirect discourse and ironic social comedy in Pride and Prejudice during the height of Romanticism."},
+      works:[{y:1813,yZh:"1813",yEn:"1813",en:"Pride and Prejudice",zh:"傲慢与偏见"},{y:1815,yZh:"1815",yEn:"1815",en:"Emma",zh:"爱玛"}]},
+    { name:{zh:"玛丽·雪莱",en:"Mary Shelley"}, lang:"en", life:"1797–1851", tags:["gothic","romantic"],
+      note:{zh:"十九岁写就《弗兰肯斯坦》，以哥特恐怖反思科学僭越与创造者的伦理责任，被公认为现代科幻小说之母。", en:"Wrote Frankenstein at nineteen, inventing modern science fiction as a gothic critique of scientific hubris."},
+      works:[{y:1818,yZh:"1818",yEn:"1818",en:"Frankenstein",zh:"弗兰肯斯坦"}]},
+    { name:{zh:"沃尔特·司各特",en:"Walter Scott"}, lang:"en", life:"1771–1832", tags:["romantic"],
+      note:{zh:"欧洲历史小说的奠基人，将苏格兰历史与普通人命运交织，深刻影响了巴尔扎克、雨果与普希金。", en:"Founded the European historical novel, weaving Scottish history with ordinary lives and inspiring Balzac and Pushkin."},
+      works:[{y:1814,yZh:"1814",yEn:"1814",en:"Waverley",zh:"威弗利"},{y:1819,yZh:"1819",yEn:"1819",en:"Ivanhoe",zh:"艾凡赫"}]},
+    { name:{zh:"维克多·雨果",en:"Victor Hugo"}, lang:"fr", life:"1802–1885", tags:["romantic"],
+      note:{zh:"法国浪漫主义领袖，在《巴黎圣母院》与《悲惨世界》中以美丑对照原则与人道主义激情谱写底层史诗。", en:"Titan of French Romanticism whose Hunchback of Notre-Dame and Les Misérables fused grotesque contrast with humanitarian epic."},
+      works:[{y:1831,yZh:"1831",yEn:"1831",en:"The Hunchback of Notre-Dame",orig:"Notre-Dame de Paris",zh:"巴黎圣母院"},{y:1862,yZh:"1862",yEn:"1862",en:"Les Misérables",zh:"悲惨世界"}]},
+    { name:{zh:"亚历山大·普希金",en:"Alexander Pushkin"}, lang:"ru", life:"1799–1837", tags:["romantic"],
+      note:{zh:"“俄国诗歌的太阳”，确立现代俄罗斯文学语言，《叶甫盖尼·奥涅金》以诗体小说开启 19 世纪俄国文学黄金时代。", en:"Founder of modern Russian literature; Eugene Onegin's verse novel inaugurated the Russian Golden Age."},
+      works:[{y:1833,yZh:"1825–1833",yEn:"1825–1833",en:"Eugene Onegin",orig:"Евгений Онегин",zh:"叶甫盖尼·奥涅金"}]},
+    { name:{zh:"米哈伊尔·莱蒙托夫",en:"Mikhail Lermontov"}, lang:"ru", life:"1814–1841", tags:["romantic"],
+      note:{zh:"以《当代英雄》塑造冷漠而自我剖析的“多余人”毕巧林，连接了俄国浪漫主义与心理现实主义。", en:"Created the disillusioned 'superfluous man' Pechorin in A Hero of Our Time, bridging Romanticism and psychological realism."},
+      works:[{y:1840,yZh:"1840",yEn:"1840",en:"A Hero of Our Time",orig:"Герой нашего времени",zh:"当代英雄"}]},
+    { name:{zh:"贾科莫·莱奥帕尔迪",en:"Giacomo Leopardi"}, lang:"it", life:"1798–1837", tags:["romantic"],
+      note:{zh:"意大利最伟大的现代抒情诗人，以清澈冷峻的古典句法书写宇宙漠然、孤独与“无限”的哲思。", en:"Italy's foremost modern lyricist, uniting classical clarity with existential meditation on nature's indifference."},
+      works:[{y:1831,yZh:"1831",yEn:"1831",en:"Canti",zh:"歌集"}]},
+    { name:{zh:"亚当·密茨凯维奇",en:"Adam Mickiewicz"}, lang:"nordic", life:"1798–1855", tags:["romantic"],
+      note:{zh:"波兰民族史诗诗人，在亡国流亡中写就《塔杜施先生》，成为中东欧浪漫民族主义的精神灯塔。", en:"Poland's national bard whose exile epic Pan Tadeusz became a cornerstone of Central European Romanticism."},
+      works:[{y:1834,yZh:"1834",yEn:"1834",en:"Pan Tadeusz",zh:"塔杜施先生"}]}
+  ]
+},
+{
+  id: "realism", roman: "VI", axisStart: "1848", startYear: 1848, endYear: 1914, c: "--e6",
+  title: { zh: "现实主义、自然主义与世纪末", en: "Realism, Naturalism & Fin-de-Siècle" },
+  short: { zh: "现实主义", en: "Realism" },
+  span: { zh: "1848 – 1914", en: "1848 – 1914" },
+  bg: {
+    zh: "1848 年革命受挫与工业资本主义全面扩张，使欧洲文学转向冷峻的现实主义与自然主义。法、英、俄三国诞生了长篇小说的黄金时代；与此同时，巴黎的波德莱尔与兰波开启了象征主义现代诗学，北欧的易卜生、斯特林堡与俄国契诃夫则彻底革新了现代戏剧。",
+    en: "Following 1848 and industrial expansion, European fiction reached its realist and naturalist zenith across France, Britain, and Russia. Simultaneously, Baudelaire and Rimbaud launched Symbolist poetics in Paris, while Ibsen, Strindberg, and Chekhov revolutionized modern theater."
+  },
+  sync: {
+    zh: "【媒介传播】日报连载小说（feuilleton）与月刊分期出版主导了狄更斯、巴尔扎克与陀思妥耶夫斯基的叙事节奏；小剧场运动推动了现代戏剧。【同期坐标】对应中国晚清报刊与林纾翻译热潮（《海上花列传》《老残游记》），以及美国镀金时代现实主义与自然主义（马克·吐温、亨利·詹姆斯、德莱塞）。",
+    en: "[Material Media] Newspaper serialization (feuilletons) and monthly installments shaped the pacing of Dickens, Balzac, and Dostoevsky. [Global Sync] Contemporaneous with Late Qing serialized fiction and mass translation in China, and American Gilded Age Realism & Naturalism (Twain, Henry James, Dreiser)."
+  },
+  events: [
+    ["1848", "1848", "马克思、恩格斯发表《共产党宣言》", "Marx & Engels publish The Communist Manifesto"],
+    ["1857", "1857", "福楼拜《包法利夫人》与波德莱尔《恶之花》同年受审", "Flaubert's Madame Bovary and Baudelaire's Fleurs du mal tried"],
+    ["1859", "1859", "达尔文发表《物种起源》，深刻影响自然主义", "Charles Darwin publishes On the Origin of Species"],
+    ["1861", "1861", "俄国农奴制改革，俄国现实主义长篇进入高峰", "Emancipation of Russian serfs; zenith of the Russian novel"],
+    ["1879", "1879", "易卜生《玩偶之家》首演，现代问题剧诞生", "Premiere of Ibsen's A Doll's House"],
+    ["1898", "1898", "左拉发表《我控诉！》介入德雷福斯事件", "Émile Zola publishes 'J'Accuse…!'"],
+    ["1914", "1914", "第一次世界大战爆发，19 世纪欧洲秩序崩塌", "Outbreak of World War I ends the long nineteenth century"]
+  ],
+  moves: ["realism", "symbolism", "mod_drama"],
+  authors: [
+    { name:{zh:"奥诺雷·德·巴尔扎克",en:"Honoré de Balzac"}, lang:"fr", life:"1799–1850", tags:["realism"],
+      note:{zh:"以《人间喜剧》九十余部相互勾连的小说充当“法国社会的书记员”，剖析金钱如何重构近代人伦。", en:"Chronicled post-Napoleonic France in La Comédie humaine, dissecting how capital reshaped every social bond."},
+      works:[{y:1835,yZh:"1835",yEn:"1835",en:"Père Goriot",orig:"Le Père Goriot",zh:"高老头"},{y:1833,yZh:"1833",yEn:"1833",en:"Eugénie Grandet",zh:"欧也妮·葛朗台"}]},
+    { name:{zh:"司汤达",en:"Stendhal"}, lang:"fr", life:"1783–1842", tags:["realism"],
+      note:{zh:"以明晰冷峻的心理分析写《红与黑》，将小说比作“沿着大路移动的镜子”，塑造野心青年于连。", en:"Combined crisp psychological irony with political critique in The Red and the Black, calling the novel a 'mirror along a highway.'"},
+      works:[{y:1830,yZh:"1830",yEn:"1830",en:"The Red and the Black",orig:"Le Rouge et le Noir",zh:"红与黑"}]},
+    { name:{zh:"古斯塔夫·福楼拜",en:"Gustave Flaubert"}, lang:"fr", life:"1821–1880", tags:["realism"],
+      note:{zh:"追求“唯一恰当的词”（le mot juste）与非个人化客观叙述，《包法利夫人》奠定现代小说美学基础。", en:"Pursued le mot juste and impersonal artistry in Madame Bovary, establishing the craft of the modern novel."},
+      works:[{y:1857,yZh:"1857",yEn:"1857",en:"Madame Bovary",zh:"包法利夫人"},{y:1869,yZh:"1869",yEn:"1869",en:"Sentimental Education",orig:"L'Éducation sentimentale",zh:"情感教育"}]},
+    { name:{zh:"埃米尔·左拉",en:"Émile Zola"}, lang:"fr", life:"1840–1902", tags:["realism"],
+      note:{zh:"自然主义旗手，以二十卷《卢贡-马卡尔家族》考察遗传与工业环境对人的支配，《萌芽》写矿工罢工史诗。", en:"Architect of Naturalism whose Rougon-Macquart cycle traced heredity and industrial labor in Germinal."},
+      works:[{y:1885,yZh:"1885",yEn:"1885",en:"Germinal",zh:"萌芽"}]},
+    { name:{zh:"夏尔·波德莱尔",en:"Charles Baudelaire"}, lang:"fr", life:"1821–1867", tags:["symbolism"],
+      note:{zh:"现代诗歌之父，《恶之花》在巴黎的忧郁与丑恶中提炼惊人的美，并以“通感”开启象征主义。", en:"Father of modern poetry; Les Fleurs du mal distilled beauty from Parisian spleen and launched Symbolism."},
+      works:[{y:1857,yZh:"1857",yEn:"1857",en:"The Flowers of Evil",orig:"Les Fleurs du mal",zh:"恶之花"}]},
+    { name:{zh:"阿尔蒂尔·兰波",en:"Arthur Rimbaud"}, lang:"fr", life:"1854–1891", tags:["symbolism"],
+      note:{zh:"二十岁即弃诗远走非洲，却以《地狱一季》与散文诗《彩画集》主张“打乱一切感官”，彻底解放现代诗语言。", en:"Abandoned poetry at twenty after revolutionizing modern verse and prose poetry through 'derangement of all the senses.'"},
+      works:[{y:1873,yZh:"1873",yEn:"1873",en:"A Season in Hell",orig:"Une Saison en Enfer",zh:"地狱一季"}]},
+    { name:{zh:"查尔斯·狄更斯",en:"Charles Dickens"}, lang:"en", life:"1812–1870", tags:["realism"],
+      note:{zh:"维多利亚时代最受欢迎的小说家，以丰富怪诞的人物画廊与人道悲悯描绘工业伦敦的贫富鸿沟。", en:"Victorian master of serialized fiction whose vivid characters and moral urgency indicted industrial poverty in London."},
+      works:[{y:1853,yZh:"1853",yEn:"1853",en:"Bleak House",zh:"荒凉山庄"},{y:1861,yZh:"1861",yEn:"1861",en:"Great Expectations",zh:"远大前程"}]},
+    { name:{zh:"夏洛蒂与艾米莉·勃朗特",en:"Charlotte & Emily Brontë"}, lang:"en", life:"1816–1855", tags:["realism","gothic"],
+      note:{zh:"约克郡荒原上的姊妹：《简·爱》宣告女性人格独立，《呼啸山庄》则以野性复仇激情震撼维多利亚文坛。", en:"Yorkshire sisters: Jane Eyre asserted fierce female autonomy, while Wuthering Heights unleashed untamed gothic passion."},
+      works:[{y:1847,yZh:"1847",yEn:"1847",en:"Jane Eyre",zh:"简·爱"},{y:1847,yZh:"1847",yEn:"1847",en:"Wuthering Heights",zh:"呼啸山庄"}]},
+    { name:{zh:"乔治·艾略特",en:"George Eliot"}, lang:"en", life:"1819–1880", tags:["realism"],
+      note:{zh:"玛丽·安·伊万斯以笔名写作，《米德尔马契》以百科全书式的心理洞察与道德同情写外省社会全景。", en:"Mary Ann Evans's Middlemarch stands as the intellectual and moral summit of Victorian psychological realism."},
+      works:[{y:1871,yZh:"1871–1872",yEn:"1871–1872",en:"Middlemarch",zh:"米德尔马契"}]},
+    { name:{zh:"托马斯·哈代",en:"Thomas Hardy"}, lang:"en", life:"1840–1928", tags:["realism"],
+      note:{zh:"在虚构的威塞克斯乡土中书写工业化与冷酷命运对传统农耕与女性的碾压，晚年转向冷峻现代抒情诗。", en:"Chronicled tragic fate and rural disruption in Wessex novels like Tess before becoming a major modern poet."},
+      works:[{y:1891,yZh:"1891",yEn:"1891",en:"Tess of the d'Urbervilles",zh:"德伯家的苔丝"}]},
+    { name:{zh:"奥斯卡·王尔德",en:"Oscar Wilde"}, lang:"en", life:"1854–1900", tags:["symbolism"],
+      note:{zh:"爱尔兰唯美主义与机智喜剧大师，以《道林·格雷的画像》与《不可儿戏》颠覆维多利亚道德虚伪。", en:"Irish aesthete and master of epigrammatic wit who subverted Victorian pieties in Dorian Gray and social comedies."},
+      works:[{y:1890,yZh:"1890",yEn:"1890",en:"The Picture of Dorian Gray",zh:"道林·格雷的画像"},{y:1895,yZh:"1895",yEn:"1895",en:"The Importance of Being Earnest",zh:"不可儿戏"}]},
+    { name:{zh:"尼古拉·果戈理",en:"Nikolai Gogol"}, lang:"ru", life:"1809–1852", tags:["realism"],
+      note:{zh:"“我们都是从果戈理的《外套》里走出来的”，以荒诞怪诞笔法讽刺沙俄官僚体制与农奴制死魂灵。", en:"Pioneered Russian grotesque satire in 'The Overcoat' and Dead Souls, shaping every Russian realist after him."},
+      works:[{y:1842,yZh:"1842",yEn:"1842",en:"Dead Souls",orig:"Мёртвые души",zh:"死魂灵"},{y:1842,yZh:"1842",yEn:"1842",en:"The Overcoat",orig:"Шинель",zh:"外套"}]},
+    { name:{zh:"伊万·屠格涅夫",en:"Ivan Turgenev"}, lang:"ru", life:"1818–1883", tags:["realism"],
+      note:{zh:"以诗意细腻的笔触描绘俄国庄园与代际思想冲突，《父与子》塑造了虚无主义者巴扎罗夫，深受福楼拜与亨利·詹姆斯推崇。", en:"Lyrical chronicler of Russian estates and generational clash in Fathers and Sons, admired by Flaubert and James."},
+      works:[{y:1862,yZh:"1862",yEn:"1862",en:"Fathers and Sons",orig:"Отцы и дети",zh:"父与子"}]},
+    { name:{zh:"费奥多尔·陀思妥耶夫斯基",en:"Fyodor Dostoevsky"}, lang:"ru", life:"1821–1881", tags:["realism"],
+      note:{zh:"复调小说与现代存在心理的先驱，在《罪与罚》《卡拉马佐夫兄弟》中以极致精神风暴叩问上帝、自由与苦难。", en:"Master of the polyphonic novel who probed guilt, faith, nihilism, and human freedom in Crime and Punishment and The Brothers Karamazov."},
+      works:[{y:1866,yZh:"1866",yEn:"1866",en:"Crime and Punishment",orig:"Преступление и наказание",zh:"罪与罚"},{y:1880,yZh:"1880",yEn:"1880",en:"The Brothers Karamazov",orig:"Братья Карамазовы",zh:"卡拉马佐夫兄弟"}]},
+    { name:{zh:"列夫·托尔斯泰",en:"Leo Tolstoy"}, lang:"ru", life:"1828–1910", tags:["realism"],
+      note:{zh:"现实主义史诗的最高峰，《战争与和平》与《安娜·卡列尼娜》以惊人的清晰度与生命广度呈现历史、家族与道德求索。", en:"Pinnacle of realist epic; War and Peace and Anna Karenina achieved unmatched moral breadth and psychological clarity."},
+      works:[{y:1869,yZh:"1869",yEn:"1869",en:"War and Peace",orig:"Война и мир",zh:"战争与和平"},{y:1878,yZh:"1878",yEn:"1878",en:"Anna Karenina",orig:"Анна Каренина",zh:"安娜·卡列尼娜"}]},
+    { name:{zh:"安东·契诃夫",en:"Anton Chekhov"}, lang:"ru", life:"1860–1904", tags:["realism","mod_drama"],
+      note:{zh:"现代短篇小说与潜台词戏剧大师，以医生般的克制与悲悯写日常微澜与旧时代的优雅消逝。", en:"Physician-writer who reinvented the short story and modern drama through understatement, subtext, and quiet compassion."},
+      works:[{y:1899,yZh:"1899",yEn:"1899",en:"The Lady with the Dog",orig:"Дама с собачкой",zh:"带小狗的女人"},{y:1904,yZh:"1904",yEn:"1904",en:"The Cherry Orchard",orig:"Вишнёвый сад",zh:"樱桃园"}]},
+    { name:{zh:"亨利克·易卜生",en:"Henrik Ibsen"}, lang:"nordic", life:"1828–1906", tags:["mod_drama"],
+      note:{zh:"挪威“现代戏剧之父”，《玩偶之家》中娜拉的摔门声震撼全欧（并深刻影响中国五四文学），开创社会问题剧。", en:"Norwegian 'Father of Modern Drama' whose A Doll's House shocked Europe and inspired May Fourth China."},
+      works:[{y:1879,yZh:"1879",yEn:"1879",en:"A Doll's House",orig:"Et dukkehjem",zh:"玩偶之家"},{y:1890,yZh:"1890",yEn:"1890",en:"Hedda Gabler",zh:"海达·高布乐"}]},
+    { name:{zh:"奥古斯特·斯特林堡",en:"August Strindberg"}, lang:"nordic", life:"1849–1912", tags:["mod_drama"],
+      note:{zh:"瑞典剧作家，从自然主义心理搏杀（《朱莉小姐》）迈向表现主义梦境戏剧，深远影响奥尼尔与贝克特。", en:"Swedish pioneer moving from naturalistic intensity (Miss Julie) to expressionist dream plays, shaping O'Neill and Beckett."},
+      works:[{y:1888,yZh:"1888",yEn:"1888",en:"Miss Julie",orig:"Fröken Julie",zh:"朱莉小姐"}]}
+  ]
+},
+{
+  id: "modernism", roman: "VII", axisStart: "1914", startYear: 1914, endYear: 2026, c: "--e7",
+  title: { zh: "现代主义、存在主义与当代欧洲", en: "Modernism, Existentialism & Contemporary Europe" },
+  short: { zh: "现当代欧洲", en: "Modern & Contemp." },
+  span: { zh: "1914 – 至今", en: "1914 – Present" },
+  bg: {
+    zh: "两次世界大战、极权主义、大屠杀与冷战铁幕彻底粉碎了欧洲的线性进步神话。1920 年代普鲁斯特、乔伊斯、伍尔夫与卡夫卡掀起了史无前例的形式革命；战后萨特、加缪与贝克特直面存在虚无；冷战至今，卡尔维诺、昆德拉、塞巴尔德、石黑一雄、托卡尔丘克与埃尔诺以跨国记忆与元小说重绘欧洲文学版图。",
+    en: "Two world wars, totalitarianism, the Holocaust, and the Cold War shattered European faith in linear progress. High Modernists (Proust, Joyce, Woolf, Kafka) reinvented narrative form, postwar Existentialists and Absurdists confronted meaninglessness, and contemporary writers probe memory, exile, and transnational Europe."
+  },
+  sync: {
+    zh: "【媒介传播】先锋小杂志（《小评论》）、流亡出版、秘密手抄本（苏联“萨米兹达特”samizdat）以及全球同步翻译与电影媒介重塑了写作生态。【同期坐标】对应中国五四新文化（鲁迅）、海派现代主义（张爱玲）、1980 年代先锋（莫言、余华）及刘慈欣科幻，以及美国现代主义（艾略特、福克纳、海明威）与后现代、多元族裔文学。",
+    en: "[Material Media] Little magazines, émigré presses, Soviet samizdat underground typescripts, cinema, and global translation networks reshaped literary circulation. [Global Sync] Synchronized with China's May Fourth (Lu Xun), Eileen Chang, 1980s Avant-Garde (Mo Yan, Yu Hua), and Liu Cixin, alongside American Modernism (Eliot, Faulkner) and Postmodernism."
+  },
+  events: [
+    ["1914–1918", "1914–1918", "第一次世界大战爆发，现代主义浪潮席卷欧洲", "World War I accelerates European Modernism"],
+    ["1922", "1922", "乔伊斯《尤利西斯》在巴黎出版，现代主义奇迹年", "Joyce's Ulysses published in Paris; annus mirabilis of Modernism"],
+    ["1939–1945", "1939–1945", "第二次世界大战与大屠杀，大批作家流亡海外", "World War II and the Holocaust; mass literary exile"],
+    ["1945–1953", "1945–1953", "巴黎存在主义兴盛；贝克特《等待戈多》首演", "Parisian Existentialism; premiere of Beckett's Waiting for Godot"],
+    ["1968", "1968", "巴黎五月风暴与布拉格之春，后现代与东欧异议文学兴起", "May 1968 and Prague Spring; postmodernism & dissident writing"],
+    ["1989", "1989", "柏林墙倒塌，冷战铁幕解体，后冷战欧洲重构", "Fall of the Berlin Wall; post-Cold War European memory"],
+    ["2017–2022", "2017–2022", "石黑一雄、托卡尔丘克、埃尔诺先后获诺贝尔文学奖", "Nobel Prizes to Ishiguro, Tokarczuk, and Annie Ernaux"]
+  ],
+  moves: ["modernism", "existential", "postwar_eu"],
+  authors: [
+    { name:{zh:"马塞尔·普鲁斯特",en:"Marcel Proust"}, lang:"fr", life:"1871–1922", tags:["modernism"],
+      note:{zh:"在软木隔音室中完成七卷本《追忆似水年华》，以“非自愿记忆”（玛德琳小蛋糕）与绵长句式重构时间与艺术救赎。", en:"In his cork-lined room, he composed In Search of Lost Time, transforming involuntary memory into modernist redemption."},
+      works:[{y:1913,yZh:"1913–1927",yEn:"1913–1927",en:"In Search of Lost Time",orig:"À la recherche du temps perdu",zh:"追忆似水年华"}]},
+    { name:{zh:"詹姆斯·乔伊斯",en:"James Joyce"}, lang:"en", life:"1882–1941", tags:["modernism"],
+      note:{zh:"爱尔兰流亡大师，《尤利西斯》以荷马史诗结构与炫目意识流浓缩 1904 年 6 月 16 日都柏林的一天，彻底改写 20 世纪小说。", en:"Irish modernist whose Ulysses condensed a single Dublin day into an encyclopedic, stream-of-consciousness Odyssey."},
+      works:[{y:1914,yZh:"1914",yEn:"1914",en:"Dubliners",zh:"都柏林人"},{y:1922,yZh:"1922",yEn:"1922",en:"Ulysses",zh:"尤利西斯"}]},
+    { name:{zh:"弗吉尼亚·伍尔夫",en:"Virginia Woolf"}, lang:"en", life:"1882–1941", tags:["modernism"],
+      note:{zh:"布卢姆斯伯里派核心，以诗意意识流捕捉“存在的瞬间”，并以《一间自己的房间》奠定现代女性主义批评。", en:"Captured fleeting 'moments of being' in lyrical stream-of-consciousness and authored the feminist classic A Room of One's Own."},
+      works:[{y:1925,yZh:"1925",yEn:"1925",en:"Mrs Dalloway",zh:"达洛维夫人"},{y:1927,yZh:"1927",yEn:"1927",en:"To the Lighthouse",zh:"到灯塔去"},{y:1929,yZh:"1929",yEn:"1929",en:"A Room of One's Own",zh:"一间自己的房间"}]},
+    { name:{zh:"W. B. 叶芝",en:"W. B. Yeats"}, lang:"en", life:"1865–1939", tags:["modernism"],
+      note:{zh:"爱尔兰文艺复兴领袖，从凯尔特暮色蜕变为冷峻雄浑的现代主义大诗人。1923 年获诺贝尔文学奖。", en:"Leader of the Irish Literary Revival who evolved from Celtic twilight into austere modernist power. Nobel Prize, 1923."},
+      works:[{y:1928,yZh:"1928",yEn:"1928",en:"The Tower",zh:"塔"}]},
+    { name:{zh:"弗朗茨·卡夫卡",en:"Franz Kafka"}, lang:"de", life:"1883–1924", tags:["modernism"],
+      note:{zh:"布拉格德语犹太作家，以冷静如公文的笔调写异化、荒诞官僚与莫名罪责，“卡夫卡式”成为现代生存境遇的代名词。", en:"Prague German-Jewish visionary whose cool, nightmarish parables of alienation and bureaucracy defined the 'Kafkaesque.'"},
+      works:[{y:1915,yZh:"1915",yEn:"1915",en:"The Metamorphosis",orig:"Die Verwandlung",zh:"变形记"},{y:1925,yZh:"1925 遗作刊",yEn:"1925",en:"The Trial",orig:"Der Prozess",zh:"审判"}]},
+    { name:{zh:"赖纳·玛丽亚·里尔克",en:"Rainer Maria Rilke"}, lang:"de", life:"1875–1926", tags:["modernism"],
+      note:{zh:"20 世纪最伟大的德语抒情诗人之一，以《杜伊诺哀歌》与《致俄耳甫斯的十四行诗》探问天使、死亡与存在。", en:"Supreme German lyricist of inwardness, angels, and mortality in the Duino Elegies and Sonnets to Orpheus."},
+      works:[{y:1923,yZh:"1923",yEn:"1923",en:"Duino Elegies",orig:"Duineser Elegien",zh:"杜伊诺哀歌"}]},
+    { name:{zh:"托马斯·曼",en:"Thomas Mann"}, lang:"de", life:"1875–1955", tags:["modernism"],
+      note:{zh:"以宏阔的反讽与音乐复调剖析欧洲资产阶级文明的衰落与法西斯诱惑。1929 年获诺贝尔文学奖。", en:"Dissected European bourgeois decline and artistic temptation with ironic grandeur in The Magic Mountain. Nobel Prize, 1929."},
+      works:[{y:1912,yZh:"1912",yEn:"1912",en:"Death in Venice",orig:"Der Tod in Venedig",zh:"威尼斯之死"},{y:1924,yZh:"1924",yEn:"1924",en:"The Magic Mountain",orig:"Der Zauberberg",zh:"魔山"}]},
+    { name:{zh:"贝托尔特·布莱希特",en:"Bertolt Brecht"}, lang:"de", life:"1898–1956", tags:["mod_drama","modernism"],
+      note:{zh:"开创“史诗剧场”与“间离效果”（Verfremdungseffekt），打破观众共情幻觉，促使观者批判性思考战争与资本主义。", en:"Pioneered Epic Theatre and the 'alienation effect' to provoke critical political reflection in Mother Courage."},
+      works:[{y:1928,yZh:"1928",yEn:"1928",en:"The Threepenny Opera",orig:"Die Dreigroschenoper",zh:"三分钱歌剧"},{y:1941,yZh:"1941 首演",yEn:"1941",en:"Mother Courage and Her Children",orig:"Mutter Courage und ihre Kinder",zh:"大胆妈妈和她的孩子们"}]},
+    { name:{zh:"路易吉·皮兰德娄",en:"Luigi Pirandello"}, lang:"it", life:"1867–1936", tags:["mod_drama","modernism"],
+      note:{zh:"以元戏剧《六个寻找剧作家的剧中人》粉碎舞台幻觉，探讨身份相对性与真实之不可知。1934 年获诺贝尔文学奖。", en:"Shattered theatrical illusion in Six Characters in Search of an Author, probing fractured identity. Nobel Prize, 1934."},
+      works:[{y:1921,yZh:"1921",yEn:"1921",en:"Six Characters in Search of an Author",orig:"Sei personaggi in cerca d'autore",zh:"六个寻找剧作家的剧中人"}]},
+    { name:{zh:"费德里科·加西亚·洛尔卡",en:"Federico García Lorca"}, lang:"es", life:"1898–1936", tags:["modernism"],
+      note:{zh:"西班牙“二七年一代”灵魂人物，融安达卢西亚吉普赛民谣与超现实意象于一体，在西班牙内战初期遇害。", en:"Heart of Spain's Generation of '27, fusing Andalusian folk song with surrealist tragedy before his murder in 1936."},
+      works:[{y:1928,yZh:"1928",yEn:"1928",en:"Gypsy Ballads",orig:"Romancero gitano",zh:"吉普赛谣曲"},{y:1933,yZh:"1933",yEn:"1933",en:"Blood Wedding",orig:"Bodas de sangre",zh:"血婚"}]},
+    { name:{zh:"阿尔贝·加缪",en:"Albert Camus"}, lang:"fr", life:"1913–1960", tags:["existential"],
+      note:{zh:"生于法属阿尔及利亚，以明澈克制的散文写《局外人》《鼠疫》与《西西弗神话》，在荒诞中捍卫人的尊严与反抗。1957 年获诺贝尔文学奖。", en:"Algerian-born moralist of the absurd who championed lucid revolt and human solidarity in The Stranger and The Plague. Nobel Prize, 1957."},
+      works:[{y:1942,yZh:"1942",yEn:"1942",en:"The Stranger",orig:"L'Étranger",zh:"局外人"},{y:1947,yZh:"1947",yEn:"1947",en:"The Plague",orig:"La Peste",zh:"鼠疫"}]},
+    { name:{zh:"让-保罗·萨特",en:"Jean-Paul Sartre"}, lang:"fr", life:"1905–1980", tags:["existential"],
+      note:{zh:"存在主义哲学与介入文学旗手，提出“存在先于本质”，在《恶心》与《禁闭》（“他人即地狱”）中探讨自由的重负。", en:"Architect of French Existentialism ('existence precedes essence') and engaged literature in Nausea and No Exit."},
+      works:[{y:1938,yZh:"1938",yEn:"1938",en:"Nausea",orig:"La Nausée",zh:"恶心"},{y:1944,yZh:"1944",yEn:"1944",en:"No Exit",orig:"Huis clos",zh:"禁闭"}]},
+    { name:{zh:"塞缪尔·贝克特",en:"Samuel Beckett"}, lang:"en", life:"1906–1989", tags:["existential","mod_drama"],
+      note:{zh:"爱尔兰裔双语大师（法语与英语），《等待戈多》以极简荒诞的舞台重塑战后戏剧，不断逼近语言的沉默边界。1969 年获诺贝尔文学奖。", en:"Irish bilingual minimalist who revolutionized postwar theater with Waiting for Godot, paring language to the bone. Nobel Prize, 1969."},
+      works:[{y:1953,yZh:"1953 首演",yEn:"1953",en:"Waiting for Godot",orig:"En attendant Godot",zh:"等待戈多"}]},
+    { name:{zh:"乔治·奥威尔",en:"George Orwell"}, lang:"en", life:"1903–1950", tags:["postwar_eu"],
+      note:{zh:"以明晰有力的政治散文与反乌托邦寓言《动物农场》《一九八四》警示极权主义对语言、历史与真理的操控。", en:"Championed lucid political prose and warned against totalitarian control of language and memory in Animal Farm and Nineteen Eighty-Four."},
+      works:[{y:1945,yZh:"1945",yEn:"1945",en:"Animal Farm",zh:"动物农场"},{y:1949,yZh:"1949",yEn:"1949",en:"Nineteen Eighty-Four",zh:"一九八四"}]},
+    { name:{zh:"米哈伊尔·布尔加科夫",en:"Mikhail Bulgakov"}, lang:"ru", life:"1891–1940", tags:["postwar_eu","modernism"],
+      note:{zh:"《大师和玛格丽特》让魔鬼造访斯大林时代的莫斯科，以狂欢魔幻讽刺极权官僚并宣告“手稿是烧不掉的”。", en:"Sent the Devil to Stalinist Moscow in The Master and Margarita, declaring in carnivalesque satire that 'manuscripts don't burn.'"},
+      works:[{y:1966,yZh:"1940 著（1966 刊）",yEn:"1940 (pub. 1966)",en:"The Master and Margarita",orig:"Мастер и Маргарита",zh:"大师和玛格丽特"}]},
+    { name:{zh:"鲍里斯·帕斯捷尔纳克",en:"Boris Pasternak"}, lang:"ru", life:"1890–1960", tags:["postwar_eu"],
+      note:{zh:"杰出抒情诗人与小说家，《日瓦戈医生》以个体爱情与诗性良知穿越俄国革命风暴。1958 年获诺贝尔文学奖。", en:"Lyric poet whose Doctor Zhivago defended private conscience and love amid the Russian Revolution. Nobel Prize, 1958."},
+      works:[{y:1957,yZh:"1957（意大利首刊）",yEn:"1957",en:"Doctor Zhivago",orig:"Доктор Живаго",zh:"日瓦戈医生"}]},
+    { name:{zh:"亚历山大·索尔仁尼琴",en:"Aleksandr Solzhenitsyn"}, lang:"ru", life:"1918–2008", tags:["postwar_eu"],
+      note:{zh:"以《伊凡·杰尼索维奇的一天》与《古拉格群岛》见证苏联劳改营历史，成为 20 世纪道德见证文学的象征。1970 年获诺贝尔文学奖。", en:"Bore witness to the Soviet labor-camp system in One Day in the Life of Ivan Denisovich and The Gulag Archipelago. Nobel Prize, 1970."},
+      works:[{y:1962,yZh:"1962",yEn:"1962",en:"One Day in the Life of Ivan Denisovich",zh:"伊凡·杰尼索维奇的一天"},{y:1973,yZh:"1973",yEn:"1973",en:"The Gulag Archipelago",orig:"Архипелаг ГУЛАГ",zh:"古拉格群岛"}]},
+    { name:{zh:"伊塔洛·卡尔维诺",en:"Italo Calvino"}, lang:"it", life:"1923–1985", tags:["postwar_eu"],
+      note:{zh:"战后意大利最具想象力的后现代大师，《看不见的城市》与《如果在冬夜，一个旅人》将轻盈诗意与元小说结构结合。", en:"Master of playful postmodern fabulism whose Invisible Cities and If on a winter's night a traveler reinvented reading itself."},
+      works:[{y:1972,yZh:"1972",yEn:"1972",en:"Invisible Cities",orig:"Le città invisibili",zh:"看不见的城市"},{y:1979,yZh:"1979",yEn:"1979",en:"If on a winter's night a traveler",orig:"Se una notte d'inverno un viaggiatore",zh:"如果在冬夜，一个旅人"}]},
+    { name:{zh:"君特·格拉斯",en:"Günter Grass"}, lang:"de", life:"1927–2015", tags:["postwar_eu"],
+      note:{zh:"以《铁皮鼓》中拒绝长大的奥斯卡用魔幻怪诞笔法直面纳粹历史与战后德国集体失忆。1999 年获诺贝尔文学奖。", en:"Confronted Nazi guilt and postwar German amnesia through grotesque fabulism in The Tin Drum. Nobel Prize, 1999."},
+      works:[{y:1959,yZh:"1959",yEn:"1959",en:"The Tin Drum",orig:"Die Blechtrommel",zh:"铁皮鼓"}]},
+    { name:{zh:"米兰·昆德拉",en:"Milan Kundera"}, lang:"nordic", life:"1929–2023", tags:["postwar_eu"],
+      note:{zh:"捷克裔法语作家，以哲理反讽与音乐复调书写布拉格之春后的流亡、遗忘与“不能承受的生命之轻”。", en:"Czech-French novelist who blended philosophical irony and polyphonic form in The Unbearable Lightness of Being."},
+      works:[{y:1984,yZh:"1984",yEn:"1984",en:"The Unbearable Lightness of Being",orig:"Nesnesitelná lehkost bytí",zh:"不能承受的生命之轻"}]},
+    { name:{zh:"翁贝托·埃科",en:"Umberto Eco"}, lang:"it", life:"1932–2016", tags:["postwar_eu"],
+      note:{zh:"符号学家与中世纪学者，《玫瑰的名字》将修道院侦探悬疑、拉丁典籍与后现代迷宫完美融合。", en:"Semiotician and medievalist who fused monastic detective mystery with postmodern labyrinth in The Name of the Rose."},
+      works:[{y:1980,yZh:"1980",yEn:"1980",en:"The Name of the Rose",orig:"Il nome della rosa",zh:"玫瑰的名字"}]},
+    { name:{zh:"W. G. 塞巴尔德",en:"W. G. Sebald"}, lang:"de", life:"1944–2001", tags:["postwar_eu"],
+      note:{zh:"旅英德语作家，在《奥斯特利茨》与《土星之环》中将黑白旧照、漫游随笔与大屠杀记忆编织为独特的忧郁文体。", en:"Wove uncaptioned photographs, walking essays, and Holocaust memory into haunting, genre-defying elegies."},
+      works:[{y:1995,yZh:"1995",yEn:"1995",en:"The Rings of Saturn",orig:"Die Ringe des Saturn",zh:"土星之环"},{y:2001,yZh:"2001",yEn:"2001",en:"Austerlitz",zh:"奥斯特利茨"}]},
+    { name:{zh:"石黑一雄",en:"Kazuo Ishiguro"}, lang:"en", life:"1954–", tags:["postwar_eu"],
+      note:{zh:"日裔英国作家，以克制而暗流涌动的不可靠叙述探讨记忆、自我欺骗与历史创伤。2017 年获诺贝尔文学奖。", en:"Master of understated, unreliable narration probing memory, self-deception, and loss. Nobel Prize, 2017."},
+      works:[{y:1989,yZh:"1989",yEn:"1989",en:"The Remains of the Day",zh:"长日将尽"},{y:2005,yZh:"2005",yEn:"2005",en:"Never Let Me Go",zh:"莫失莫忘"}]},
+    { name:{zh:"奥尔加·托卡尔丘克",en:"Olga Tokarczuk"}, lang:"nordic", life:"1962–", tags:["postwar_eu"],
+      note:{zh:"波兰当代大师，以“星丛小说”《云游》与生态寓言跨越边界、身体与中欧历史记忆。2018 年获诺贝尔文学奖。", en:"Polish innovator of 'constellation novels' exploring borderlands, travel, and ecology in Flights. Nobel Prize, 2018."},
+      works:[{y:2007,yZh:"2007",yEn:"2007",en:"Flights",orig:"Bieguni",zh:"云游"}]},
+    { name:{zh:"安妮·埃尔诺",en:"Annie Ernaux"}, lang:"fr", life:"1940–", tags:["postwar_eu"],
+      note:{zh:"以冷峻平实的“无人称自传”书写工人阶级出身、女性身体与战后法国集体记忆。2022 年获诺贝尔文学奖。", en:"Pioneered 'impersonal autobiography,' excavating class mobility, female experience, and postwar French memory. Nobel Prize, 2022."},
+      works:[{y:2008,yZh:"2008",yEn:"2008",en:"The Years",orig:"Les Années",zh:"悠悠岁月"}]}
+  ]
+}
+];
+
+/* ==========================================================================
+   Application State & Shared Persistence ('lit_lang' & 'lit_theme')
+   ========================================================================== */
+const BAND_WIDTH = 1000 / ERAS.length;
+
+let appState = {
+  lang: "zh",
+  tradition: "all",
+  movement: null,
+  query: "",
+  compact: false
+};
+
+try {
+  const savedLang = localStorage.getItem("lit_lang");
+  if (savedLang === "zh" || savedLang === "en") appState.lang = savedLang;
+  const savedTheme = localStorage.getItem("lit_theme");
+  if (savedTheme === "dark" || savedTheme === "light") {
+    document.documentElement.dataset.theme = savedTheme;
+  }
+} catch (err) {
+  // Ignore storage restrictions in sandboxed environments
+}
+
+const colorOf = era => `var(${era.c})`;
+const eraColorByIndex = idx => colorOf(ERAS[idx - 1]);
+
+const escapeHtml = str => String(str).replace(/[&<>"']/g, ch => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+}[ch]));
+
+function escapeRegExp(str) {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function highlightText(raw, query) {
+  if (!query) return escapeHtml(raw);
+  const re = new RegExp(`(${escapeRegExp(query)})`, "gi");
+  return raw.split(re).map((part, idx) =>
+    idx % 2 === 1 ? `<mark>${escapeHtml(part)}</mark>` : escapeHtml(part)
+  ).join("");
+}
+
+function workXPos(eraIdx, yearVal) {
+  const era = ERAS[eraIdx];
+  const ratio = Math.max(0.04, Math.min(0.96, (yearVal - era.startYear) / (era.endYear - era.startYear)));
+  return eraIdx * BAND_WIDTH + ratio * (BAND_WIDTH - 4) + 2;
+}
+
+/* ==========================================================================
+   Theme Toggle
+   ========================================================================== */
+function syncThemeUI() {
+  const root = document.documentElement;
+  const ui = UI_TEXT[appState.lang];
+  const isDark = root.dataset.theme === "dark" ||
+    (!root.dataset.theme && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  document.getElementById("themeIcon").textContent = isDark ? "☀" : "☾";
+  document.getElementById("themeLabel").textContent = isDark ? ui.themeLight : ui.themeDark;
+}
+
+document.getElementById("themeBtn").addEventListener("click", () => {
+  const root = document.documentElement;
+  const isDark = root.dataset.theme === "dark" ||
+    (!root.dataset.theme && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  const next = isDark ? "light" : "dark";
+  root.dataset.theme = next;
+  try { localStorage.setItem("lit_theme", next); } catch (err) {}
+  syncThemeUI();
+});
+
+/* ==========================================================================
+   Render Functions
+   ========================================================================== */
+let sectionObserver = null;
+
+function renderStaticChrome() {
+  const lang = appState.lang;
+  const ui = UI_TEXT[lang];
+  document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+  document.title = ui.docTitle;
+
+  document.getElementById("portalBackLink").textContent = ui.portalBack;
+  document.getElementById("volumeBadge").textContent = ui.volumeBadge;
+  document.getElementById("heroTitle").textContent = ui.heroTitle;
+  document.getElementById("heroSub").textContent = ui.heroSub;
+  document.getElementById("heroLede").textContent = ui.heroLede;
+  document.getElementById("stripCap").textContent = ui.stripCap;
+  document.getElementById("stripInfo").textContent = ui.stripDefault;
+
+  document.getElementById("toolsTitle").textContent = ui.toolsTitle;
+  document.getElementById("toolsHint").textContent = ui.toolsHint;
+  document.getElementById("searchInput").placeholder = ui.searchPlaceholder;
+  document.getElementById("clearFiltersBtn").textContent = ui.clearBtn;
+  document.getElementById("traditionLabel").textContent = ui.traditionLabel;
+  document.getElementById("movementLabel").textContent = ui.movementLabel;
+
+  document.getElementById("readingTitle").textContent = ui.readingTitle;
+  document.getElementById("colophonNote").textContent = ui.colophon;
+  document.getElementById("booksGrid").innerHTML = BIBLIOGRAPHY.map(b =>
+    `<div><b>${escapeHtml(b.title)}</b><p>${escapeHtml(lang === "zh" ? b.zh : b.en)}</p></div>`
+  ).join("");
+
+  document.getElementById("crossVolumeBar").innerHTML = `
+    <a href="chinese_literature_history.html">${escapeHtml(ui.navVol1)}</a>
+    <a href="index.html" class="portal-center">${escapeHtml(ui.navPortal)}</a>
+    <a href="american_literature_history.html">${escapeHtml(ui.navVol3)}</a>
+  `;
+
+  document.querySelectorAll(".lang-btn").forEach(btn => {
+    btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang));
+  });
+
+  syncCompactUI();
+  syncThemeUI();
+}
+
+function renderTimelineStrip() {
+  const lang = appState.lang;
+  const ui = UI_TEXT[lang];
+  const svg = document.getElementById("stripSvg");
+  let markup = "";
+
+  ERAS.forEach((era, eraIdx) => {
+    const bandX = eraIdx * BAND_WIDTH;
+    if (eraIdx > 0) {
+      markup += `<line x1="${bandX}" x2="${bandX}" y1="4" y2="76" stroke="var(--rule)" stroke-width="1" stroke-dasharray="2 3" opacity=".6" vector-effect="non-scaling-stroke"/>`;
+    }
+    era.authors.forEach(author => {
+      const tr = TRADITIONS[author.lang];
+      author.works.forEach(work => {
+        const x = workXPos(eraIdx, work.y);
+        const tip = ui.stripWorkTip(work, author, tr);
+        markup += `<line class="work-line" data-tip="${escapeHtml(tip)}" data-era="${era.id}" x1="${x.toFixed(2)}" x2="${x.toFixed(2)}" y1="6" y2="72" stroke="${colorOf(era)}" stroke-width="1.8" opacity=".78" vector-effect="non-scaling-stroke"><title>${escapeHtml(tip)}</title></line>`;
+      });
+    });
+    const eraTip = ui.stripEraTip(era);
+    markup += `<rect class="seg" tabindex="0" role="link" aria-label="${escapeHtml(eraTip)}" data-id="${era.id}" data-tip="${escapeHtml(eraTip)}" x="${(bandX + 1).toFixed(2)}" y="82" width="${(BAND_WIDTH - 3).toFixed(2)}" height="26" rx="2" fill="${colorOf(era)}"><title>${escapeHtml(eraTip)}</title></rect>`;
+  });
+
+  svg.innerHTML = markup;
+  document.getElementById("stripInfo").textContent = ui.stripDefault;
+
+  const ticks = ERAS.map((e, i) => ({ label: e.axisStart, pct: (i * BAND_WIDTH) / 10 }));
+  ticks.push({ label: "2026", pct: 100 });
+  document.getElementById("axis").innerHTML = ticks.map(t =>
+    `<span style="left:${t.pct.toFixed(2)}%">${escapeHtml(t.label)}</span>`
+  ).join("");
+
+  document.getElementById("legend").innerHTML = ERAS.map(era => `
+    <a href="#${era.id}" style="--c:${colorOf(era)}">
+      <span class="leg-roman">${era.roman}</span>
+      <b>${escapeHtml(era.short[lang])}</b>
+      <small>${escapeHtml(era.span[lang])}</small>
+    </a>
+  `).join("");
+
+  document.getElementById("topnav").innerHTML = ERAS.map(era => `
+    <a href="#${era.id}" data-id="${era.id}" style="--c:${colorOf(era)}">
+      <span class="nav-roman">${era.roman}.</span>${escapeHtml(era.short[lang])}
+    </a>
+  `).join("");
+}
+
+function renderFilterControls() {
+  const lang = appState.lang;
+  document.getElementById("traditionPills").innerHTML = TRADITION_ORDER.map(key => `
+    <button type="button" class="tradition-pill" data-tradition="${key}" aria-pressed="${String(appState.tradition === key)}">
+      ${escapeHtml(TRADITIONS[key][lang])}
+    </button>
+  `).join("");
+
+  document.getElementById("movementChips").innerHTML = MOVEMENT_ORDER.map(key => `
+    <button type="button" class="chip" data-movement="${key}" aria-pressed="${String(appState.movement === key)}" style="--c:${eraColorByIndex(MOVEMENTS[key].era)}">
+      ${escapeHtml(MOVEMENTS[key][lang])}
+    </button>
+  `).join("");
+}
+
+function renderEras() {
+  const lang = appState.lang;
+  const ui = UI_TEXT[lang];
+  const container = document.getElementById("erasContainer");
+
+  container.innerHTML = ERAS.map(era => {
+    const workCount = era.authors.reduce((sum, a) => sum + a.works.length, 0);
+    const titlePrimary = era.title[lang];
+    const titleAlt = lang === "zh" ? era.title.en : era.title.zh;
+    const periodLabel = lang === "zh" ? `第${era.roman}期 · PERIOD ${era.roman}` : `Period ${era.roman}`;
+
+    return `
+<section class="era" id="${era.id}" style="--c:${colorOf(era)}" aria-labelledby="heading-${era.id}">
+  <div class="era-head"><div class="stick">
+    <div class="era-roman">${escapeHtml(periodLabel)}</div>
+    <div class="era-years">${escapeHtml(era.axisStart)}<small>${escapeHtml(era.span[lang])}</small></div>
+    <h2 id="heading-${era.id}">${escapeHtml(titlePrimary)}</h2>
+    <span class="alt-title">${escapeHtml(titleAlt)}</span>
+    <div class="era-stat">${escapeHtml(ui.eraStat(era.authors.length, workCount))}</div>
+  </div></div>
+  <div class="era-body">
+    <div class="era-block">
+      <h3>${escapeHtml(ui.secContext)}</h3>
+      <p class="era-bg">${escapeHtml(era.bg[lang])}</p>
+    </div>
+
+    <div class="sync-card">
+      <div class="sync-label">✦ ${escapeHtml(ui.secSync)}</div>
+      <p>${escapeHtml(era.sync[lang])}</p>
+    </div>
+
+    <div class="context-grid">
+      <div>
+        <h3>${escapeHtml(ui.secEvents)}</h3>
+        <ul class="events">${era.events.map(ev => `
+          <li><span class="y">${escapeHtml(lang === "zh" ? ev[0] : ev[1])}</span><span>${escapeHtml(lang === "zh" ? ev[2] : ev[3])}</span></li>
+        `).join("")}</ul>
+      </div>
+      <div>
+        <h3>${escapeHtml(ui.secMoves)}</h3>
+        <div class="moves">${era.moves.map(mKey => {
+          const mv = MOVEMENTS[mKey];
+          return `
+            <div class="move">
+              <b>${escapeHtml(mv[lang])}</b>
+              <span class="alt-move">${escapeHtml(lang === "zh" ? mv.en : mv.zh)}</span>
+              <p>${escapeHtml(lang === "zh" ? mv.descZh : mv.descEn)}</p>
+            </div>`;
+        }).join("")}</div>
+      </div>
+    </div>
+
+    <div class="era-block">
+      <h3>${escapeHtml(ui.secAuthors)}</h3>
+      <div class="authors">${era.authors.map(author => {
+        const tr = TRADITIONS[author.lang];
+        const searchIndex = [
+          author.name.zh, author.name.en, author.life,
+          tr.zh, tr.en, author.note.zh, author.note.en,
+          ...author.works.map(w => `${w.yZh} ${w.yEn} ${w.en} ${w.orig || ""} ${w.zh}`)
+        ].join(" ").toLowerCase();
+
+        const namePrimary = author.name[lang];
+        const nameSub = lang === "zh" ? author.name.en : author.name.zh;
+
+        return `
+        <article class="author" data-tradition="${author.lang}" data-tags="${author.tags.join(" ")}" data-text="${escapeHtml(searchIndex)}">
+          <div class="author-top">
+            <div class="author-id">
+              <span class="nm" data-raw="${escapeHtml(namePrimary)}">${escapeHtml(namePrimary)}</span>
+              <span class="nm-sub" data-raw="${escapeHtml(nameSub)}">${escapeHtml(nameSub)}</span>
+              <span class="life">${escapeHtml(author.life)}</span>
+              <span class="lang-badge" data-raw="${escapeHtml(tr[lang])}">${escapeHtml(tr[lang])}</span>
+            </div>
+            <span class="tags">${author.tags.map(t =>
+              `<button type="button" class="tag" data-movement="${t}">${escapeHtml(MOVEMENTS[t][lang])}</button>`
+            ).join("")}</span>
+          </div>
+          <p class="note" data-raw="${escapeHtml(author.note[lang])}">${escapeHtml(author.note[lang])}</p>
+          <ul class="works">${author.works.map(w => {
+            const yr = lang === "zh" ? w.yZh : w.yEn;
+            const titleMarkup = lang === "zh"
+              ? `<i class="wt" data-raw="${escapeHtml(w.orig || w.en)}">${escapeHtml(w.orig || w.en)}</i><span class="zh-title" data-raw="《${escapeHtml(w.zh)}》">《${escapeHtml(w.zh)}》</span>`
+              : `<i class="wt" data-raw="${escapeHtml(w.en)}">${escapeHtml(w.en)}</i>${w.orig ? `<span class="orig-title" data-raw="(${escapeHtml(w.orig)})">(${escapeHtml(w.orig)})</span>` : ""}`;
+            return `<li><span class="y" data-raw="${escapeHtml(yr)}">${escapeHtml(yr)}</span><span>${titleMarkup}</span></li>`;
+          }).join("")}</ul>
+        </article>`;
+      }).join("")}
+        <p class="empty" hidden>${escapeHtml(ui.emptyPeriod)}</p>
+      </div>
+    </div>
+  </div>
+</section>`;
+  }).join("");
+
+  bindSectionObserver();
+}
+
+function applyFilters() {
+  const lang = appState.lang;
+  const ui = UI_TEXT[lang];
+  const q = appState.query.trim();
+  const qLower = q.toLowerCase();
+  const allAuthors = [...document.querySelectorAll(".author")];
+  const totalWorks = allAuthors.reduce((sum, el) => sum + el.querySelectorAll(".works li").length, 0);
+  let visibleCount = 0;
+
+  allAuthors.forEach(card => {
+    const okTradition = appState.tradition === "all" || card.dataset.tradition === appState.tradition;
+    const okMovement = !appState.movement || card.dataset.tags.split(" ").includes(appState.movement);
+    const okQuery = !qLower || card.dataset.text.includes(qLower);
+    card.hidden = !(okTradition && okMovement && okQuery);
+
+    if (!card.hidden) {
+      visibleCount++;
+      card.querySelectorAll("[data-raw]").forEach(el => {
+        el.innerHTML = highlightText(el.dataset.raw, q);
+      });
+    }
+  });
+
+  document.querySelectorAll(".authors").forEach(group => {
+    const hasVisible = [...group.querySelectorAll(".author")].some(a => !a.hidden);
+    group.querySelector(".empty").hidden = hasVisible;
+  });
+
+  document.querySelectorAll(".tradition-pill").forEach(btn => {
+    btn.setAttribute("aria-pressed", String(btn.dataset.tradition === appState.tradition));
+  });
+
+  document.querySelectorAll("#movementChips .chip").forEach(btn => {
+    btn.setAttribute("aria-pressed", String(btn.dataset.movement === appState.movement));
+  });
+
+  const movePanel = document.getElementById("movementPanel");
+  if (appState.movement) {
+    const mv = MOVEMENTS[appState.movement];
+    movePanel.style.setProperty("--c", eraColorByIndex(mv.era));
+    movePanel.innerHTML = `
+      <h3>${escapeHtml(mv[lang])} <span class="sub-name">${escapeHtml(lang === "zh" ? mv.en : mv.zh)}</span></h3>
+      <p>${escapeHtml(lang === "zh" ? mv.descZh : mv.descEn)}</p>
+    `;
+    movePanel.hidden = false;
+  } else {
+    movePanel.hidden = true;
+  }
+
+  const isFiltered = appState.tradition !== "all" || Boolean(appState.movement) || Boolean(qLower);
+  document.getElementById("countReadout").textContent = isFiltered
+    ? ui.countFiltered(visibleCount, allAuthors.length)
+    : ui.countAll(allAuthors.length, totalWorks);
+}
+
+function syncCompactUI() {
+  const ui = UI_TEXT[appState.lang];
+  document.body.classList.toggle("compact", appState.compact);
+  const navBtn = document.getElementById("compactBtn");
+  const linkBtn = document.getElementById("compactLink");
+  navBtn.setAttribute("aria-pressed", String(appState.compact));
+  navBtn.textContent = appState.compact ? ui.compactOn : ui.compactOff;
+  linkBtn.textContent = appState.compact ? ui.compactLinkOn : ui.compactLinkOff;
+}
+
+function bindSectionObserver() {
+  if (sectionObserver) sectionObserver.disconnect();
+  const navLinks = [...document.querySelectorAll("#topnav a")];
+  sectionObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => {
+          const isActive = link.dataset.id === entry.target.id;
+          link.classList.toggle("active", isActive);
+          if (isActive) {
+            const box = link.parentElement;
+            box.scrollLeft = link.offsetLeft - box.clientWidth / 2 + link.offsetWidth / 2;
+          }
+        });
+      }
+    });
+  }, { rootMargin: "-35% 0px -58% 0px" });
+
+  document.querySelectorAll("section.era").forEach(sec => sectionObserver.observe(sec));
+}
+
+function renderAll() {
+  renderStaticChrome();
+  renderTimelineStrip();
+  renderFilterControls();
+  renderEras();
+  applyFilters();
+}
+
+/* ==========================================================================
+   Event Delegation & Interactions
+   ========================================================================== */
+document.addEventListener("click", ev => {
+  const langBtn = ev.target.closest(".lang-btn");
+  if (langBtn) {
+    const nextLang = langBtn.dataset.lang;
+    if (nextLang !== appState.lang) {
+      appState.lang = nextLang;
+      try { localStorage.setItem("lit_lang", nextLang); } catch (err) {}
+      renderAll();
+    }
+  }
+});
+
+// Timeline SVG hover & jump
+const stripSvg = document.getElementById("stripSvg");
+stripSvg.addEventListener("mouseover", ev => {
+  const target = ev.target.closest("[data-tip]");
+  if (target) document.getElementById("stripInfo").textContent = target.dataset.tip;
+});
+stripSvg.addEventListener("mouseout", ev => {
+  if (!ev.relatedTarget || !stripSvg.contains(ev.relatedTarget)) {
+    document.getElementById("stripInfo").textContent = UI_TEXT[appState.lang].stripDefault;
+  }
+});
+stripSvg.addEventListener("click", ev => {
+  const seg = ev.target.closest(".seg");
+  if (seg) { window.location.hash = seg.dataset.id; return; }
+  const line = ev.target.closest(".work-line");
+  if (line) { window.location.hash = line.dataset.era; }
+});
+stripSvg.addEventListener("keydown", ev => {
+  const seg = ev.target.closest(".seg");
+  if (seg && (ev.key === "Enter" || ev.key === " ")) {
+    ev.preventDefault();
+    window.location.hash = seg.dataset.id;
+  }
+});
+
+// Language tradition filter pills
+document.getElementById("traditionPills").addEventListener("click", ev => {
+  const btn = ev.target.closest(".tradition-pill");
+  if (!btn) return;
+  appState.tradition = btn.dataset.tradition;
+  applyFilters();
+});
+
+// Movement chips
+document.getElementById("movementChips").addEventListener("click", ev => {
+  const btn = ev.target.closest(".chip");
+  if (!btn) return;
+  appState.movement = appState.movement === btn.dataset.movement ? null : btn.dataset.movement;
+  applyFilters();
+});
+
+// Author card movement tag click
+document.getElementById("erasContainer").addEventListener("click", ev => {
+  const btn = ev.target.closest(".tag");
+  if (!btn) return;
+  appState.movement = btn.dataset.movement;
+  applyFilters();
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelector(".filter-panel").scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+});
+
+// Search input & clear button
+document.getElementById("searchInput").addEventListener("input", ev => {
+  appState.query = ev.target.value;
+  applyFilters();
+});
+document.getElementById("clearFiltersBtn").addEventListener("click", () => {
+  appState.tradition = "all";
+  appState.movement = null;
+  appState.query = "";
+  document.getElementById("searchInput").value = "";
+  applyFilters();
+});
+
+// Compact Roster toggle
+function handleCompactToggle() {
+  appState.compact = !appState.compact;
+  syncCompactUI();
+}
+document.getElementById("compactBtn").addEventListener("click", handleCompactToggle);
+document.getElementById("compactLink").addEventListener("click", handleCompactToggle);
+
+// Back-to-top button
+const backToTopBtn = document.getElementById("backToTopBtn");
+window.addEventListener("scroll", () => {
+  backToTopBtn.classList.toggle("show", window.scrollY > 600);
+}, { passive: true });
+backToTopBtn.addEventListener("click", () => {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+});
+
+// Initial render
+renderAll();
+</script>
+</body>
+</html>
